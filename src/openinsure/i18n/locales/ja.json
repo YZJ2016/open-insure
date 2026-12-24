@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "internal_error": "内部サーバーエラーが発生しました",
+    "not_found": "{resource}が見つかりません",
+    "validation_error": "入力値が業務バリデーション規則に違反しています",
+    "conflict": "重複レコードにより一意性制約に違反しています",
+    "integrity_error": "データ整合性制約に違反しています",
+    "broker_scope_violation": "ブローカーのアクセスは /api/v1/broker/* エンドポイントに制限されています",
+    "unauthorized": "認証が必要です",
+    "forbidden": "この操作を実行する権限がありません"
+  },
+  "constraints": {
+    "CK_policies_dates": "効力発生日は満期日以前である必要があります",
+    "CK_treaties_dates": "効力発生日は満期日以前である必要があります",
+    "CK_policies_premium": "合計保険料はマイナスにできません",
+    "CK_reserves_amount": "支払備金額はマイナスにできません",
+    "CK_payments_amount": "支払金額はマイナスにできません",
+    "CK_invoices_amount": "請求金額はマイナスにできません",
+    "CK_submissions_premium": "見積保険料はマイナスにできません",
+    "CK_products_version": "商品バージョンは1以上である必要があります",
+    "UQ_policies_active_insured_product": "この契約者および商品にはすでに有効な保険証券が存在します",
+    "UQ_billing_policy": "この保険証券にはすでに請求アカウントが存在します",
+    "UQ_renewal_active": "この保険証券にはすでに進行中の更改手続きが存在します"
+  }
+}

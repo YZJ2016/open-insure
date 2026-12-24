@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "internal_error": "Internal server error",
+    "not_found": "{resource} not found",
+    "validation_error": "Value violates a business validation rule",
+    "conflict": "Duplicate record violates uniqueness constraint",
+    "integrity_error": "Data integrity constraint violated",
+    "broker_scope_violation": "Broker access restricted to /api/v1/broker/* endpoints",
+    "unauthorized": "Authentication required",
+    "forbidden": "Insufficient permissions to perform this action"
+  },
+  "constraints": {
+    "CK_policies_dates": "Effective date must be on or before expiration date",
+    "CK_treaties_dates": "Effective date must be on or before expiration date",
+    "CK_policies_premium": "Total premium must not be negative",
+    "CK_reserves_amount": "Reserve amount must not be negative",
+    "CK_payments_amount": "Payment amount must not be negative",
+    "CK_invoices_amount": "Invoice amount must not be negative",
+    "CK_submissions_premium": "Quoted premium must not be negative",
+    "CK_products_version": "Product version must be at least 1",
+    "UQ_policies_active_insured_product": "Active policy already exists for this insured and product",
+    "UQ_billing_policy": "A billing account already exists for this policy",
+    "UQ_renewal_active": "An active renewal already exists for this policy"
+  }
+}

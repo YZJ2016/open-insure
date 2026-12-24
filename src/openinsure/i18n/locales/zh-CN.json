@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "internal_error": "服务器内部错误",
+    "not_found": "未找到 {resource}",
+    "validation_error": "输入值违反业务校验规则",
+    "conflict": "重复记录违反唯一性约束",
+    "integrity_error": "违反数据完整性约束",
+    "broker_scope_violation": "保险经纪人仅允许访问 /api/v1/broker/* 接口",
+    "unauthorized": "需要身份认证",
+    "forbidden": "无权执行此操作"
+  },
+  "constraints": {
+    "CK_policies_dates": "生效日期必须早于或等于到期日期",
+    "CK_treaties_dates": "生效日期必须早于或等于到期日期",
+    "CK_policies_premium": "总保费不能为负数",
+    "CK_reserves_amount": "准备金金额不能为负数",
+    "CK_payments_amount": "赔付金额不能为负数",
+    "CK_invoices_amount": "账单金额不能为负数",
+    "CK_submissions_premium": "报价保费不能为负数",
+    "CK_products_version": "产品版本号必须大于或等于 1",
+    "UQ_policies_active_insured_product": "该投保人和产品下已存在有效保单",
+    "UQ_billing_policy": "该保单已存在账单账户",
+    "UQ_renewal_active": "该保单已存在进行中的续保任务"
+  }
+}

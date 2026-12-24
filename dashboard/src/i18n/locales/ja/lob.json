@@ -1,0 +1,42 @@
+{
+  "display": {
+    "cyber": "サイバー賠償責任保険",
+    "professional_liability": "専門職業人賠償責任保険",
+    "dnol": "会社役員賠償責任保険（D&O）",
+    "epli": "雇用慣行賠償責任保険（EPLI）",
+    "general_liability": "施設所有管理者賠償責任保険",
+    "tech_eo": "テクノロジーE&O保険",
+    "commercial_property": "企業財産保険",
+    "mpl": "医療過誤賠償責任保険",
+    "commercial_auto": "法人自動車保険",
+    "workers_comp": "労働者災害補償保険",
+    "bop": "事業者総合保険（BOP）",
+    "umbrella": "アンブレラ・超過賠償責任保険",
+    "product_liability": "生産物賠償責任保険（PL）",
+    "fiduciary": "受託者賠償責任保険",
+    "crime": "犯罪保険",
+    "marine": "海上保険",
+    "aviation": "航空保険",
+    "environmental": "環境汚染賠償責任保険"
+  },
+  "short": {
+    "cyber": "サイバー",
+    "professional_liability": "専門職業賠償",
+    "dnol": "D&O",
+    "epli": "EPLI",
+    "general_liability": "施設賠償",
+    "tech_eo": "Tech E&O",
+    "commercial_property": "企業財産",
+    "mpl": "医療過誤",
+    "commercial_auto": "法人自動車",
+    "workers_comp": "労災補償",
+    "bop": "BOP",
+    "umbrella": "アンブレラ",
+    "product_liability": "PL保険",
+    "fiduciary": "受託者賠償",
+    "crime": "犯罪保険",
+    "marine": "海上保険",
+    "aviation": "航空保険",
+    "environmental": "環境賠償"
+  }
+}

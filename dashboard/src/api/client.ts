@@ -1,4 +1,5 @@
 import axios from 'axios';
+import i18n, { normalizeLocale } from '../i18n';
 
 const client = axios.create({
   baseURL: '/api/v1',
@@ -11,6 +12,9 @@ client.interceptors.request.use((config) => {
   if (role) {
     config.headers['X-User-Role'] = role;
   }
+  config.headers['Accept-Language'] = normalizeLocale(
+    i18n.resolvedLanguage ?? i18n.language,
+  );
   // API key for dev/testing — in production, nginx injects this header server-side
   const apiKey = import.meta.env.VITE_API_KEY;
   if (apiKey) {

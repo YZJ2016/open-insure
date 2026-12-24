@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "workbenches": "工作台",
+    "views": "视图"
+  },
+  "items": {
+    "dashboard": "仪表盘",
+    "submissions": "投保申请",
+    "policies": "保单管理",
+    "claims": "理赔管理",
+    "decisions": "AI 决策记录",
+    "escalations": "升级审批",
+    "finance": "财务管理",
+    "compliance": "合规管理",
+    "knowledge": "知识库",
+    "products": "产品管理",
+    "uwAnalytics": "核保分析",
+    "claimsAnalytics": "理赔分析",
+    "workbenchUnderwriting": "核保工作台",
+    "workbenchClaims": "理赔工作台",
+    "workbenchCompliance": "合规工作台",
+    "workbenchActuarial": "精算工作台",
+    "workbenchReinsurance": "再保险",
+    "executive": "高管视图",
+    "brokerPortal": "经纪人门户"
+  },
+  "breadcrumbs": {
+    "home": "首页",
+    "dashboard": "仪表盘",
+    "submissions": "投保申请",
+    "policies": "保单管理",
+    "claims": "理赔管理",
+    "decisions": "AI 决策记录",
+    "escalations": "升级审批队列",
+    "finance": "财务仪表盘",
+    "compliance": "合规管理",
+    "workbenchUnderwriting": "核保工作台",
+    "workbenchClaims": "理赔工作台",
+    "workbenchCompliance": "合规工作台",
+    "workbenchReinsurance": "再保险仪表盘",
+    "workbenchActuarial": "精算工作台",
+    "knowledge": "知识库",
+    "products": "产品管理",
+    "uwAnalytics": "核保绩效分析",
+    "claimsAnalytics": "理赔分析",
+    "executive": "高管仪表盘",
+    "brokerPortal": "经纪人门户"
+  }
+}

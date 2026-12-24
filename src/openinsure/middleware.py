@@ -10,13 +10,41 @@ from typing import TYPE_CHECKING
 import structlog
 from fastapi.responses import JSONResponse
 
+from openinsure.i18n import normalize_locale, parse_accept_language, reset_locale, set_locale, t
+
 if TYPE_CHECKING:
+    from collections.abc import Awaitable, Callable
+
     from fastapi import Request
+    from starlette.responses import Response
 
 logger = structlog.get_logger(__name__)
 
 
-async def enforce_broker_scope(request: Request, call_next):  # type: ignore[misc]
+async def attach_locale_context(
+    request: Request,
+    call_next: Callable[[Request], Awaitable[Response]],
+) -> Response:
+    """Resolve request locale from ``?lang=`` or ``Accept-Language`` and bind it to ContextVar."""
+    lang_param = request.query_params.get("lang")
+    if lang_param:
+        locale = normalize_locale(lang_param)
+    else:
+        locale = parse_accept_language(request.headers.get("accept-language"))
+
+    token = set_locale(locale)
+    try:
+        response = await call_next(request)
+        response.headers["Content-Language"] = locale
+        return response
+    finally:
+        reset_locale(token)
+
+
+async def enforce_broker_scope(
+    request: Request,
+    call_next: Callable[[Request], Awaitable[Response]],
+) -> Response:
     """Block broker users from internal API endpoints (RBAC enforcement).
 
     Broker-role users may only access ``/api/v1/broker/*`` and
@@ -61,7 +89,7 @@ async def enforce_broker_scope(request: Request, call_next):  # type: ignore[mis
         return JSONResponse(
             status_code=403,
             content={
-                "error": "Broker access restricted to /api/v1/broker/* endpoints",
+                "error": t("errors.broker_scope_violation"),
                 "code": "BROKER_SCOPE_VIOLATION",
             },
         )

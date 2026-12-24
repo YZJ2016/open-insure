@@ -304,9 +304,11 @@ def create_app() -> FastAPI:
         )
 
     # Broker scope enforcement — extracted to middleware.py (#243, #295)
-    from openinsure.middleware import enforce_broker_scope
+    from openinsure.middleware import attach_locale_context, enforce_broker_scope
 
     app.middleware("http")(enforce_broker_scope)
+    # Locale context middleware runs outermost so downstream middleware/handlers see the active locale
+    app.middleware("http")(attach_locale_context)
 
     # Include API router
     app.include_router(api_router)

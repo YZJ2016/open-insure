@@ -1,0 +1,42 @@
+{
+  "display": {
+    "cyber": "网络安全责任险",
+    "professional_liability": "职业责任险",
+    "dnol": "董监高责任险（D&O）",
+    "epli": "雇佣行为责任险（EPLI）",
+    "general_liability": "商业综合责任险",
+    "tech_eo": "科技职业责任险（Tech E&O）",
+    "commercial_property": "商业财产险",
+    "mpl": "医疗职业责任险",
+    "commercial_auto": "商业车险",
+    "workers_comp": "工伤赔偿保险",
+    "bop": "中小企业综合险（BOP）",
+    "umbrella": "伞式/超额责任险",
+    "product_liability": "产品责任险",
+    "fiduciary": "受托人责任险",
+    "crime": "商业犯罪险",
+    "marine": "货运/水险",
+    "aviation": "航空险",
+    "environmental": "环境污染责任险"
+  },
+  "short": {
+    "cyber": "网络险",
+    "professional_liability": "职业责任",
+    "dnol": "D&O",
+    "epli": "EPLI",
+    "general_liability": "综合责任",
+    "tech_eo": "Tech E&O",
+    "commercial_property": "商业财产",
+    "mpl": "医疗责任",
+    "commercial_auto": "商业车险",
+    "workers_comp": "工伤险",
+    "bop": "BOP",
+    "umbrella": "超额险",
+    "product_liability": "产品责任",
+    "fiduciary": "受托责任",
+    "crime": "商业犯罪",
+    "marine": "水险",
+    "aviation": "航空险",
+    "environmental": "环责险"
+  }
+}

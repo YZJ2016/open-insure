@@ -1,0 +1,13 @@
+{
+  "unknown": "Unknown error",
+  "codes": {
+    "NOT_FOUND": "Requested resource was not found",
+    "VALIDATION_ERROR": "Input violates a business validation rule",
+    "CONFLICT": "A conflicting record already exists",
+    "INTEGRITY_ERROR": "Data integrity constraint violated",
+    "BROKER_SCOPE_VIOLATION": "Broker access is restricted to the broker portal",
+    "UNAUTHORIZED": "Authentication required",
+    "FORBIDDEN": "You do not have permission to perform this action",
+    "INTERNAL_ERROR": "Internal server error"
+  }
+}

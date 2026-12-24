@@ -1,0 +1,45 @@
+{
+  "appName": "OpenInsure",
+  "appTagline": "AI 原生核心保险平台",
+  "aiPlatform": "AI 平台",
+  "versionFooter": "v1.0.0 · AI 治理与监督平台",
+  "demoMode": "演示模式",
+  "search": "搜索…",
+  "language": "语言",
+  "selectLanguage": "选择语言",
+  "skipToMain": "跳转到主要内容",
+  "actions": {
+    "save": "保存",
+    "cancel": "取消",
+    "confirm": "确认",
+    "delete": "删除",
+    "edit": "编辑",
+    "create": "新建",
+    "submit": "提交",
+    "close": "关闭",
+    "back": "返回",
+    "refresh": "刷新",
+    "export": "导出",
+    "filter": "筛选",
+    "reset": "重置",
+    "viewAll": "查看全部",
+    "switchAccount": "切换账号",
+    "signOut": "退出登录"
+  },
+  "states": {
+    "loading": "加载中…",
+    "noData": "暂无数据",
+    "error": "发生错误",
+    "retry": "重试"
+  },
+  "aria": {
+    "mainNavigation": "主导航",
+    "openNavigation": "打开导航菜单",
+    "closeNavigation": "关闭导航菜单",
+    "expandSidebar": "展开侧边栏",
+    "collapseSidebar": "收起侧边栏",
+    "userMenu": "用户菜单",
+    "userMenuFor": "{{name}} 的用户菜单",
+    "notificationsUnread": "通知 — {{count}} 条未读"
+  }
+}

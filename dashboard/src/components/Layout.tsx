@@ -30,41 +30,45 @@ import {
   Command,
   Package,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth, NAV_ACCESS, type UserRole } from '../context/AuthContext';
 import { useMockMode } from '../context/MockContext';
 import { getEscalationCount } from '../api/escalations';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const SIDEBAR_COLLAPSED_KEY = 'openinsure_sidebar_collapsed';
 
 const navItems = [
-  { to: '/',            label: 'Dashboard',        icon: LayoutDashboard },
-  { to: '/submissions', label: 'Submissions',      icon: Inbox },
-  { to: '/policies',    label: 'Policies',         icon: FileText },
-  { to: '/claims',      label: 'Claims',           icon: AlertTriangle },
-  { to: '/decisions',    label: 'Agent Decisions',  icon: Brain },
-  { to: '/escalations', label: 'Escalations',      icon: ArrowUpFromLine },
-  { to: '/finance',     label: 'Finance',          icon: Banknote },
-  { to: '/compliance',  label: 'Compliance',       icon: ShieldCheck },
-  { to: '/knowledge',   label: 'Knowledge',        icon: BookOpen },
-  { to: '/products',    label: 'Products',         icon: Package },
-  { to: '/analytics/underwriting', label: 'UW Analytics',     icon: BarChart3 },
-  { to: '/analytics/claims',       label: 'Claims Analytics', icon: BarChart3 },
-];
+  { to: '/',                       labelKey: 'items.dashboard',        icon: LayoutDashboard },
+  { to: '/submissions',            labelKey: 'items.submissions',      icon: Inbox },
+  { to: '/policies',               labelKey: 'items.policies',         icon: FileText },
+  { to: '/claims',                 labelKey: 'items.claims',           icon: AlertTriangle },
+  { to: '/decisions',              labelKey: 'items.decisions',        icon: Brain },
+  { to: '/escalations',            labelKey: 'items.escalations',      icon: ArrowUpFromLine },
+  { to: '/finance',                labelKey: 'items.finance',          icon: Banknote },
+  { to: '/compliance',             labelKey: 'items.compliance',       icon: ShieldCheck },
+  { to: '/knowledge',              labelKey: 'items.knowledge',        icon: BookOpen },
+  { to: '/products',               labelKey: 'items.products',         icon: Package },
+  { to: '/analytics/underwriting', labelKey: 'items.uwAnalytics',      icon: BarChart3 },
+  { to: '/analytics/claims',       labelKey: 'items.claimsAnalytics',  icon: BarChart3 },
+] as const;
 
 const workbenchItems = [
-  { to: '/workbench/underwriting', label: 'Underwriter',  icon: Briefcase },
-  { to: '/workbench/claims',      label: 'Claims',        icon: Scale },
-  { to: '/workbench/compliance',  label: 'Compliance',    icon: ShieldAlert },
-  { to: '/workbench/actuarial',   label: 'Actuarial',     icon: Calculator },
-  { to: '/workbench/reinsurance', label: 'Reinsurance',   icon: Repeat2 },
-];
+  { to: '/workbench/underwriting', labelKey: 'items.workbenchUnderwriting', icon: Briefcase },
+  { to: '/workbench/claims',       labelKey: 'items.workbenchClaims',       icon: Scale },
+  { to: '/workbench/compliance',   labelKey: 'items.workbenchCompliance',   icon: ShieldAlert },
+  { to: '/workbench/actuarial',    labelKey: 'items.workbenchActuarial',    icon: Calculator },
+  { to: '/workbench/reinsurance',  labelKey: 'items.workbenchReinsurance',  icon: Repeat2 },
+] as const;
 
 const extraItems = [
-  { to: '/executive',     label: 'Executive',     icon: BarChart3 },
-  { to: '/portal/broker', label: 'Broker Portal', icon: ExternalLink },
-];
+  { to: '/executive',     labelKey: 'items.executive',    icon: BarChart3 },
+  { to: '/portal/broker', labelKey: 'items.brokerPortal', icon: ExternalLink },
+] as const;
 
-function filterItems(items: typeof navItems, role: UserRole) {
+type NavItem = { to: string; labelKey: string; icon: React.ComponentType<{ size?: number; className?: string }> };
+
+function filterItems(items: readonly NavItem[], role: UserRole) {
   return items.filter(({ to }) => {
     const access = NAV_ACCESS[to];
     return access ? access.includes(role) : false;
@@ -72,52 +76,48 @@ function filterItems(items: typeof navItems, role: UserRole) {
 }
 
 /* Breadcrumb helper */
-function getBreadcrumb(pathname: string): string {
+function getBreadcrumbKey(pathname: string): string | null {
   const map: Record<string, string> = {
-    '/': 'Dashboard',
-    '/submissions': 'Submissions',
-    '/policies': 'Policies',
-    '/claims': 'Claims',
-    '/decisions': 'Agent Decisions',
-    '/escalations': 'Escalation Queue',
-    '/finance': 'Finance Dashboard',
-    '/compliance': 'Compliance',
-    '/workbench/underwriting': 'Underwriter Workbench',
-    '/workbench/claims': 'Claims Workbench',
-    '/workbench/compliance': 'Compliance Workbench',
-    '/workbench/reinsurance': 'Reinsurance Dashboard',
-    '/workbench/actuarial': 'Actuarial Workbench',
-    '/knowledge': 'Knowledge Base',
-    '/products': 'Product Management',
-    '/analytics/underwriting': 'UW Performance Analytics',
-    '/analytics/claims': 'Claims Analytics',
-    '/executive': 'Executive Dashboard',
-    '/portal/broker': 'Broker Portal',
+    '/': 'breadcrumbs.dashboard',
+    '/submissions': 'breadcrumbs.submissions',
+    '/policies': 'breadcrumbs.policies',
+    '/claims': 'breadcrumbs.claims',
+    '/decisions': 'breadcrumbs.decisions',
+    '/escalations': 'breadcrumbs.escalations',
+    '/finance': 'breadcrumbs.finance',
+    '/compliance': 'breadcrumbs.compliance',
+    '/workbench/underwriting': 'breadcrumbs.workbenchUnderwriting',
+    '/workbench/claims': 'breadcrumbs.workbenchClaims',
+    '/workbench/compliance': 'breadcrumbs.workbenchCompliance',
+    '/workbench/reinsurance': 'breadcrumbs.workbenchReinsurance',
+    '/workbench/actuarial': 'breadcrumbs.workbenchActuarial',
+    '/knowledge': 'breadcrumbs.knowledge',
+    '/products': 'breadcrumbs.products',
+    '/analytics/underwriting': 'breadcrumbs.uwAnalytics',
+    '/analytics/claims': 'breadcrumbs.claimsAnalytics',
+    '/executive': 'breadcrumbs.executive',
+    '/portal/broker': 'breadcrumbs.brokerPortal',
   };
   if (map[pathname]) return map[pathname];
-  // Detail pages: show parent label
   const detailPatterns: Record<string, string> = {
-    '/submissions/': 'Submissions',
-    '/policies/': 'Policies',
-    '/claims/': 'Claims',
+    '/submissions/': 'breadcrumbs.submissions',
+    '/policies/': 'breadcrumbs.policies',
+    '/claims/': 'breadcrumbs.claims',
   };
-  for (const [prefix, label] of Object.entries(detailPatterns)) {
-    if (pathname.startsWith(prefix)) {
-      const id = pathname.slice(prefix.length);
-      if (id === 'new') return label;
-      return label;
-    }
+  for (const [prefix, key] of Object.entries(detailPatterns)) {
+    if (pathname.startsWith(prefix)) return key;
   }
-  return pathname.split('/').filter(Boolean).pop() ?? 'Home';
+  return null;
 }
 
 const NavSection: React.FC<{
-  items: typeof navItems;
+  items: readonly NavItem[];
   role: UserRole;
   sectionLabel?: string;
   collapsed?: boolean;
   escalationCount?: number;
 }> = ({ items, role, sectionLabel, collapsed, escalationCount }) => {
+  const { t } = useTranslation('nav');
   const visible = filterItems(items, role);
   if (visible.length === 0) return null;
   return (
@@ -135,7 +135,8 @@ const NavSection: React.FC<{
           <div className="h-px bg-slate-200/50" />
         </div>
       )}
-      {visible.map(({ to, label, icon: Icon }) => {
+      {visible.map(({ to, labelKey, icon: Icon }) => {
+        const label = t(labelKey as never);
         const showBadge = to === '/escalations' && escalationCount != null && escalationCount > 0;
         return (
           <NavLink
@@ -182,13 +183,9 @@ const NavSection: React.FC<{
 const Layout: React.FC = () => {
   const { user, logout } = useAuth();
   const { useMock, toggleMock } = useMockMode();
+  const { t } = useTranslation(['common', 'nav']);
   const location = useLocation();
   const isBroker = user.role === 'broker';
-
-  // Defense-in-depth: broker must stay within /portal/broker (#243)
-  if (isBroker && !location.pathname.startsWith('/portal/broker')) {
-    return <Navigate to="/portal/broker" replace />;
-  }
 
   // Escalation badge count (#76)
   const { data: escalationCount = 0 } = useQuery({
@@ -197,6 +194,7 @@ const Layout: React.FC = () => {
       try { return await getEscalationCount(); }
       catch { return 0; }
     },
+    enabled: !isBroker,
     refetchInterval: 30_000,
   });
 
@@ -231,6 +229,11 @@ const Layout: React.FC = () => {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
+  // Defense-in-depth: broker must stay within /portal/broker (#243)
+  if (isBroker && !location.pathname.startsWith('/portal/broker')) {
+    return <Navigate to="/portal/broker" replace />;
+  }
+
   /* User menu dropdown */
   const userMenu = (
     <div ref={menuRef} className="relative">
@@ -239,7 +242,7 @@ const Layout: React.FC = () => {
         className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 transition-all hover:bg-slate-100/80"
         aria-expanded={menuOpen}
         aria-haspopup="true"
-        aria-label={`User menu for ${user.name}`}
+        aria-label={t('common:aria.userMenuFor', { name: user.name })}
       >
         <div className="text-right leading-tight hidden sm:block">
           <p className="text-[13px] font-semibold text-slate-700">{user.name}</p>
@@ -252,7 +255,7 @@ const Layout: React.FC = () => {
       </button>
 
       {menuOpen && (
-        <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-slate-200/60 bg-white/95 py-1 shadow-xl shadow-slate-200/40 backdrop-blur-sm z-50" role="menu" aria-label="User menu">
+        <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-slate-200/60 bg-white/95 py-1 shadow-xl shadow-slate-200/40 backdrop-blur-sm z-50" role="menu" aria-label={t('common:aria.userMenu')}>
           <div className="px-4 py-2.5 border-b border-slate-100">
             <p className="text-sm font-semibold text-slate-700">{user.name}</p>
             <p className="text-[11px] text-slate-400">{user.email}</p>
@@ -263,7 +266,7 @@ const Layout: React.FC = () => {
             role="menuitem"
           >
             <ArrowLeftRight size={14} className="text-slate-400" />
-            Switch Account
+            {t('common:actions.switchAccount')}
           </button>
           <button
             onClick={() => { setMenuOpen(false); logout(); }}
@@ -271,7 +274,7 @@ const Layout: React.FC = () => {
             role="menuitem"
           >
             <LogOut size={14} className="text-red-400" />
-            Sign Out
+            {t('common:actions.signOut')}
           </button>
         </div>
       )}
@@ -287,10 +290,11 @@ const Layout: React.FC = () => {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 text-xs font-bold text-white">
               OI
             </div>
-            <span className="text-sm font-bold text-slate-900">OpenInsure</span>
+            <span className="text-sm font-bold text-slate-900">{t('common:appName')}</span>
           </div>
           <div className="flex items-center gap-3">
-            <button className="relative rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label="Notifications — 3 unread">
+            <LanguageSwitcher compact />
+            <button className="relative rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label={t('common:aria.notificationsUnread', { count: 3 })}>
               <Bell size={18} />
               <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white" aria-hidden="true">
                 3
@@ -308,9 +312,14 @@ const Layout: React.FC = () => {
     );
   }
 
+  const breadcrumbKey = getBreadcrumbKey(location.pathname);
+  const breadcrumbLabel = breadcrumbKey
+    ? t(`nav:${breadcrumbKey}` as never)
+    : (location.pathname.split('/').filter(Boolean).pop() ?? t('nav:breadcrumbs.home'));
+
   return (
     <div className="flex h-screen flex-col overflow-hidden" style={{ background: 'var(--color-surface)' }}>
-      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <a href="#main-content" className="skip-link">{t('common:skipToMain')}</a>
       <div className="flex flex-1 overflow-hidden">
         {/* ── Mobile overlay ── */}
         {mobileOpen && (
@@ -333,15 +342,15 @@ const Layout: React.FC = () => {
             </div>
             {!collapsed && (
               <div className="flex flex-col min-w-0">
-                <span className="text-[13px] font-bold tracking-tight text-slate-900">OpenInsure</span>
-                <span className="text-[9px] font-medium uppercase tracking-wider text-slate-400">AI Platform</span>
+                <span className="text-[13px] font-bold tracking-tight text-slate-900">{t('common:appName')}</span>
+                <span className="text-[9px] font-medium uppercase tracking-wider text-slate-400">{t('common:aiPlatform')}</span>
               </div>
             )}
             {/* Close button on mobile */}
             <button
               onClick={() => setMobileOpen(false)}
               className="ml-auto rounded-lg p-1 text-slate-400 hover:bg-slate-100 md:hidden"
-              aria-label="Close navigation menu"
+              aria-label={t('common:aria.closeNavigation')}
             >
               <X size={16} />
             </button>
@@ -352,7 +361,7 @@ const Layout: React.FC = () => {
             <div className="px-3 pt-3 pb-1">
               <div className="flex items-center gap-2 rounded-lg border border-slate-200/60 bg-slate-50/50 px-3 py-[6px] text-slate-400">
                 <Search size={13} />
-                <span className="flex-1 text-[12px]">Search…</span>
+                <span className="flex-1 text-[12px]">{t('common:search')}</span>
                 <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
                   <Command size={9} />K
                 </kbd>
@@ -361,10 +370,10 @@ const Layout: React.FC = () => {
           )}
 
           {/* Nav */}
-          <nav className="flex-1 space-y-0.5 overflow-y-auto custom-scrollbar px-2 py-2" aria-label="Main navigation">
+          <nav className="flex-1 space-y-0.5 overflow-y-auto custom-scrollbar px-2 py-2" aria-label={t('common:aria.mainNavigation')}>
             <NavSection items={navItems} role={user.role} collapsed={collapsed} escalationCount={escalationCount} />
-            <NavSection items={workbenchItems} role={user.role} sectionLabel="Workbenches" collapsed={collapsed} />
-            <NavSection items={extraItems} role={user.role} sectionLabel="Views" collapsed={collapsed} />
+            <NavSection items={workbenchItems} role={user.role} sectionLabel={t('nav:sections.workbenches')} collapsed={collapsed} />
+            <NavSection items={extraItems} role={user.role} sectionLabel={t('nav:sections.views')} collapsed={collapsed} />
           </nav>
 
           {/* Footer */}
@@ -385,19 +394,19 @@ const Layout: React.FC = () => {
                   onClick={toggleMock}
                   className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] text-slate-400 hover:bg-slate-50 transition-colors"
                 >
-                  <span>Demo Mode</span>
+                  <span>{t('common:demoMode')}</span>
                   <span className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${useMock ? 'bg-indigo-500' : 'bg-slate-300'}`}>
                     <span className={`inline-block h-3 w-3 transform rounded-full bg-white shadow-sm transition-transform ${useMock ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
                   </span>
                 </button>
-                <p className="mt-1 px-2.5 text-[9px] text-slate-400/70">v1.0.0 · AI Oversight Platform</p>
+                <p className="mt-1 px-2.5 text-[9px] text-slate-400/70">{t('common:versionFooter')}</p>
               </>
             )}
             {/* Collapse toggle (hidden on mobile) */}
             <button
               onClick={toggleCollapsed}
               className="mt-1 hidden w-full items-center justify-center rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 transition-colors md:flex"
-              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              title={collapsed ? t('common:aria.expandSidebar') : t('common:aria.collapseSidebar')}
             >
               {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
             </button>
@@ -413,19 +422,21 @@ const Layout: React.FC = () => {
               <button
                 onClick={() => setMobileOpen(true)}
                 className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 md:hidden"
-                aria-label="Open navigation menu"
+                aria-label={t('common:aria.openNavigation')}
               >
                 <Menu size={18} />
               </button>
-              <span className="text-slate-400/80 text-[13px]">OpenInsure</span>
+              <span className="text-slate-400/80 text-[13px]">{t('common:appName')}</span>
               <span className="text-slate-200">/</span>
-              <span className="font-semibold text-slate-700 text-[13px]">{getBreadcrumb(location.pathname)}</span>
+              <span className="font-semibold text-slate-700 text-[13px]">{breadcrumbLabel}</span>
             </div>
 
-            {/* Right: bell + user menu */}
+            {/* Right: language switcher + bell + user menu */}
             <div className="flex items-center gap-2">
+              <LanguageSwitcher compact />
+
               {/* Notification bell */}
-              <button className="relative rounded-lg p-1.5 text-slate-400 transition-all hover:bg-slate-100 hover:text-slate-600" aria-label="Notifications — 3 unread">
+              <button className="relative rounded-lg p-1.5 text-slate-400 transition-all hover:bg-slate-100 hover:text-slate-600" aria-label={t('common:aria.notificationsUnread', { count: 3 })}>
                 <Bell size={17} />
                 <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white ring-2 ring-white" aria-hidden="true">
                   3

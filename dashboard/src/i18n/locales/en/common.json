@@ -1,0 +1,45 @@
+{
+  "appName": "OpenInsure",
+  "appTagline": "AI-Native Insurance Platform",
+  "aiPlatform": "AI Platform",
+  "versionFooter": "v1.0.0 · AI Oversight Platform",
+  "demoMode": "Demo Mode",
+  "search": "Search…",
+  "language": "Language",
+  "selectLanguage": "Select language",
+  "skipToMain": "Skip to main content",
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "submit": "Submit",
+    "close": "Close",
+    "back": "Back",
+    "refresh": "Refresh",
+    "export": "Export",
+    "filter": "Filter",
+    "reset": "Reset",
+    "viewAll": "View All",
+    "switchAccount": "Switch Account",
+    "signOut": "Sign Out"
+  },
+  "states": {
+    "loading": "Loading…",
+    "noData": "No data available",
+    "error": "Something went wrong",
+    "retry": "Retry"
+  },
+  "aria": {
+    "mainNavigation": "Main navigation",
+    "openNavigation": "Open navigation menu",
+    "closeNavigation": "Close navigation menu",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "userMenu": "User menu",
+    "userMenuFor": "User menu for {{name}}",
+    "notificationsUnread": "Notifications — {{count}} unread"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "workbenches": "Workbenches",
+    "views": "Views"
+  },
+  "items": {
+    "dashboard": "Dashboard",
+    "submissions": "Submissions",
+    "policies": "Policies",
+    "claims": "Claims",
+    "decisions": "Agent Decisions",
+    "escalations": "Escalations",
+    "finance": "Finance",
+    "compliance": "Compliance",
+    "knowledge": "Knowledge",
+    "products": "Products",
+    "uwAnalytics": "UW Analytics",
+    "claimsAnalytics": "Claims Analytics",
+    "workbenchUnderwriting": "Underwriter",
+    "workbenchClaims": "Claims",
+    "workbenchCompliance": "Compliance",
+    "workbenchActuarial": "Actuarial",
+    "workbenchReinsurance": "Reinsurance",
+    "executive": "Executive",
+    "brokerPortal": "Broker Portal"
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "submissions": "Submissions",
+    "policies": "Policies",
+    "claims": "Claims",
+    "decisions": "Agent Decisions",
+    "escalations": "Escalation Queue",
+    "finance": "Finance Dashboard",
+    "compliance": "Compliance",
+    "workbenchUnderwriting": "Underwriter Workbench",
+    "workbenchClaims": "Claims Workbench",
+    "workbenchCompliance": "Compliance Workbench",
+    "workbenchReinsurance": "Reinsurance Dashboard",
+    "workbenchActuarial": "Actuarial Workbench",
+    "knowledge": "Knowledge Base",
+    "products": "Product Management",
+    "uwAnalytics": "UW Performance Analytics",
+    "claimsAnalytics": "Claims Analytics",
+    "executive": "Executive Dashboard",
+    "brokerPortal": "Broker Portal"
+  }
+}

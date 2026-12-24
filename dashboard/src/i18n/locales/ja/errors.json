@@ -1,0 +1,13 @@
+{
+  "unknown": "不明なエラーが発生しました",
+  "codes": {
+    "NOT_FOUND": "対象のリソースが見つかりません",
+    "VALIDATION_ERROR": "入力値が業務バリデーション規則に違反しています",
+    "CONFLICT": "競合するレコードがすでに存在します",
+    "INTEGRITY_ERROR": "データ整合性制約に違反しています",
+    "BROKER_SCOPE_VIOLATION": "ブローカーのアクセスはブローカーポータルに制限されています",
+    "UNAUTHORIZED": "認証が必要です",
+    "FORBIDDEN": "この操作を実行する権限がありません",
+    "INTERNAL_ERROR": "内部サーバーエラーが発生しました"
+  }
+}

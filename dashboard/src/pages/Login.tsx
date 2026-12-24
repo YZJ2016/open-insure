@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next';
 import { useAuth, ROLE_PROFILES, type UserRole } from '../context/AuthContext';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 const ROLE_COLORS: Record<UserRole, string> = {
   ceo: 'bg-gradient-to-br from-amber-400 to-amber-500',
@@ -14,59 +16,62 @@ const ROLE_COLORS: Record<UserRole, string> = {
   broker: 'bg-gradient-to-br from-pink-400 to-pink-500',
 };
 
-const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
-  ceo: 'Executive overview & strategic KPIs',
-  cuo: 'Underwriting oversight & AI governance',
-  senior_uw: 'Review and bind complex risks',
-  uw_analyst: 'Analyze submissions & risk data',
-  claims_manager: 'Oversee claims operations',
-  adjuster: 'Process and adjudicate claims',
-  cfo: 'Financial reporting & loss ratios',
-  compliance: 'Regulatory monitoring & audits',
-  product_mgr: 'Product analytics & AI performance',
-  operations: 'Operational metrics & workflows',
-  broker: 'External submission portal',
-};
-
 interface PersonaGroup {
-  label: string;
+  labelKey:
+    | 'groups.leadership'
+    | 'groups.underwriting'
+    | 'groups.claims'
+    | 'groups.financeCompliance'
+    | 'groups.productOps'
+    | 'groups.external';
   roles: UserRole[];
 }
 
 const PERSONA_GROUPS: PersonaGroup[] = [
-  { label: 'Leadership',          roles: ['ceo', 'cuo'] },
-  { label: 'Underwriting',        roles: ['senior_uw', 'uw_analyst'] },
-  { label: 'Claims',              roles: ['claims_manager', 'adjuster'] },
-  { label: 'Finance & Compliance', roles: ['cfo', 'compliance'] },
-  { label: 'Product & Ops',       roles: ['product_mgr', 'operations'] },
-  { label: 'External',            roles: ['broker'] },
+  { labelKey: 'groups.leadership', roles: ['ceo', 'cuo'] },
+  { labelKey: 'groups.underwriting', roles: ['senior_uw', 'uw_analyst'] },
+  { labelKey: 'groups.claims', roles: ['claims_manager', 'adjuster'] },
+  { labelKey: 'groups.financeCompliance', roles: ['cfo', 'compliance'] },
+  { labelKey: 'groups.productOps', roles: ['product_mgr', 'operations'] },
+  { labelKey: 'groups.external', roles: ['broker'] },
 ];
 
 const Login: React.FC = () => {
   const { login } = useAuth();
+  const { t } = useTranslation(['auth', 'common']);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/30 flex flex-col">
-      <div className="flex-1 flex items-center justify-center px-4 py-12">
+      <div className="flex justify-end px-6 pt-4">
+        <LanguageSwitcher />
+      </div>
+
+      <div className="flex-1 flex items-center justify-center px-4 py-8">
         <div className="w-full max-w-3xl">
           {/* Logo + Header */}
           <div className="text-center mb-10">
             <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-lg font-bold text-white shadow-lg shadow-indigo-500/25 mb-4">
               OI
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">OpenInsure</h1>
-            <p className="text-sm text-slate-500 mt-1">AI-Native Insurance Platform</p>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              {t('common:appName')}
+            </h1>
+            <p className="text-sm text-slate-500 mt-1">{t('common:appTagline')}</p>
           </div>
 
           {/* Sign-in card */}
           <div className="bg-white rounded-2xl shadow-[var(--shadow-md)] border border-slate-200/60 px-8 py-8">
-            <h2 className="text-lg font-semibold text-slate-800 text-center mb-6">Sign in to OpenInsure</h2>
+            <h2 className="text-lg font-semibold text-slate-800 text-center mb-6">
+              {t('auth:signInTitle')}
+            </h2>
 
             <div className="space-y-6">
               {PERSONA_GROUPS.map((group) => (
-                <div key={group.label}>
+                <div key={group.labelKey}>
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400">{group.label}</span>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400">
+                      {t(`auth:${group.labelKey}`)}
+                    </span>
                     <div className="h-px flex-1 bg-slate-100" />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -84,7 +89,9 @@ const Login: React.FC = () => {
                           <div className="min-w-0 flex-1">
                             <p className="text-[13px] font-semibold text-slate-800 truncate">{profile.name}</p>
                             <p className="text-[11px] text-slate-500 truncate">{profile.displayRole}</p>
-                            <p className="text-[10px] text-slate-400 truncate mt-0.5">{ROLE_DESCRIPTIONS[role]}</p>
+                            <p className="text-[10px] text-slate-400 truncate mt-0.5">
+                              {t(`auth:roleDescriptions.${role}`)}
+                            </p>
                           </div>
                         </button>
                       );
@@ -96,7 +103,7 @@ const Login: React.FC = () => {
           </div>
 
           <p className="text-center text-[11px] text-slate-400 mt-6">
-            Production: Microsoft Entra ID SSO · Demo: Select a persona
+            {t('auth:ssoFooter')}
           </p>
         </div>
       </div>

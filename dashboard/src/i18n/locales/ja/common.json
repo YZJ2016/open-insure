@@ -1,0 +1,45 @@
+{
+  "appName": "OpenInsure",
+  "appTagline": "AIネイティブ保険プラットフォーム",
+  "aiPlatform": "AIプラットフォーム",
+  "versionFooter": "v1.0.0 · AIガバナンスプラットフォーム",
+  "demoMode": "デモモード",
+  "search": "検索…",
+  "language": "言語",
+  "selectLanguage": "言語を選択",
+  "skipToMain": "メインコンテンツへスキップ",
+  "actions": {
+    "save": "保存",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "delete": "削除",
+    "edit": "編集",
+    "create": "新規作成",
+    "submit": "送信",
+    "close": "閉じる",
+    "back": "戻る",
+    "refresh": "更新",
+    "export": "エクスポート",
+    "filter": "絞り込み",
+    "reset": "リセット",
+    "viewAll": "すべて表示",
+    "switchAccount": "アカウント切替",
+    "signOut": "サインアウト"
+  },
+  "states": {
+    "loading": "読み込み中…",
+    "noData": "データがありません",
+    "error": "エラーが発生しました",
+    "retry": "再試行"
+  },
+  "aria": {
+    "mainNavigation": "メインナビゲーション",
+    "openNavigation": "ナビゲーションメニューを開く",
+    "closeNavigation": "ナビゲーションメニューを閉じる",
+    "expandSidebar": "サイドバーを展開",
+    "collapseSidebar": "サイドバーを折りたたむ",
+    "userMenu": "ユーザーメニュー",
+    "userMenuFor": "{{name}} のユーザーメニュー",
+    "notificationsUnread": "通知 — 未読 {{count}} 件"
+  }
+}

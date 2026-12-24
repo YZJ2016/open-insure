@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "workbenches": "ワークベンチ",
+    "views": "ビュー"
+  },
+  "items": {
+    "dashboard": "ダッシュボード",
+    "submissions": "引受申込",
+    "policies": "保険証券",
+    "claims": "保険金請求",
+    "decisions": "AI判断記録",
+    "escalations": "エスカレーション",
+    "finance": "財務",
+    "compliance": "コンプライアンス",
+    "knowledge": "ナレッジ",
+    "products": "商品管理",
+    "uwAnalytics": "引受分析",
+    "claimsAnalytics": "クレーム分析",
+    "workbenchUnderwriting": "引受審査",
+    "workbenchClaims": "損害調査",
+    "workbenchCompliance": "コンプライアンス",
+    "workbenchActuarial": "数理・アクチュアリー",
+    "workbenchReinsurance": "再保険",
+    "executive": "経営層",
+    "brokerPortal": "ブローカーポータル"
+  },
+  "breadcrumbs": {
+    "home": "ホーム",
+    "dashboard": "ダッシュボード",
+    "submissions": "引受申込",
+    "policies": "保険証券",
+    "claims": "保険金請求",
+    "decisions": "AI判断記録",
+    "escalations": "エスカレーションキュー",
+    "finance": "財務ダッシュボード",
+    "compliance": "コンプライアンス",
+    "workbenchUnderwriting": "引受審査ワークベンチ",
+    "workbenchClaims": "損害調査ワークベンチ",
+    "workbenchCompliance": "コンプライアンスワークベンチ",
+    "workbenchReinsurance": "再保険ダッシュボード",
+    "workbenchActuarial": "アクチュアリーワークベンチ",
+    "knowledge": "ナレッジベース",
+    "products": "商品管理",
+    "uwAnalytics": "引受パフォーマンス分析",
+    "claimsAnalytics": "クレーム分析",
+    "executive": "経営ダッシュボード",
+    "brokerPortal": "ブローカーポータル"
+  }
+}
