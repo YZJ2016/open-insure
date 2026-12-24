@@ -12,11 +12,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from openinsure.api.errors import make_error
 from openinsure.api.router import api_router
 from openinsure.config import get_settings
 from openinsure.domain.exceptions import DomainError
+from openinsure.i18n import get_locale, localize_http_detail
 from openinsure.infrastructure.repository import IntegrityConstraintError
 from openinsure.logging import redact_pii_processor
 from openinsure.rate_limit import limiter
@@ -250,6 +252,16 @@ def create_app() -> FastAPI:
                 request_id=request_id,
                 reason="FK_RESTRICT",
             ),
+        )
+
+    @app.exception_handler(StarletteHTTPException)
+    async def _http_exception_handler(_request: Request, exc: StarletteHTTPException) -> JSONResponse:
+        headers = dict(exc.headers) if exc.headers else {}
+        headers.setdefault("Content-Language", get_locale())
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"detail": localize_http_detail(exc.detail)},
+            headers=headers,
         )
 
     @app.exception_handler(DomainError)

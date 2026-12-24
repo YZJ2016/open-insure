@@ -320,3 +320,63 @@ class TestPhase3And4Integration:
         for item in SAMPLE_PRODUCTS:
             assert localize_entity(item, locale="ja")["name"] != item["name"]
             assert localize_entity(item, locale="zh-CN")["name"] != item["name"]
+
+    def test_http_exception_localization_static_and_parameterized(self) -> None:
+        from fastapi import HTTPException
+        from fastapi.responses import JSONResponse
+        from starlette.exceptions import HTTPException as StarletteHTTPException
+
+        from openinsure.i18n import localize_http_detail
+
+        # English stays verbatim
+        assert localize_http_detail("Submission must be quoted before binding", locale="en") == (
+            "Submission must be quoted before binding"
+        )
+        # Static detail in ja and zh-CN
+        assert "見積作成" in localize_http_detail("Submission must be quoted before binding", locale="ja")
+        assert "报价" in localize_http_detail("Submission must be quoted before binding", locale="zh-CN")
+
+        # Parameterized resource + ID
+        assert "保険金請求 CLM-001" in localize_http_detail("Claim CLM-001 not found", locale="ja")
+        assert "赔案 CLM-001" in localize_http_detail("Claim CLM-001 not found", locale="zh-CN")
+        assert "保单" in localize_http_detail("Policy not found", locale="zh-CN")
+
+        # Parameterized LOB & action patterns
+        assert "cyber" in localize_http_detail("No guidelines found for LOB: cyber", locale="ja")
+        assert "核保指引" in localize_http_detail("No guidelines found for LOB: cyber", locale="zh-CN")
+        assert "POL-9" in localize_http_detail("Policy POL-9 not found at 2026-01-01", locale="zh-CN")
+        assert "PRD-1" in localize_http_detail("Product PRD-1 not found after publish", locale="ja")
+
+        # Non-string details pass through untouched
+        assert localize_http_detail({"code": "X"}, locale="zh-CN") == {"code": "X"}
+
+        # End-to-end FastAPI HTTPException handler with Accept-Language
+        app = FastAPI()
+        app.middleware("http")(attach_locale_context)
+
+        @app.exception_handler(StarletteHTTPException)
+        async def _handler(_req: object, exc: StarletteHTTPException) -> JSONResponse:
+            return JSONResponse(
+                status_code=exc.status_code,
+                content={"detail": localize_http_detail(exc.detail)},
+                headers={"Content-Language": get_locale()},
+            )
+
+        @app.get("/missing-claim/{claim_id}")
+        async def missing_claim(claim_id: str) -> dict[str, str]:
+            raise HTTPException(status_code=404, detail=f"Claim {claim_id} not found")
+
+        client = TestClient(app)
+        r_en = client.get("/missing-claim/CLM-42", headers={"Accept-Language": "en"})
+        assert r_en.status_code == 404
+        assert r_en.json()["detail"] == "Claim CLM-42 not found"
+
+        r_ja = client.get("/missing-claim/CLM-42", headers={"Accept-Language": "ja"})
+        assert r_ja.status_code == 404
+        assert r_ja.headers["content-language"] == "ja"
+        assert "保険金請求 CLM-42" in r_ja.json()["detail"]
+
+        r_zh = client.get("/missing-claim/CLM-42", headers={"Accept-Language": "zh-CN"})
+        assert r_zh.status_code == 404
+        assert r_zh.headers["content-language"] == "zh-CN"
+        assert "赔案 CLM-42" in r_zh.json()["detail"]

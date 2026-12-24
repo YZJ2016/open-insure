@@ -9,6 +9,7 @@ from openinsure.i18n.context import (
     reset_locale,
     set_locale,
 )
+from openinsure.i18n.http_errors import localize_http_detail
 from openinsure.i18n.translator import (
     format_currency,
     format_date,
@@ -23,6 +24,7 @@ __all__ = [
     "format_date",
     "get_locale",
     "localize_entity",
+    "localize_http_detail",
     "normalize_locale",
     "parse_accept_language",
     "reset_locale",
