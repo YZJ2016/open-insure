@@ -15,14 +15,17 @@ async def search_knowledge(
     query: str,
     *,
     category: str | None = None,
+    line_of_business: str | None = None,
     top: int = 10,
 ) -> list[dict[str, Any]]:
-    """Search insurance knowledge base. Falls back to keyword matching on static data."""
+    """Search insurance knowledge base (pgvector hybrid RAG or Azure AI Search) with static fallback."""
     adapter = get_search_adapter()
     if adapter:
         try:
             results = await adapter.search(
                 query=query,
+                category=category,
+                line_of_business=line_of_business,
                 top=top,
                 filters=f"category eq '{category}'" if category else None,
                 select=["id", "title", "content", "category", "source"],

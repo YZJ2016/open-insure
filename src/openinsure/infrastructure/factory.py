@@ -498,9 +498,88 @@ def get_blob_storage() -> Any:
 
 
 @lru_cache
-def get_knowledge_store() -> Any:
-    """Return a CosmosKnowledgeStore when Azure knowledge is configured, else ``None``."""
+def get_embedding_provider() -> Any:
+    """Return an EmbeddingProvider for pgvector RAG indexing and query embedding."""
     settings = get_settings()
+    base_url = settings.embedding_base_url or settings.llm_base_url
+    if base_url and settings.embedding_provider != "none":
+        from openinsure.infrastructure.retrieval.embeddings import OpenAICompatibleEmbeddingProvider
+
+        return OpenAICompatibleEmbeddingProvider(
+            base_url=base_url,
+            model=settings.embedding_model,
+            api_key=settings.embedding_api_key or settings.llm_api_key,
+        )
+    from openinsure.infrastructure.retrieval.embeddings import DeterministicLocalEmbeddingProvider
+
+    return DeterministicLocalEmbeddingProvider()
+
+
+@lru_cache
+def get_pgvector_knowledge_store() -> Any:
+    """Return a PgVectorKnowledgeStore when ``knowledge_provider='pgvector'``."""
+    settings = get_settings()
+    if settings.resolved_knowledge_provider != "pgvector":
+        return None
+    from openinsure.infrastructure.retrieval.pgvector_store import PgVectorKnowledgeStore
+
+    return PgVectorKnowledgeStore(_require_pg(), embedding_provider=get_embedding_provider())
+
+
+@lru_cache
+def get_object_storage() -> Any:
+    """Return the configured ObjectStorage adapter (MinIO/S3, LocalFS, or Azure Blob)."""
+    settings = get_settings()
+    provider = settings.resolved_storage_provider
+    if provider == "minio":
+        from openinsure.infrastructure.storage.s3_minio import MinioS3StorageAdapter
+
+        return MinioS3StorageAdapter(
+            endpoint_url=settings.s3_endpoint_url,
+            access_key=settings.s3_access_key,
+            secret_key=settings.s3_secret_key,
+            bucket_name=settings.s3_bucket_name,
+            region=settings.s3_region,
+        )
+    if provider == "local_fs":
+        from openinsure.infrastructure.storage.local_fs import LocalFsStorageAdapter
+
+        return LocalFsStorageAdapter(settings.local_storage_path)
+    if provider == "azure_blob":
+        return get_blob_storage()
+    return None
+
+
+@lru_cache
+def get_ocr_provider() -> Any:
+    """Return the configured OcrProvider (HTTP PaddleOCR/MinerU, VLM, LocalText, or Azure DI)."""
+    settings = get_settings()
+    provider = settings.resolved_ocr_provider
+    if provider == "http" and settings.ocr_endpoint_url:
+        from openinsure.infrastructure.ocr.providers import HttpOcrProvider
+
+        return HttpOcrProvider(endpoint_url=settings.ocr_endpoint_url, api_key=settings.ocr_api_key)
+    if provider == "vlm" and settings.llm_base_url and (settings.ocr_vlm_model or settings.llm_model):
+        from openinsure.infrastructure.ocr.providers import VlmOcrProvider
+
+        return VlmOcrProvider(
+            base_url=settings.llm_base_url,
+            model=settings.ocr_vlm_model or settings.llm_model,
+            api_key=settings.llm_api_key,
+        )
+    if provider == "azure_di" and settings.document_intelligence_endpoint:
+        return get_document_intelligence()
+    from openinsure.infrastructure.ocr.providers import LocalTextOcrProvider
+
+    return LocalTextOcrProvider()
+
+
+@lru_cache
+def get_knowledge_store() -> Any:
+    """Return PgVectorKnowledgeStore or CosmosKnowledgeStore when configured, else ``None``."""
+    settings = get_settings()
+    if settings.resolved_knowledge_provider == "pgvector":
+        return get_pgvector_knowledge_store()
     if settings.resolved_knowledge_provider == "azure" and settings.cosmos_endpoint:
         from openinsure.infrastructure.cosmos_nosql import CosmosKnowledgeStore
 
@@ -523,8 +602,10 @@ def get_in_memory_knowledge_store() -> Any:
 
 @lru_cache
 def get_search_adapter() -> Any:
-    """Return a shared SearchAdapter, or ``None`` when not configured."""
+    """Return PgVectorKnowledgeStore or Azure SearchAdapter when configured, else ``None``."""
     settings = get_settings()
+    if settings.resolved_knowledge_provider == "pgvector":
+        return get_pgvector_knowledge_store()
     if settings.resolved_knowledge_provider == "azure" and settings.search_endpoint:
         from openinsure.infrastructure.ai_search import SearchAdapter
 
@@ -584,6 +665,10 @@ _ALL_CACHED_FACTORIES = (
     get_subrogation_repository,
     get_event_bus,
     get_blob_storage,
+    get_embedding_provider,
+    get_pgvector_knowledge_store,
+    get_object_storage,
+    get_ocr_provider,
     get_knowledge_store,
     get_in_memory_knowledge_store,
     get_search_adapter,
