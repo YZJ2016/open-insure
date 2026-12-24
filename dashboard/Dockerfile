@@ -15,4 +15,4 @@ RUN addgroup --system appuser && adduser --system --ingroup appuser appuser \
 USER appuser
 
 EXPOSE 80
-CMD ["/bin/sh", "-c", "envsubst '$OPENINSURE_API_KEY' < /etc/nginx/conf.d/default.conf.template > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"]
+CMD ["/bin/sh", "-c", "export OPENINSURE_BACKEND_URL=\"${OPENINSURE_BACKEND_URL:-http://backend:8000}\"; envsubst '$OPENINSURE_BACKEND_URL $OPENINSURE_API_KEY' < /etc/nginx/conf.d/default.conf.template > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"]

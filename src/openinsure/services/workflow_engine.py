@@ -239,6 +239,25 @@ def get_execution_by_id(workflow_id: str) -> WorkflowExecution | None:
     return None
 
 
+def _extract_step_error(result: dict[str, Any]) -> str | None:
+    """Return an error string if an agent step result represents a failure.
+
+    Handles both internal engine errors (``_error``) and Foundry / local runtime
+    error envelopes (``error``), JSON parse failures (``parse_error``), and
+    empty fallback payloads so failed invocations are never marked completed.
+    """
+    if result.get("_error"):
+        return str(result["_error"])
+    if result.get("error"):
+        return str(result["error"])
+    resp = result.get("response")
+    if isinstance(resp, dict) and resp.get("parse_error"):
+        return "Agent response failed JSON parsing"
+    if result.get("source") == "fallback" and not resp:
+        return "Agent unavailable (empty fallback response)"
+    return None
+
+
 async def execute_workflow(
     workflow_name: str,
     entity_id: str,
@@ -343,26 +362,38 @@ async def execute_workflow(
                 skipped_steps.add(step.name)
                 continue
 
-            if "_error" in result:
+            step_error = _extract_step_error(result)
+            if step_error is not None:
                 step_record = {
                     "name": step.name,
                     "agent": step.agent,
                     "status": "failed",
-                    "error": result["_error"],
+                    "source": result.get("source", "unknown"),
+                    "error": step_error,
                     "timestamp": datetime.now(UTC).isoformat(),
                 }
                 execution.steps_completed.append(step_record)
                 if step.required:
                     execution.status = "failed"
-                    execution.error = f"Required step '{step.name}' failed: {result['_error']}"
+                    execution.error = f"Required step '{step.name}' failed: {step_error}"
                     failed_required = True
                     break
                 skipped_steps.add(step.name)
                 continue
 
             resp = result.get("response", {})
-            confidence = resp.get("confidence", 0.8) if isinstance(resp, dict) else 0.8
-            needs_human_review = confidence < 0.5
+            raw_conf = resp.get("confidence") if isinstance(resp, dict) else None
+            if raw_conf is not None:
+                try:
+                    confidence: float | None = float(raw_conf)
+                except (TypeError, ValueError):
+                    confidence = 0.0
+            elif not resp:
+                confidence = 0.0
+            else:
+                confidence = None
+
+            needs_human_review = (confidence is not None and confidence < 0.5) or not resp
 
             if needs_human_review:
                 logger.warning(
@@ -388,9 +419,10 @@ async def execute_workflow(
             execution.context[f"{step.name}_result"] = resp
 
             if needs_human_review and step.required:
+                conf_val = confidence if confidence is not None else 0.0
                 execution.status = "escalated"
                 execution.error = (
-                    f"Step '{step.name}' returned low confidence ({confidence:.2f}); flagged for human review"
+                    f"Step '{step.name}' returned low confidence ({conf_val:.2f}); flagged for human review"
                 )
                 await publish_domain_event(
                     f"workflow.{workflow_name}.escalated",
@@ -398,7 +430,7 @@ async def execute_workflow(
                     {
                         "workflow_id": execution.id,
                         "step": step.name,
-                        "confidence": confidence,
+                        "confidence": conf_val,
                         "reason": "low_confidence",
                     },
                 )
@@ -418,7 +450,7 @@ async def execute_workflow(
                         "decision_type": step.name,
                         "entity_id": entity_id,
                         "entity_type": entity_type,
-                        "confidence": float(confidence),
+                        "confidence": confidence,
                         "input_summary": {
                             "entity_id": entity_id,
                             "prompt_length": len(prompt),
@@ -426,10 +458,14 @@ async def execute_workflow(
                         },
                         "output": resp if isinstance(resp, dict) else {"raw": str(resp)[:500]},
                         "reasoning": reasoning,
-                        "model_used": "gpt-5.1",
+                        "model_used": result.get("model") or "unknown",
                         "execution_time_ms": result.get("execution_time_ms"),
                         "human_oversight": (
-                            "required" if confidence < 0.7 else "recommended" if needs_human_review else "none"
+                            "required"
+                            if (confidence is not None and confidence < 0.7)
+                            else "recommended"
+                            if needs_human_review
+                            else "none"
                         ),
                         "created_at": datetime.now(UTC).isoformat(),
                     }

@@ -1,11 +1,9 @@
 """OpenInsure — AI-Native Insurance Platform API."""
 
-import re
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
-import pyodbc
 import structlog
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,6 +17,12 @@ from openinsure.api.router import api_router
 from openinsure.config import get_settings
 from openinsure.domain.exceptions import DomainError
 from openinsure.i18n import get_locale, localize_http_detail
+from openinsure.infrastructure.exceptions import (
+    DatabaseIntegrityError,
+    get_optional_pyodbc_integrity_error,
+    parse_constraint_name,
+)
+from openinsure.infrastructure.observability import configure_observability
 from openinsure.infrastructure.repository import IntegrityConstraintError
 from openinsure.logging import redact_pii_processor
 from openinsure.rate_limit import limiter
@@ -65,11 +69,24 @@ def create_app() -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        settings.validate_provider_requirements()
         logger.info("openinsure.startup", version=settings.app_version)
-        logger.info("openinsure.storage_mode", mode=settings.storage_mode)
+        logger.info(
+            "openinsure.providers",
+            storage_mode=settings.storage_mode,
+            database=settings.resolved_database_provider,
+            agent_runtime=settings.resolved_agent_runtime,
+            llm=settings.resolved_llm_provider,
+            knowledge=settings.resolved_knowledge_provider,
+            storage=settings.resolved_storage_provider,
+            ocr=settings.resolved_ocr_provider,
+            event_bus=settings.resolved_event_bus_provider,
+            auth=settings.resolved_auth_provider,
+            observability=settings.resolved_observability_provider,
+        )
 
         # Auto-apply SQL migrations on startup when Azure SQL is configured
-        if settings.storage_mode == "azure" and settings.sql_connection_string:
+        if settings.resolved_database_provider == "azure_sql" and settings.sql_connection_string:
             try:
                 from openinsure.infrastructure.auto_migrate import apply_pending_migrations
 
@@ -177,32 +194,28 @@ def create_app() -> FastAPI:
         "UQ_renewal_active": "An active renewal already exists for this policy",
     }
 
-    def _parse_constraint_name(error_msg: str) -> str | None:
-        """Extract constraint name from a pyodbc IntegrityError message."""
-        match = re.search(r"constraint ['\"]?(\w+)['\"]?", error_msg, re.IGNORECASE)
-        if match:
-            return match.group(1)
-        # Unique index violations use different wording
-        match = re.search(r"index ['\"]?(\w+)['\"]?", error_msg, re.IGNORECASE)
-        return match.group(1) if match else None
-
-    @app.exception_handler(pyodbc.IntegrityError)
-    async def _integrity_error_handler(request: Request, exc: pyodbc.IntegrityError) -> JSONResponse:
+    async def _handle_integrity_violation(
+        request: Request,
+        error_msg: str,
+        *,
+        constraint: str | None = None,
+        is_unique_hint: bool = False,
+        is_check_hint: bool = False,
+    ) -> JSONResponse:
         request_id = str(uuid4())
-        error_msg = str(exc)
-        constraint = _parse_constraint_name(error_msg)
-        friendly = constraint_messages.get(constraint or "", "")
+        resolved_constraint = constraint or parse_constraint_name(error_msg)
+        friendly = constraint_messages.get(resolved_constraint or "", "")
 
         logger.warning(
             "constraint_violation",
             path=request.url.path,
-            constraint=constraint,
+            constraint=resolved_constraint,
             request_id=request_id,
         )
 
         # CHECK constraint violations → 422; UNIQUE violations → 409
-        is_unique = constraint and constraint.startswith("UQ_")
-        is_check = constraint and constraint.startswith("CK_")
+        is_unique = is_unique_hint or bool(resolved_constraint and resolved_constraint.startswith("UQ_"))
+        is_check = is_check_hint or bool(resolved_constraint and resolved_constraint.startswith("CK_"))
 
         if is_unique:
             return JSONResponse(
@@ -211,7 +224,7 @@ def create_app() -> FastAPI:
                     error=friendly or "Duplicate record violates uniqueness constraint",
                     code="CONFLICT",
                     request_id=request_id,
-                    reason=constraint,
+                    reason=resolved_constraint,
                 ),
             )
         if is_check:
@@ -221,7 +234,7 @@ def create_app() -> FastAPI:
                     error=friendly or "Value violates a business validation rule",
                     code="VALIDATION_ERROR",
                     request_id=request_id,
-                    reason=constraint,
+                    reason=resolved_constraint,
                 ),
             )
         # Fallback for other integrity errors (FK violations, etc.)
@@ -231,9 +244,26 @@ def create_app() -> FastAPI:
                 error=friendly or "Data integrity constraint violated",
                 code="INTEGRITY_ERROR",
                 request_id=request_id,
-                reason=constraint,
+                reason=resolved_constraint,
             ),
         )
+
+    @app.exception_handler(DatabaseIntegrityError)
+    async def _db_integrity_error_handler(request: Request, exc: DatabaseIntegrityError) -> JSONResponse:
+        return await _handle_integrity_violation(
+            request,
+            str(exc),
+            constraint=exc.constraint,
+            is_unique_hint=exc.is_unique,
+            is_check_hint=exc.is_check,
+        )
+
+    _pyodbc_integrity_err = get_optional_pyodbc_integrity_error()
+    if _pyodbc_integrity_err is not None:
+
+        @app.exception_handler(_pyodbc_integrity_err)
+        async def _pyodbc_integrity_error_handler(request: Request, exc: Exception) -> JSONResponse:
+            return await _handle_integrity_violation(request, str(exc))
 
     @app.exception_handler(IntegrityConstraintError)
     async def _fk_restrict_handler(request: Request, exc: IntegrityConstraintError) -> JSONResponse:
@@ -324,6 +354,9 @@ def create_app() -> FastAPI:
 
     # Include API router
     app.include_router(api_router)
+
+    # Observability (OpenTelemetry OTLP or optional Azure Monitor)
+    configure_observability(app, settings)
 
     return app
 

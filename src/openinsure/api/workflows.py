@@ -109,6 +109,7 @@ async def run_new_business_workflow(
         submission_id,
         "submission",
         submission,
+        product_id=submission.get("product_id"),
     )
     return _execution_to_response(execution)
 
@@ -131,6 +132,7 @@ async def run_claims_workflow(
         claim_id,
         "claim",
         claim,
+        product_id=claim.get("product_id"),
     )
     return _execution_to_response(execution)
 
@@ -153,6 +155,7 @@ async def run_renewal_workflow(
         policy_id,
         "policy",
         policy,
+        product_id=policy.get("product_id"),
     )
     return _execution_to_response(execution)
 
