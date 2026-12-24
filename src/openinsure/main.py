@@ -111,18 +111,19 @@ def create_app() -> FastAPI:
                 logger.warning("openinsure.postgres.schema_failed", error=str(exc))
 
         # Seed sample data when (debug + memory) or explicitly enabled via OPENINSURE_SEED_SAMPLE_DATA=true.
-        # Idempotent: only seeds when the database has no existing products/submissions.
+        # Idempotent: only seeds when there are no existing submissions/policies
+        # (InMemoryProductRepository pre-loads catalog products on init, so submissions/policies are the reliable guard).
         should_seed = (settings.debug and settings.resolved_database_provider == "memory") or settings.seed_sample_data
         if should_seed:
             try:
                 from openinsure.infrastructure.factory import (
-                    get_product_repository,
+                    get_policy_repository,
                     get_submission_repository,
                 )
 
-                existing_products = await get_product_repository().count()
                 existing_subs = await get_submission_repository().count()
-                if existing_products == 0 and existing_subs == 0:
+                existing_policies = await get_policy_repository().count()
+                if existing_subs == 0 and existing_policies == 0:
                     from openinsure.infrastructure.seed_data import seed_sample_data
 
                     await seed_sample_data()
@@ -135,8 +136,8 @@ def create_app() -> FastAPI:
                     logger.info(
                         "openinsure.seed_data",
                         status="skipped_not_empty",
-                        products=existing_products,
                         submissions=existing_subs,
+                        policies=existing_policies,
                     )
             except Exception as exc:
                 logger.warning("openinsure.seed_data.failed", error=str(exc))
