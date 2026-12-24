@@ -8,9 +8,15 @@ const client = axios.create({
 });
 
 client.interceptors.request.use((config) => {
-  const role = localStorage.getItem('openinsure_role');
-  if (role) {
-    config.headers['X-User-Role'] = role;
+  const accessToken = sessionStorage.getItem('openinsure_access_token');
+  if (accessToken) {
+    config.headers['Authorization'] = `Bearer ${accessToken}`;
+  } else {
+    const authMode = import.meta.env.VITE_AUTH_MODE ?? 'dev';
+    const role = localStorage.getItem('openinsure_role');
+    if (authMode === 'dev' && role) {
+      config.headers['X-User-Role'] = role;
+    }
   }
   config.headers['Accept-Language'] = normalizeLocale(
     i18n.resolvedLanguage ?? i18n.language,

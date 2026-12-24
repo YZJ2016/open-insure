@@ -474,9 +474,18 @@ def get_subrogation_repository() -> BaseRepository:
 
 @lru_cache
 def get_event_bus() -> Any:
-    """Return a shared EventBus adapter, or ``None`` when not configured."""
+    """Return a shared EventBus adapter (RabbitMQ or Azure), or ``None`` when not configured."""
     settings = get_settings()
-    if settings.resolved_event_bus_provider == "azure" and settings.eventgrid_endpoint:
+    provider = settings.resolved_event_bus_provider
+    if provider == "rabbitmq" and settings.rabbitmq_url:
+        from openinsure.infrastructure.messaging.rabbitmq import RabbitMQEventBus
+
+        return RabbitMQEventBus(
+            settings.rabbitmq_url,
+            exchange_name=settings.rabbitmq_exchange,
+            default_queue_name=settings.rabbitmq_queue,
+        )
+    if provider == "azure" and settings.eventgrid_endpoint:
         from openinsure.infrastructure.event_bus import EventBusAdapter
 
         return EventBusAdapter(

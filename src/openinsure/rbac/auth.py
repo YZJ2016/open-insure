@@ -128,8 +128,82 @@ def _validate_jwt(token: str, settings: Settings) -> dict[str, Any]:
     return claims
 
 
+_OIDC_DISCOVERY_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
+_OIDC_CACHE_TTL_SECONDS = 300.0
+
+
+def _fetch_oidc_discovery(discovery_url: str) -> dict[str, Any]:
+    """Fetch and cache an OpenID Connect discovery document."""
+    now = time.monotonic()
+    cached = _OIDC_DISCOVERY_CACHE.get(discovery_url)
+    if cached and (now - cached[0]) < _OIDC_CACHE_TTL_SECONDS:
+        return cached[1]
+    import httpx
+
+    resp = httpx.get(discovery_url, timeout=10.0)
+    resp.raise_for_status()
+    doc: dict[str, Any] = resp.json()
+    _OIDC_DISCOVERY_CACHE[discovery_url] = (now, doc)
+    return doc
+
+
+def _resolve_jwks_uri(settings: Settings) -> str:
+    """Resolve JWKS URI via standard OIDC Discovery, falling back to Entra/well-known conventions."""
+    discovery_url = settings.oidc_discovery_url
+    if not discovery_url and settings.jwt_issuer and "login.microsoftonline.com" not in settings.jwt_issuer:
+        discovery_url = settings.jwt_issuer.rstrip("/") + "/.well-known/openid-configuration"
+
+    if discovery_url:
+        try:
+            doc = _fetch_oidc_discovery(discovery_url)
+            if doc.get("jwks_uri"):
+                return str(doc["jwks_uri"])
+        except Exception as exc:
+            logger.warning("oidc.discovery_failed", url=discovery_url, error=str(exc))
+
+    issuer = settings.jwt_issuer
+    if "login.microsoftonline.com" in issuer:
+        tenant = issuer.rstrip("/").split("/")[-2]
+        return f"https://login.microsoftonline.com/{tenant}/discovery/v2.0/keys"
+    return issuer.rstrip("/") + "/.well-known/jwks.json"
+
+
+def extract_roles_from_claims(claims: dict[str, Any], settings: Settings) -> list[str]:
+    """Extract normalized role names from Entra ID, Keycloak, or standard OIDC JWT claims."""
+    roles: list[str] = []
+
+    def _add(raw: Any) -> None:
+        if isinstance(raw, list):
+            for item in raw:
+                s = str(item).strip()
+                if s and s not in roles:
+                    roles.append(s)
+        elif isinstance(raw, str) and raw.strip():
+            if raw.strip() not in roles:
+                roles.append(raw.strip())
+
+    # 1. Configured primary role claim (default: "roles", used by Entra ID & custom OIDC)
+    _add(claims.get(settings.oidc_role_claim))
+    if settings.oidc_role_claim != "roles":
+        _add(claims.get("roles"))
+
+    # 2. Keycloak realm_access.roles
+    realm_access = claims.get("realm_access")
+    if isinstance(realm_access, dict):
+        _add(realm_access.get("roles"))
+
+    # 3. Keycloak resource_access.<client_id>.roles
+    resource_access = claims.get("resource_access")
+    if isinstance(resource_access, dict):
+        client_id = settings.oidc_client_id or settings.jwt_audience
+        if client_id and isinstance(resource_access.get(client_id), dict):
+            _add(resource_access[client_id].get("roles"))
+
+    return roles
+
+
 def _validate_jwt_production(token: str, settings: Settings) -> dict[str, Any]:
-    """Full JWKS-based JWT validation for Entra ID tokens."""
+    """Full JWKS-based JWT validation supporting Standard OIDC (Keycloak/Authing) and Entra ID."""
     import jwt as pyjwt
     from jwt import PyJWKClient
 
@@ -137,23 +211,14 @@ def _validate_jwt_production(token: str, settings: Settings) -> dict[str, Any]:
         msg = "jwt_issuer and jwt_audience must be configured in production mode"
         raise ValueError(msg)
 
-    # Entra ID v2 JWKS endpoint (derived from issuer)
-    issuer = settings.jwt_issuer
-    # Standard OIDC: https://login.microsoftonline.com/{tenant}/v2.0
-    # JWKS:          https://login.microsoftonline.com/{tenant}/discovery/v2.0/keys
-    if "login.microsoftonline.com" in issuer:
-        tenant = issuer.rstrip("/").split("/")[-2]
-        jwks_url = f"https://login.microsoftonline.com/{tenant}/discovery/v2.0/keys"
-    else:
-        jwks_url = issuer.rstrip("/") + "/.well-known/jwks.json"
-
+    jwks_url = _resolve_jwks_uri(settings)
     jwk_client = PyJWKClient(jwks_url)
     signing_key = jwk_client.get_signing_key_from_jwt(token)
 
     claims: dict[str, Any] = pyjwt.decode(
         token,
         signing_key.key,
-        algorithms=["RS256"],
+        algorithms=["RS256", "ES256"],
         audience=settings.jwt_audience,
         issuer=settings.jwt_issuer,
     )
@@ -247,9 +312,9 @@ async def get_current_user(
             ) from exc
         return CurrentUser(
             user_id=claims.get("sub", "unknown"),
-            email=claims.get("email", ""),
-            display_name=claims.get("name", "JWT User"),
-            roles=claims.get("roles", []),
+            email=claims.get("email") or claims.get("preferred_username") or claims.get("upn") or "",
+            display_name=claims.get("name") or claims.get("preferred_username") or "JWT User",
+            roles=extract_roles_from_claims(claims, settings),
             deployment_type=deployment_type,
         )
 

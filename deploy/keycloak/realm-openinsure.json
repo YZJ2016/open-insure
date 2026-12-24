@@ -1,0 +1,53 @@
+{
+  "realm": "openinsure",
+  "enabled": true,
+  "displayName": "OpenInsure Self-Hosted",
+  "roles": {
+    "realm": [
+      { "name": "ceo", "description": "Chief Executive Officer" },
+      { "name": "cuo", "description": "Chief Underwriting Officer" },
+      { "name": "senior_underwriter", "description": "Senior Underwriter" },
+      { "name": "uw_analyst", "description": "Underwriting Analyst" },
+      { "name": "claims_manager", "description": "Claims Manager" },
+      { "name": "claims_adjuster", "description": "Claims Adjuster" },
+      { "name": "cfo", "description": "Chief Financial Officer" },
+      { "name": "compliance_officer", "description": "Compliance Officer" },
+      { "name": "product_manager", "description": "Product Manager" },
+      { "name": "operations", "description": "Operations" },
+      { "name": "broker", "description": "External Broker" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "openinsure-dashboard",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000"]
+    },
+    {
+      "clientId": "openinsure-api",
+      "enabled": true,
+      "bearerOnly": true
+    }
+  ],
+  "users": [
+    {
+      "username": "cuo@openinsure.local",
+      "email": "cuo@openinsure.local",
+      "firstName": "Chief",
+      "lastName": "Underwriter",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "OpenInsureDev!2026", "temporary": true }
+      ],
+      "realmRoles": ["cuo"]
+    }
+  ]
+}

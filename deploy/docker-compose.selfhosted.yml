@@ -1,0 +1,138 @@
+# Full-stack self-hosted (non-Azure) OpenInsure deployment
+# Usage:
+#   cp deploy/.env.selfhosted.example deploy/.env.selfhosted
+#   docker compose -f deploy/docker-compose.selfhosted.yml --env-file deploy/.env.selfhosted up -d
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-openinsure}
+      POSTGRES_USER: ${POSTGRES_USER:-openinsure}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openinsure_dev_change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-openinsure} -d ${POSTGRES_DB:-openinsure}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin_change_me}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-openinsure}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-openinsure_mq_change_me}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin_change_me}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak/realm-openinsure.json:/opt/keycloak/data/import/realm-openinsure.json:ro
+
+  backend:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      OPENINSURE_STORAGE_MODE: selfhosted
+      OPENINSURE_DEBUG: ${OPENINSURE_DEBUG:-false}
+      OPENINSURE_POSTGRES_URL: postgresql+asyncpg://${POSTGRES_USER:-openinsure}:${POSTGRES_PASSWORD:-openinsure_dev_change_me}@postgres:5432/${POSTGRES_DB:-openinsure}
+      OPENINSURE_S3_ENDPOINT_URL: http://minio:9000
+      OPENINSURE_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      OPENINSURE_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin_change_me}
+      OPENINSURE_S3_BUCKET_NAME: ${S3_BUCKET_NAME:-openinsure-documents}
+      OPENINSURE_RABBITMQ_URL: amqp://${RABBITMQ_USER:-openinsure}:${RABBITMQ_PASS:-openinsure_mq_change_me}@rabbitmq:5672/
+      OPENINSURE_LLM_BASE_URL: ${OPENINSURE_LLM_BASE_URL:-http://host.docker.internal:8001/v1}
+      OPENINSURE_LLM_API_KEY: ${OPENINSURE_LLM_API_KEY:-}
+      OPENINSURE_LLM_MODEL: ${OPENINSURE_LLM_MODEL:-qwen2.5-72b-instruct}
+      OPENINSURE_EMBEDDING_BASE_URL: ${OPENINSURE_EMBEDDING_BASE_URL:-}
+      OPENINSURE_EMBEDDING_MODEL: ${OPENINSURE_EMBEDDING_MODEL:-bge-m3}
+      OPENINSURE_OCR_ENDPOINT_URL: ${OPENINSURE_OCR_ENDPOINT_URL:-}
+      OPENINSURE_OIDC_DISCOVERY_URL: http://keycloak:8080/realms/openinsure/.well-known/openid-configuration
+      OPENINSURE_JWT_ISSUER: http://localhost:8080/realms/openinsure
+      OPENINSURE_JWT_AUDIENCE: openinsure-api
+      OPENINSURE_OIDC_CLIENT_ID: openinsure-api
+      OPENINSURE_REQUIRE_AUTH: ${OPENINSURE_REQUIRE_AUTH:-false}
+      OPENINSURE_OTEL_EXPORTER_OTLP_ENDPOINT: ${OPENINSURE_OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OPENINSURE_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  outbox-worker:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["python", "-m", "openinsure.workers.outbox_publisher"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      OPENINSURE_STORAGE_MODE: selfhosted
+      OPENINSURE_POSTGRES_URL: postgresql+asyncpg://${POSTGRES_USER:-openinsure}:${POSTGRES_PASSWORD:-openinsure_dev_change_me}@postgres:5432/${POSTGRES_DB:-openinsure}
+      OPENINSURE_RABBITMQ_URL: amqp://${RABBITMQ_USER:-openinsure}:${RABBITMQ_PASS:-openinsure_mq_change_me}@rabbitmq:5672/
+
+  dashboard:
+    build:
+      context: ../dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      OPENINSURE_BACKEND_URL: http://backend:8000
+      OPENINSURE_API_KEY: ${OPENINSURE_API_KEY:-}
+
+volumes:
+  pg_data:
+  minio_data:
+  rabbitmq_data:

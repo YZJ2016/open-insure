@@ -44,7 +44,10 @@ from typing import Any, ClassVar
 
 import httpx
 import structlog
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.fastmcp import FastMCP
+except ImportError:
+    from mcp.server.mcpserver import MCPServer as FastMCP  # type: ignore[no-redef]
 
 logger = structlog.get_logger()
 
@@ -122,21 +125,36 @@ def _api_url(path: str) -> str:
     return f"{_BASE_URL}/api/v1{path}"
 
 
+def _build_auth_headers(*, idempotency_key: str | None = None) -> dict[str, str]:
+    """Build outbound authentication and idempotency headers for MCP -> REST calls."""
+    headers: dict[str, str] = {}
+    bearer = os.environ.get("OPENINSURE_MCP_BEARER_TOKEN", "").strip()
+    api_key = os.environ.get("OPENINSURE_API_KEY", "").strip()
+    if bearer:
+        headers["Authorization"] = f"Bearer {bearer}"
+    if api_key:
+        headers["X-API-Key"] = api_key
+    if idempotency_key:
+        headers["Idempotency-Key"] = idempotency_key
+    return headers
+
+
 async def _request(
     method: str,
     path: str,
     *,
     json_body: dict[str, Any] | None = None,
     params: dict[str, Any] | None = None,
+    idempotency_key: str | None = None,
 ) -> dict[str, Any] | list[Any]:
-    """Send an HTTP request to the FastAPI backend and return parsed JSON."""
+    """Send an authenticated HTTP request to the FastAPI backend and return parsed JSON."""
     url = _api_url(path)
-    # Strip None values from query params
     if params:
         params = {k: v for k, v in params.items() if v is not None}
 
+    headers = _build_auth_headers(idempotency_key=idempotency_key)
     async with httpx.AsyncClient(timeout=60.0) as client:
-        resp = await client.request(method, url, json=json_body, params=params)
+        resp = await client.request(method, url, json=json_body, params=params, headers=headers)
         resp.raise_for_status()
         return resp.json()
 
@@ -260,7 +278,14 @@ async def quote_submission(
         JSON with premium, risk factors, and confidence score.
     """
     try:
-        result = await _request("POST", f"/submissions/{submission_id}/quote")
+        quote_body = {
+            "annual_revenue": annual_revenue,
+            "employee_count": employee_count,
+            "security_score": security_score,
+            "limit": limit,
+            "deductible": deductible,
+        }
+        result = await _request("POST", f"/submissions/{submission_id}/quote", json_body=quote_body)
         logger.info("mcp.quote_submission", submission_id=submission_id)
         return json.dumps(result, default=str)
     except httpx.HTTPStatusError as exc:
@@ -281,7 +306,12 @@ async def bind_submission(submission_id: str, payment_method: str = "invoice") -
         JSON with the new policy record.
     """
     try:
-        result = await _request("POST", f"/submissions/{submission_id}/bind")
+        result = await _request(
+            "POST",
+            f"/submissions/{submission_id}/bind",
+            json_body={"payment_method": payment_method},
+            idempotency_key=f"bind:{submission_id}",
+        )
         logger.info("mcp.bind_submission", submission_id=submission_id)
         return json.dumps(result, default=str)
     except httpx.HTTPStatusError as exc:
