@@ -50,6 +50,8 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     debug: bool = False
     log_level: str = "INFO"
+    auto_migrate: bool = True
+    seed_sample_data: bool = False
 
     # ------------------------------------------------------------------
     # Provider selectors (empty string = derive from storage_mode)

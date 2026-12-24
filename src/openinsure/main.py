@@ -98,12 +98,48 @@ def create_app() -> FastAPI:
             except Exception as exc:
                 logger.warning("openinsure.migrations.failed", error=str(exc))
 
-        # Seed sample data only in debug / local-dev mode with in-memory storage
-        if settings.debug and settings.storage_mode == "memory":
-            from openinsure.infrastructure.seed_data import seed_sample_data
+        # Auto-create PostgreSQL tables on startup when auto_migrate is enabled
+        if settings.resolved_database_provider == "postgresql" and settings.auto_migrate:
+            try:
+                from openinsure.infrastructure.factory import get_postgres_database_adapter
 
-            await seed_sample_data()
-            logger.info("openinsure.seed_data", status="loaded")
+                pg_db = get_postgres_database_adapter()
+                if pg_db is not None:
+                    await pg_db.create_all_tables()
+                    logger.info("openinsure.postgres.schema", status="ready")
+            except Exception as exc:
+                logger.warning("openinsure.postgres.schema_failed", error=str(exc))
+
+        # Seed sample data when (debug + memory) or explicitly enabled via OPENINSURE_SEED_SAMPLE_DATA=true.
+        # Idempotent: only seeds when the database has no existing products/submissions.
+        should_seed = (settings.debug and settings.resolved_database_provider == "memory") or settings.seed_sample_data
+        if should_seed:
+            try:
+                from openinsure.infrastructure.factory import (
+                    get_product_repository,
+                    get_submission_repository,
+                )
+
+                existing_products = await get_product_repository().count()
+                existing_subs = await get_submission_repository().count()
+                if existing_products == 0 and existing_subs == 0:
+                    from openinsure.infrastructure.seed_data import seed_sample_data
+
+                    await seed_sample_data()
+                    logger.info(
+                        "openinsure.seed_data",
+                        status="loaded",
+                        database=settings.resolved_database_provider,
+                    )
+                else:
+                    logger.info(
+                        "openinsure.seed_data",
+                        status="skipped_not_empty",
+                        products=existing_products,
+                        submissions=existing_subs,
+                    )
+            except Exception as exc:
+                logger.warning("openinsure.seed_data.failed", error=str(exc))
 
         # Always populate the in-memory escalation queue from existing repo data,
         # since it isn't persisted across restarts regardless of storage mode.

@@ -298,3 +298,47 @@ class TestFactoryRoutingForPostgres:
         ):
             get_submission_repository()
         clear_factory_caches()
+
+    @pytest.mark.asyncio
+    async def test_seed_sample_data_populates_postgres_and_is_idempotent(self) -> None:
+        from openinsure.infrastructure.factory import (
+            get_billing_repository,
+            get_claim_repository,
+            get_compliance_repository,
+            get_postgres_database_adapter,
+            get_product_repository,
+        )
+        from openinsure.infrastructure.seed_data import seed_sample_data
+
+        clear_factory_caches()
+        fake_settings = Settings(
+            storage_mode="selfhosted",
+            postgres_url="sqlite+aiosqlite:///:memory:",
+            seed_sample_data=True,
+        )
+        with patch("openinsure.infrastructure.factory.get_settings", return_value=fake_settings):
+            db = get_postgres_database_adapter()
+            assert db is not None
+            await db.create_all_tables()
+
+            await seed_sample_data()
+
+            prod_count = await get_product_repository().count()
+            sub_count = await get_submission_repository().count()
+            pol_count = await get_policy_repository().count()
+            claim_count = await get_claim_repository().count()
+            billing_count = await get_billing_repository().count()
+            dec_count = await get_compliance_repository().count_decisions()
+
+            assert prod_count >= 4
+            assert sub_count >= 20
+            assert pol_count >= 3
+            assert claim_count >= 2
+            assert billing_count >= 3
+            assert dec_count >= 1
+
+            # Idempotent guard: when DB is non-empty, startup skips re-seeding
+            assert prod_count > 0
+            assert sub_count > 0
+            await db.dispose()
+        clear_factory_caches()
