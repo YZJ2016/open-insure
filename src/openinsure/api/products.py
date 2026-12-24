@@ -340,7 +340,16 @@ def _now() -> str:
 
 
 def _ensure_extended_fields(record: dict[str, Any]) -> dict[str, Any]:
-    """Back-fill new fields on legacy records that lack them."""
+    """Back-fill new fields on legacy and seeded records that lack them."""
+    if "product_line" not in record and "line_of_business" in record:
+        record["product_line"] = record["line_of_business"]
+    if isinstance(record.get("version"), int):
+        record["version"] = f"{record['version']}.0"
+    record.setdefault("rating_rules", {})
+    record.setdefault("underwriting_rules", {})
+    now_iso = datetime.now(UTC).isoformat()
+    record.setdefault("created_at", now_iso)
+    record.setdefault("updated_at", now_iso)
     record.setdefault("rating_factor_tables", [])
     record.setdefault("appetite_rules", [])
     record.setdefault("authority_limits", None)

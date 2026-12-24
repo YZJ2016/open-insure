@@ -11,7 +11,8 @@ function humanize(slug: string): string {
 }
 
 /** Full display name for a LOB slug (e.g. "tech_eo" -> "Technology E&O") */
-export function lobDisplayName(lob: string): string {
+export function lobDisplayName(lob: string | null | undefined): string {
+  if (!lob || typeof lob !== 'string') return '—';
   const key = `lob:display.${lob}`;
   if (i18n.exists(key)) {
     return i18n.t(key as never);
@@ -20,7 +21,8 @@ export function lobDisplayName(lob: string): string {
 }
 
 /** Short display name for table columns (e.g. "professional_liability" -> "Prof Liability") */
-export function lobShortName(lob: string): string {
+export function lobShortName(lob: string | null | undefined): string {
+  if (!lob || typeof lob !== 'string') return '—';
   const key = `lob:short.${lob}`;
   if (i18n.exists(key)) {
     return i18n.t(key as never);

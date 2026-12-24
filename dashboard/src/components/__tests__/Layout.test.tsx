@@ -118,9 +118,9 @@ describe('Layout', () => {
     expect(names.length).toBeGreaterThanOrEqual(1)
   })
 
-  it('renders OpenInsure branding', () => {
+  it('renders platform branding', () => {
     renderLayout()
-    const brands = screen.getAllByText('OpenInsure')
+    const brands = screen.getAllByText('Smart Insurance Platform')
     expect(brands.length).toBeGreaterThanOrEqual(1)
   })
 

@@ -288,7 +288,7 @@ const Layout: React.FC = () => {
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200/60 bg-white/80 px-6 backdrop-blur-sm">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 text-xs font-bold text-white">
-              OI
+              AI
             </div>
             <span className="text-sm font-bold text-slate-900">{t('common:appName')}</span>
           </div>
@@ -338,7 +338,7 @@ const Layout: React.FC = () => {
           {/* Logo */}
           <div className={`flex h-14 items-center ${collapsed ? 'justify-center' : 'gap-2.5'} border-b border-slate-100 px-3`}>
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-600 text-[11px] font-bold text-white shadow-sm shadow-indigo-500/20">
-              OI
+              AI
             </div>
             {!collapsed && (
               <div className="flex flex-col min-w-0">

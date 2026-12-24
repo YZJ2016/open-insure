@@ -51,7 +51,7 @@ const Login: React.FC = () => {
           {/* Logo + Header */}
           <div className="text-center mb-10">
             <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-lg font-bold text-white shadow-lg shadow-indigo-500/25 mb-4">
-              OI
+              AI
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               {t('common:appName')}
