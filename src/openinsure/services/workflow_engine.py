@@ -258,6 +258,17 @@ def _extract_step_error(result: dict[str, Any]) -> str | None:
     return None
 
 
+def _resolve_workflow_agent_client() -> Any:
+    """Return LocalAgentRuntime when configured for local runtime, else FoundryAgentClient."""
+    from openinsure.config import get_settings
+
+    if get_settings().resolved_agent_runtime == "local":
+        from openinsure.agents.runtime import get_agent_runtime
+
+        return get_agent_runtime()
+    return get_foundry_client()
+
+
 async def execute_workflow(
     workflow_name: str,
     entity_id: str,
@@ -265,6 +276,9 @@ async def execute_workflow(
     initial_data: dict[str, Any],
     *,
     product_id: str | None = None,
+    _resume_execution: WorkflowExecution | None = None,
+    _completed_steps: set[str] | None = None,
+    _skipped_steps: set[str] | None = None,
 ) -> WorkflowExecution:
     """Execute a multi-agent workflow, running independent steps concurrently.
 
@@ -289,18 +303,22 @@ async def execute_workflow(
     if not definition:
         raise ValueError(f"Unknown workflow: {workflow_name}")
 
-    execution = WorkflowExecution(workflow_name, entity_id, entity_type)
-    execution.context["entity_data"] = initial_data
-    foundry = get_foundry_client()
-
-    await publish_domain_event(
-        f"workflow.{workflow_name}.started",
-        f"/{entity_type}/{entity_id}",
-        {"workflow_id": execution.id, "entity_id": entity_id},
+    is_resume = _resume_execution is not None
+    execution = (
+        _resume_execution if _resume_execution is not None else WorkflowExecution(workflow_name, entity_id, entity_type)
     )
+    execution.context.setdefault("entity_data", initial_data)
+    foundry = _resolve_workflow_agent_client()
 
-    completed_steps: set[str] = set()
-    skipped_steps: set[str] = set()
+    if not is_resume:
+        await publish_domain_event(
+            f"workflow.{workflow_name}.started",
+            f"/{entity_type}/{entity_id}",
+            {"workflow_id": execution.id, "entity_id": entity_id},
+        )
+
+    completed_steps: set[str] = set(_completed_steps or ())
+    skipped_steps: set[str] = set(_skipped_steps or ())
     failed_required: bool = False
 
     while not failed_required:
@@ -495,7 +513,8 @@ async def execute_workflow(
     )
 
     # Store in history and persist to workflow execution repository
-    _execution_history.append(execution)
+    if execution not in _execution_history:
+        _execution_history.append(execution)
     if len(_execution_history) > _MAX_HISTORY:
         _execution_history[:] = _execution_history[-_MAX_HISTORY:]
 
@@ -521,6 +540,99 @@ async def execute_workflow(
         logger.debug("workflow.persistence_failed", workflow_id=execution.id, exc_info=True)
 
     return execution
+
+
+async def resume_workflow(
+    workflow_id: str,
+    *,
+    decision: str,
+    reviewer: str,
+    notes: str = "",
+    override_output: dict[str, Any] | None = None,
+) -> WorkflowExecution:
+    """Resume or reject an escalated workflow execution from its persisted checkpoint."""
+    execution = get_execution_by_id(workflow_id)
+    if execution is None:
+        from openinsure.infrastructure.factory import get_workflow_execution_repository
+
+        stored = await get_workflow_execution_repository().get_by_id(workflow_id)
+        if stored is None:
+            raise ValueError(f"Workflow execution '{workflow_id}' not found")
+        execution = WorkflowExecution(
+            stored["workflow_name"],
+            stored["entity_id"],
+            stored["entity_type"],
+        )
+        execution.id = stored["id"]
+        execution.status = stored["status"]
+        execution.steps_completed = list(stored.get("steps_completed", []))
+        execution.context = dict(stored.get("context", {}))
+        execution.started_at = str(stored.get("started_at", execution.started_at))
+        execution.completed_at = stored.get("completed_at")
+        execution.error = stored.get("error")
+        _execution_history.append(execution)
+
+    if execution.status != "escalated":
+        raise ValueError(f"Workflow '{workflow_id}' is in status '{execution.status}', not 'escalated'")
+
+    execution.context["human_review"] = {
+        "reviewer": reviewer,
+        "decision": decision,
+        "notes": notes,
+        "reviewed_at": datetime.now(UTC).isoformat(),
+    }
+
+    if decision.lower() == "reject":
+        execution.status = "rejected"
+        execution.error = f"Rejected by {reviewer}: {notes}" if notes else f"Rejected by {reviewer}"
+        execution.completed_at = datetime.now(UTC).isoformat()
+        await publish_domain_event(
+            f"workflow.{execution.workflow_name}.rejected",
+            f"/{execution.entity_type}/{execution.entity_id}",
+            {"workflow_id": execution.id, "reviewer": reviewer, "notes": notes},
+        )
+        from openinsure.infrastructure.factory import get_workflow_execution_repository
+
+        await get_workflow_execution_repository().save_execution(
+            {
+                "id": execution.id,
+                "workflow_name": execution.workflow_name,
+                "entity_id": execution.entity_id,
+                "entity_type": execution.entity_type,
+                "status": execution.status,
+                "steps_completed": execution.steps_completed,
+                "context": execution.context,
+                "started_at": execution.started_at,
+                "completed_at": execution.completed_at,
+                "error": execution.error,
+            }
+        )
+        return execution
+
+    if execution.steps_completed:
+        last_step = execution.steps_completed[-1]
+        last_step["human_review_approved"] = True
+        last_step["reviewed_by"] = reviewer
+        if override_output is not None:
+            last_step["response"] = override_output
+            execution.context[f"{last_step['name']}_result"] = override_output
+
+    completed_steps = {s["name"] for s in execution.steps_completed if s.get("status") == "completed"}
+    skipped_steps = {s["name"] for s in execution.steps_completed if s.get("status") == "skipped"}
+
+    execution.status = "running"
+    execution.error = None
+    execution.completed_at = None
+
+    return await execute_workflow(
+        execution.workflow_name,
+        execution.entity_id,
+        execution.entity_type,
+        execution.context.get("entity_data", {}),
+        _resume_execution=execution,
+        _completed_steps=completed_steps,
+        _skipped_steps=skipped_steps,
+    )
 
 
 def _evaluate_condition(condition: str, context: dict[str, Any]) -> bool:

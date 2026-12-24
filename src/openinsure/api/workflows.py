@@ -7,7 +7,7 @@ execution history.
 from __future__ import annotations
 
 import json
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -17,6 +17,7 @@ from openinsure.services.workflow_engine import (
     execute_workflow,
     get_execution_by_id,
     get_execution_history,
+    resume_workflow,
 )
 
 router = APIRouter()
@@ -169,6 +170,34 @@ async def list_workflow_history(
     executions = get_execution_history(limit=limit)
     items = [_execution_to_response(ex) for ex in executions]
     return WorkflowHistoryResponse(items=items, total=len(items))
+
+
+class WorkflowResumeRequest(BaseModel):
+    """Human review decision for resuming an escalated workflow."""
+
+    decision: Literal["approve", "reject"]
+    notes: str = ""
+    override_output: dict[str, Any] | None = None
+
+
+@router.post("/{workflow_id}/resume", response_model=WorkflowExecutionResponse)
+async def resume_workflow_execution(
+    workflow_id: str,
+    body: WorkflowResumeRequest,
+    user: CurrentUser = Depends(get_current_user),
+) -> WorkflowExecutionResponse:
+    """Resume or reject an escalated workflow execution from its persisted checkpoint."""
+    try:
+        execution = await resume_workflow(
+            workflow_id,
+            decision=body.decision,
+            reviewer=user.email or user.user_id,
+            notes=body.notes,
+            override_output=body.override_output,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return _execution_to_response(execution)
 
 
 @router.get("/{workflow_id}", response_model=WorkflowExecutionResponse)

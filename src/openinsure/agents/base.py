@@ -118,6 +118,44 @@ class InsuranceAgent(ABC):
 
         This is the primary entry point — Foundry-first by design.
         """
+        from openinsure.config import get_settings
+
+        settings = get_settings()
+        if settings.resolved_agent_runtime == "local":
+            from openinsure.agents.runtime import get_agent_runtime
+
+            runtime = get_agent_runtime()
+            if runtime.is_available:
+                prompt = self._build_prompt(task)
+                rt_result = await runtime.invoke(self.foundry_agent_name, prompt)
+                if rt_result.get("source") == "local_runtime" and not rt_result.get("error"):
+                    result = rt_result.get("response", {})
+                    if not isinstance(result, dict):
+                        result = {"output": str(result)}
+                    result["source"] = "local_runtime"
+                    result["ai_mode"] = "local_runtime"
+                    conf = rt_result.get("confidence")
+                    conf_val = float(conf) if conf is not None else 0.0
+                    decision = DecisionRecord(
+                        agent_id=self.config.agent_id,
+                        agent_version=self.config.agent_version,
+                        model_used=str(rt_result.get("model") or settings.llm_model or "unknown"),
+                        model_version=str(rt_result.get("prompt_version") or "1.0.0"),
+                        decision_type=self._get_decision_type(task),
+                        input_summary=self._summarize_input(task),
+                        output=self._summarize_output(result),
+                        confidence=conf_val,
+                        execution_time_ms=int(rt_result.get("execution_time_ms") or 0),
+                        reasoning={"source": "local_runtime", "raw": str(rt_result.get("raw", ""))[:500]},
+                    )
+                    decision.human_oversight = {
+                        "required": conf is None or conf_val < self.config.escalation_threshold,
+                        "reason": "local_runtime_assessment",
+                        "overridden": False,
+                    }
+                    self.decision_history.append(decision)
+                    return result, decision
+
         from openinsure.agents.foundry_client import get_foundry_client
 
         foundry = get_foundry_client()

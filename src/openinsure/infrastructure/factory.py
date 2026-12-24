@@ -205,7 +205,7 @@ def get_rate_adequacy_repository() -> BaseRepository:
 
 
 @lru_cache
-def get_compliance_repository() -> BaseRepository:
+def get_compliance_repository() -> Any:
     settings = get_settings()
     provider = settings.resolved_database_provider
     if provider == "postgresql":
