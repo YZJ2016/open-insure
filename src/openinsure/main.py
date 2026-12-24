@@ -131,6 +131,16 @@ def create_app() -> FastAPI:
 
         yield
 
+        if settings.resolved_database_provider == "postgresql":
+            try:
+                from openinsure.infrastructure.factory import get_postgres_database_adapter
+
+                pg_db = get_postgres_database_adapter()
+                if pg_db is not None:
+                    await pg_db.dispose()
+            except Exception:
+                logger.warning("openinsure.postgres.dispose_failed", exc_info=True)
+
         logger.info("openinsure.shutdown")
 
     app = FastAPI(

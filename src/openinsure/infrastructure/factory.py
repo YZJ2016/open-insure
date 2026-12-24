@@ -1,24 +1,32 @@
-"""Service factory — instantiates real or mock adapters based on config.
+"""Service factory — instantiates memory, Azure, or self-hosted (PostgreSQL/non-Azure) adapters.
 
-When storage_mode="memory": InMemory repositories, no Azure connections
-When storage_mode="azure": SQL repositories, real Azure adapters
+Provider selection uses ``settings.resolved_*_provider`` properties, which honor
+explicit per-component overrides and fall back to ``OPENINSURE_STORAGE_MODE``
+(``memory`` | ``azure`` | ``selfhosted``).
 """
 
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from openinsure.config import get_settings
+from openinsure.infrastructure.exceptions import ProviderNotConfiguredError
 
 if TYPE_CHECKING:
     from openinsure.infrastructure.database import DatabaseAdapter
+    from openinsure.infrastructure.postgres.database import PostgresDatabaseAdapter
     from openinsure.infrastructure.repository import BaseRepository
+
+
+# ---------------------------------------------------------------------------
+# Database adapters
+# ---------------------------------------------------------------------------
 
 
 @lru_cache
 def get_database_adapter() -> DatabaseAdapter | None:
-    """Return a shared DatabaseAdapter, or ``None`` when not configured."""
+    """Return a shared Azure SQL DatabaseAdapter, or ``None`` when not configured."""
     settings = get_settings()
     if not settings.sql_connection_string:
         return None
@@ -27,17 +35,48 @@ def get_database_adapter() -> DatabaseAdapter | None:
     return DatabaseAdapter(settings.sql_connection_string, settings.sql_database_name)
 
 
-# -- domain repositories ---------------------------------------------------
+@lru_cache
+def get_postgres_database_adapter() -> PostgresDatabaseAdapter | None:
+    """Return a shared PostgresDatabaseAdapter when PostgreSQL is active."""
+    settings = get_settings()
+    if settings.resolved_database_provider != "postgresql":
+        return None
+    if not settings.postgres_url:
+        raise ProviderNotConfiguredError("OPENINSURE_POSTGRES_URL is required when database_provider='postgresql'")
+    from openinsure.infrastructure.postgres.database import PostgresDatabaseAdapter
+
+    return PostgresDatabaseAdapter(
+        settings.postgres_url,
+        pool_size=settings.postgres_pool_size,
+        max_overflow=settings.postgres_max_overflow,
+        echo=settings.postgres_echo,
+    )
+
+
+def _require_pg() -> PostgresDatabaseAdapter:
+    db = get_postgres_database_adapter()
+    if db is None:
+        raise ProviderNotConfiguredError("PostgreSQL database adapter is not configured")
+    return db
+
+
+# ---------------------------------------------------------------------------
+# Core domain repositories (memory | azure_sql | postgresql)
+# ---------------------------------------------------------------------------
 
 
 @lru_cache
 def get_submission_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresSubmissionRepository
+
+        return PostgresSubmissionRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
         from openinsure.infrastructure.repositories.sql_submissions import SqlSubmissionRepository
 
-        db = get_database_adapter()
-        return SqlSubmissionRepository(db)  # type: ignore[arg-type]
+        return SqlSubmissionRepository(get_database_adapter())  # type: ignore[arg-type]
     from openinsure.infrastructure.repositories.submissions import InMemorySubmissionRepository
 
     return InMemorySubmissionRepository()
@@ -46,11 +85,15 @@ def get_submission_repository() -> BaseRepository:
 @lru_cache
 def get_policy_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresPolicyRepository
+
+        return PostgresPolicyRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
         from openinsure.infrastructure.repositories.sql_policies import SqlPolicyRepository
 
-        db = get_database_adapter()
-        return SqlPolicyRepository(db)  # type: ignore[arg-type]
+        return SqlPolicyRepository(get_database_adapter())  # type: ignore[arg-type]
     from openinsure.infrastructure.repositories.policies import InMemoryPolicyRepository
 
     return InMemoryPolicyRepository()
@@ -59,11 +102,15 @@ def get_policy_repository() -> BaseRepository:
 @lru_cache
 def get_claim_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresClaimRepository
+
+        return PostgresClaimRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
         from openinsure.infrastructure.repositories.sql_claims import SqlClaimRepository
 
-        db = get_database_adapter()
-        return SqlClaimRepository(db)  # type: ignore[arg-type]
+        return SqlClaimRepository(get_database_adapter())  # type: ignore[arg-type]
     from openinsure.infrastructure.repositories.claims import InMemoryClaimRepository
 
     return InMemoryClaimRepository()
@@ -72,11 +119,15 @@ def get_claim_repository() -> BaseRepository:
 @lru_cache
 def get_product_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresProductRepository
+
+        return PostgresProductRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
         from openinsure.infrastructure.repositories.sql_products import SqlProductRepository
 
-        db = get_database_adapter()
-        return SqlProductRepository(db)  # type: ignore[arg-type]
+        return SqlProductRepository(get_database_adapter())  # type: ignore[arg-type]
     from openinsure.infrastructure.repositories.products import InMemoryProductRepository
 
     return InMemoryProductRepository()
@@ -85,11 +136,15 @@ def get_product_repository() -> BaseRepository:
 @lru_cache
 def get_billing_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresBillingRepository
+
+        return PostgresBillingRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
         from openinsure.infrastructure.repositories.sql_billing import SqlBillingRepository
 
-        db = get_database_adapter()
-        return SqlBillingRepository(db)  # type: ignore[arg-type]
+        return SqlBillingRepository(get_database_adapter())  # type: ignore[arg-type]
     from openinsure.infrastructure.repositories.billing import InMemoryBillingRepository
 
     return InMemoryBillingRepository()
@@ -101,11 +156,15 @@ def get_billing_repository() -> BaseRepository:
 @lru_cache
 def get_actuarial_reserve_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresActuarialReserveRepository
+
+        return PostgresActuarialReserveRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
         from openinsure.infrastructure.repositories.sql_actuarial import SqlActuarialReserveRepository
 
-        db = get_database_adapter()
-        return SqlActuarialReserveRepository(db)  # type: ignore[arg-type]
+        return SqlActuarialReserveRepository(get_database_adapter())  # type: ignore[arg-type]
     from openinsure.infrastructure.repositories.actuarial import InMemoryActuarialReserveRepository
 
     return InMemoryActuarialReserveRepository()
@@ -114,11 +173,15 @@ def get_actuarial_reserve_repository() -> BaseRepository:
 @lru_cache
 def get_triangle_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresTriangleRepository
+
+        return PostgresTriangleRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
         from openinsure.infrastructure.repositories.sql_actuarial import SqlTriangleRepository
 
-        db = get_database_adapter()
-        return SqlTriangleRepository(db)  # type: ignore[arg-type]
+        return SqlTriangleRepository(get_database_adapter())  # type: ignore[arg-type]
     from openinsure.infrastructure.repositories.actuarial import InMemoryTriangleRepository
 
     return InMemoryTriangleRepository()
@@ -127,21 +190,293 @@ def get_triangle_repository() -> BaseRepository:
 @lru_cache
 def get_rate_adequacy_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresRateAdequacyRepository
+
+        return PostgresRateAdequacyRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
         from openinsure.infrastructure.repositories.sql_actuarial import SqlRateAdequacyRepository
 
-        db = get_database_adapter()
-        return SqlRateAdequacyRepository(db)  # type: ignore[arg-type]
+        return SqlRateAdequacyRepository(get_database_adapter())  # type: ignore[arg-type]
     from openinsure.infrastructure.repositories.actuarial import InMemoryRateAdequacyRepository
 
     return InMemoryRateAdequacyRepository()
 
 
 @lru_cache
-def get_event_bus():
-    """Return a shared EventBusAdapter, or ``None`` when not configured."""
+def get_compliance_repository() -> BaseRepository:
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.eventgrid_endpoint:
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.compliance import PostgresComplianceRepository
+
+        return PostgresComplianceRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
+        from openinsure.infrastructure.repositories.sql_compliance import SqlComplianceRepository
+
+        return SqlComplianceRepository(get_database_adapter())  # type: ignore[arg-type]
+    from openinsure.infrastructure.repositories.compliance import InMemoryComplianceRepository
+
+    return InMemoryComplianceRepository()
+
+
+@lru_cache
+def get_reinsurance_repository() -> BaseRepository:
+    settings = get_settings()
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresReinsuranceRepository
+
+        return PostgresReinsuranceRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
+        from openinsure.infrastructure.repositories.sql_reinsurance import SqlReinsuranceRepository
+
+        return SqlReinsuranceRepository(get_database_adapter())  # type: ignore[arg-type]
+    from openinsure.infrastructure.repositories.reinsurance import InMemoryReinsuranceRepository
+
+    return InMemoryReinsuranceRepository()
+
+
+@lru_cache
+def get_cession_repository() -> BaseRepository:
+    settings = get_settings()
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresCessionRepository
+
+        return PostgresCessionRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
+        from openinsure.infrastructure.repositories.sql_reinsurance import SqlCessionRepository
+
+        return SqlCessionRepository(get_database_adapter())  # type: ignore[arg-type]
+    from openinsure.infrastructure.repositories.reinsurance_sub import InMemoryCessionRepository
+
+    return InMemoryCessionRepository()
+
+
+@lru_cache
+def get_recovery_repository() -> BaseRepository:
+    settings = get_settings()
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresRecoveryRepository
+
+        return PostgresRecoveryRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
+        from openinsure.infrastructure.repositories.sql_reinsurance import SqlRecoveryRepository
+
+        return SqlRecoveryRepository(get_database_adapter())  # type: ignore[arg-type]
+    from openinsure.infrastructure.repositories.reinsurance_sub import InMemoryRecoveryRepository
+
+    return InMemoryRecoveryRepository()
+
+
+@lru_cache
+def get_renewal_repository() -> BaseRepository:
+    settings = get_settings()
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresRenewalRepository
+
+        return PostgresRenewalRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
+        from openinsure.infrastructure.repositories.sql_renewals import SqlRenewalRepository
+
+        return SqlRenewalRepository(get_database_adapter())  # type: ignore[arg-type]
+    from openinsure.infrastructure.repositories.renewals import InMemoryRenewalRepository
+
+    return InMemoryRenewalRepository()
+
+
+@lru_cache
+def get_mga_authority_repository() -> BaseRepository:
+    settings = get_settings()
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresMGAAuthorityRepository
+
+        return PostgresMGAAuthorityRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
+        from openinsure.infrastructure.repositories.sql_mga import SqlMGAAuthorityRepository
+
+        return SqlMGAAuthorityRepository(get_database_adapter())  # type: ignore[arg-type]
+    from openinsure.infrastructure.repositories.mga import InMemoryMGAAuthorityRepository
+
+    return InMemoryMGAAuthorityRepository()
+
+
+@lru_cache
+def get_mga_bordereau_repository() -> BaseRepository:
+    settings = get_settings()
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.core import PostgresMGABordereauRepository
+
+        return PostgresMGABordereauRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
+        from openinsure.infrastructure.repositories.sql_mga import SqlMGABordereauRepository
+
+        return SqlMGABordereauRepository(get_database_adapter())  # type: ignore[arg-type]
+    from openinsure.infrastructure.repositories.mga import InMemoryMGABordereauRepository
+
+    return InMemoryMGABordereauRepository()
+
+
+@lru_cache
+def get_product_relations_repository() -> Any:
+    """Return a ProductRelationsRepository when PostgreSQL or Azure SQL is configured."""
+    settings = get_settings()
+    provider = settings.resolved_database_provider
+    if provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.product_relations import (
+            PostgresProductRelationsRepository,
+        )
+
+        return PostgresProductRelationsRepository(_require_pg())
+    if provider == "azure_sql" and settings.sql_connection_string:
+        from openinsure.infrastructure.repositories.sql_product_relations import ProductRelationsRepository
+
+        return ProductRelationsRepository(get_database_adapter())  # type: ignore[arg-type]
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Newly persisted repositories for the 11 previously in-memory services
+# ---------------------------------------------------------------------------
+
+
+@lru_cache
+def get_party_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresPartyRepository
+
+        return PostgresPartyRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryPartyRepository
+
+    return InMemoryPartyRepository()
+
+
+@lru_cache
+def get_escalation_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresEscalationRepository
+
+        return PostgresEscalationRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryEscalationRepository
+
+    return InMemoryEscalationRepository()
+
+
+@lru_cache
+def get_work_item_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresWorkItemRepository
+
+        return PostgresWorkItemRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryWorkItemRepository
+
+    return InMemoryWorkItemRepository()
+
+
+@lru_cache
+def get_policy_transaction_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresPolicyTransactionRepository
+
+        return PostgresPolicyTransactionRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryPolicyTransactionRepository
+
+    return InMemoryPolicyTransactionRepository()
+
+
+@lru_cache
+def get_learning_signal_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresLearningSignalRepository
+
+        return PostgresLearningSignalRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryLearningSignalRepository
+
+    return InMemoryLearningSignalRepository()
+
+
+@lru_cache
+def get_renewal_queue_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresRenewalQueueRepository
+
+        return PostgresRenewalQueueRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryRenewalQueueRepository
+
+    return InMemoryRenewalQueueRepository()
+
+
+@lru_cache
+def get_gdpr_consent_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresGdprConsentRepository
+
+        return PostgresGdprConsentRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryGdprConsentRepository
+
+    return InMemoryGdprConsentRepository()
+
+
+@lru_cache
+def get_gdpr_erasure_log_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresGdprErasureLogRepository
+
+        return PostgresGdprErasureLogRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryGdprErasureLogRepository
+
+    return InMemoryGdprErasureLogRepository()
+
+
+@lru_cache
+def get_workflow_execution_repository() -> Any:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresWorkflowExecutionRepository
+
+        return PostgresWorkflowExecutionRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryWorkflowExecutionRepository
+
+    return InMemoryWorkflowExecutionRepository()
+
+
+@lru_cache
+def get_document_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresDocumentRepository
+
+        return PostgresDocumentRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemoryDocumentRepository
+
+    return InMemoryDocumentRepository()
+
+
+@lru_cache
+def get_subrogation_repository() -> BaseRepository:
+    if get_settings().resolved_database_provider == "postgresql":
+        from openinsure.infrastructure.postgres.repositories.services import PostgresSubrogationRepository
+
+        return PostgresSubrogationRepository(_require_pg())
+    from openinsure.infrastructure.repositories.in_memory_services import InMemorySubrogationRepository
+
+    return InMemorySubrogationRepository()
+
+
+# ---------------------------------------------------------------------------
+# Non-DB infrastructure adapters (EventBus, Storage, Knowledge, Search, OCR)
+# ---------------------------------------------------------------------------
+
+
+@lru_cache
+def get_event_bus() -> Any:
+    """Return a shared EventBus adapter, or ``None`` when not configured."""
+    settings = get_settings()
+    if settings.resolved_event_bus_provider == "azure" and settings.eventgrid_endpoint:
         from openinsure.infrastructure.event_bus import EventBusAdapter
 
         return EventBusAdapter(
@@ -152,10 +487,10 @@ def get_event_bus():
 
 
 @lru_cache
-def get_blob_storage():
+def get_blob_storage() -> Any:
     """Return a shared BlobStorageAdapter, or ``None`` when not configured."""
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.storage_account_url:
+    if settings.resolved_storage_provider == "azure_blob" and settings.storage_account_url:
         from openinsure.infrastructure.blob_storage import BlobStorageAdapter
 
         return BlobStorageAdapter(settings.storage_account_url, settings.storage_container_name)
@@ -163,17 +498,10 @@ def get_blob_storage():
 
 
 @lru_cache
-def get_knowledge_store():
-    """Return a CosmosKnowledgeStore when configured, otherwise ``None``.
-
-    Tries RBAC (``DefaultAzureCredential``) first.  When that fails and a
-    ``cosmos_key`` is configured, falls back to key-based auth automatically.
-
-    For the rich in-memory knowledge store (always available), use
-    ``get_in_memory_knowledge_store()`` instead.
-    """
+def get_knowledge_store() -> Any:
+    """Return a CosmosKnowledgeStore when Azure knowledge is configured, else ``None``."""
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.cosmos_endpoint:
+    if settings.resolved_knowledge_provider == "azure" and settings.cosmos_endpoint:
         from openinsure.infrastructure.cosmos_nosql import CosmosKnowledgeStore
 
         return CosmosKnowledgeStore(
@@ -182,11 +510,11 @@ def get_knowledge_store():
             settings.cosmos_graph_name,
             cosmos_key=settings.cosmos_key,
         )
-    return None  # Fall back to InMemoryKnowledgeStore
+    return None
 
 
 @lru_cache
-def get_in_memory_knowledge_store():
+def get_in_memory_knowledge_store() -> Any:
     """Return the always-available in-memory knowledge store."""
     from openinsure.infrastructure.knowledge_store import get_knowledge_store as _get_mem
 
@@ -194,63 +522,10 @@ def get_in_memory_knowledge_store():
 
 
 @lru_cache
-def get_compliance_repository():
-    """Return decision/audit repositories for the compliance module."""
-    settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
-        from openinsure.infrastructure.repositories.sql_compliance import SqlComplianceRepository
-
-        db = get_database_adapter()
-        return SqlComplianceRepository(db)  # type: ignore[arg-type]
-    from openinsure.infrastructure.repositories.compliance import InMemoryComplianceRepository
-
-    return InMemoryComplianceRepository()
-
-
-@lru_cache
-def get_reinsurance_repository() -> BaseRepository:
-    settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
-        from openinsure.infrastructure.repositories.sql_reinsurance import SqlReinsuranceRepository
-
-        db = get_database_adapter()
-        return SqlReinsuranceRepository(db)  # type: ignore[arg-type]
-    from openinsure.infrastructure.repositories.reinsurance import InMemoryReinsuranceRepository
-
-    return InMemoryReinsuranceRepository()
-
-
-@lru_cache
-def get_cession_repository() -> BaseRepository:
-    settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
-        from openinsure.infrastructure.repositories.sql_reinsurance import SqlCessionRepository
-
-        db = get_database_adapter()
-        return SqlCessionRepository(db)  # type: ignore[arg-type]
-    from openinsure.infrastructure.repositories.reinsurance_sub import InMemoryCessionRepository
-
-    return InMemoryCessionRepository()
-
-
-@lru_cache
-def get_recovery_repository() -> BaseRepository:
-    settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
-        from openinsure.infrastructure.repositories.sql_reinsurance import SqlRecoveryRepository
-
-        db = get_database_adapter()
-        return SqlRecoveryRepository(db)  # type: ignore[arg-type]
-    from openinsure.infrastructure.repositories.reinsurance_sub import InMemoryRecoveryRepository
-
-    return InMemoryRecoveryRepository()
-
-
-@lru_cache
-def get_search_adapter():
+def get_search_adapter() -> Any:
     """Return a shared SearchAdapter, or ``None`` when not configured."""
     settings = get_settings()
-    if settings.storage_mode == "azure" and settings.search_endpoint:
+    if settings.resolved_knowledge_provider == "azure" and settings.search_endpoint:
         from openinsure.infrastructure.ai_search import SearchAdapter
 
         return SearchAdapter(settings.search_endpoint, settings.search_index_name)
@@ -258,10 +533,10 @@ def get_search_adapter():
 
 
 @lru_cache
-def get_document_intelligence():
+def get_document_intelligence() -> Any:
     """Return a DocumentIntelligenceAdapter, or ``None`` when not configured."""
     settings = get_settings()
-    if settings.document_intelligence_endpoint:
+    if settings.resolved_ocr_provider == "azure_di" and settings.document_intelligence_endpoint:
         from openinsure.infrastructure.document_intelligence import DocumentIntelligenceAdapter
 
         return DocumentIntelligenceAdapter(settings.document_intelligence_endpoint)
@@ -269,63 +544,55 @@ def get_document_intelligence():
 
 
 @lru_cache
-def get_renewal_repository() -> BaseRepository:
-    settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
-        from openinsure.infrastructure.repositories.sql_renewals import SqlRenewalRepository
-
-        db = get_database_adapter()
-        return SqlRenewalRepository(db)  # type: ignore[arg-type]
-    from openinsure.infrastructure.repositories.renewals import InMemoryRenewalRepository
-
-    return InMemoryRenewalRepository()
-
-
-@lru_cache
-def get_mga_authority_repository() -> BaseRepository:
-    settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
-        from openinsure.infrastructure.repositories.sql_mga import SqlMGAAuthorityRepository
-
-        db = get_database_adapter()
-        return SqlMGAAuthorityRepository(db)  # type: ignore[arg-type]
-    from openinsure.infrastructure.repositories.mga import InMemoryMGAAuthorityRepository
-
-    return InMemoryMGAAuthorityRepository()
-
-
-@lru_cache
-def get_mga_bordereau_repository() -> BaseRepository:
-    settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
-        from openinsure.infrastructure.repositories.sql_mga import SqlMGABordereauRepository
-
-        db = get_database_adapter()
-        return SqlMGABordereauRepository(db)  # type: ignore[arg-type]
-    from openinsure.infrastructure.repositories.mga import InMemoryMGABordereauRepository
-
-    return InMemoryMGABordereauRepository()
-
-
-@lru_cache
-@lru_cache
-def get_product_relations_repository():
-    """Return a ProductRelationsRepository when SQL is configured, else ``None``."""
-    settings = get_settings()
-    if settings.storage_mode == "azure" and settings.sql_connection_string:
-        from openinsure.infrastructure.repositories.sql_product_relations import (
-            ProductRelationsRepository,
-        )
-
-        db = get_database_adapter()
-        return ProductRelationsRepository(db)  # type: ignore[arg-type]
-    return None
-
-
-@lru_cache
-def get_audit_service():
+def get_audit_service() -> Any:
     """Return a shared AuditService instance."""
     from openinsure.services.audit_service import AuditService
 
     db = get_database_adapter()
     return AuditService(db)
+
+
+_ALL_CACHED_FACTORIES = (
+    get_database_adapter,
+    get_postgres_database_adapter,
+    get_submission_repository,
+    get_policy_repository,
+    get_claim_repository,
+    get_product_repository,
+    get_billing_repository,
+    get_actuarial_reserve_repository,
+    get_triangle_repository,
+    get_rate_adequacy_repository,
+    get_compliance_repository,
+    get_reinsurance_repository,
+    get_cession_repository,
+    get_recovery_repository,
+    get_renewal_repository,
+    get_mga_authority_repository,
+    get_mga_bordereau_repository,
+    get_product_relations_repository,
+    get_party_repository,
+    get_escalation_repository,
+    get_work_item_repository,
+    get_policy_transaction_repository,
+    get_learning_signal_repository,
+    get_renewal_queue_repository,
+    get_gdpr_consent_repository,
+    get_gdpr_erasure_log_repository,
+    get_workflow_execution_repository,
+    get_document_repository,
+    get_subrogation_repository,
+    get_event_bus,
+    get_blob_storage,
+    get_knowledge_store,
+    get_in_memory_knowledge_store,
+    get_search_adapter,
+    get_document_intelligence,
+    get_audit_service,
+)
+
+
+def clear_factory_caches() -> None:
+    """Clear all cached adapter/repository singletons (used in tests & reconfig)."""
+    for fn in _ALL_CACHED_FACTORIES:
+        fn.cache_clear()

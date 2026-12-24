@@ -494,10 +494,31 @@ async def execute_workflow(
         {"workflow_id": execution.id, "status": execution.status},
     )
 
-    # Store in history
+    # Store in history and persist to workflow execution repository
     _execution_history.append(execution)
     if len(_execution_history) > _MAX_HISTORY:
         _execution_history[:] = _execution_history[-_MAX_HISTORY:]
+
+    try:
+        from openinsure.infrastructure.factory import get_workflow_execution_repository
+
+        wf_repo = get_workflow_execution_repository()
+        await wf_repo.save_execution(
+            {
+                "id": execution.id,
+                "workflow_name": execution.workflow_name,
+                "entity_id": execution.entity_id,
+                "entity_type": execution.entity_type,
+                "status": execution.status,
+                "steps_completed": execution.steps_completed,
+                "context": execution.context,
+                "started_at": execution.started_at,
+                "completed_at": execution.completed_at,
+                "error": execution.error,
+            }
+        )
+    except Exception:
+        logger.debug("workflow.persistence_failed", workflow_id=execution.id, exc_info=True)
 
     return execution
 
