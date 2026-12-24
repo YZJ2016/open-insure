@@ -1,5 +1,6 @@
-import React from 'react';
+﻿import React from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   AreaChart, Area, Cell,
@@ -33,6 +34,7 @@ const ChartTooltipContent = ({ active, payload, label, formatter }: {
 const FUNNEL_COLORS = ['#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe'];
 
 const UWAnalytics: React.FC = () => {
+  const { t } = useTranslation(['analytics', 'common']);
   const { data, isLoading } = useQuery({
     queryKey: ['uw-analytics'],
     queryFn: () => getUWAnalytics(12),
@@ -62,19 +64,19 @@ const UWAnalytics: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Underwriting Analytics</h1>
-        <p className="mt-0.5 text-sm text-slate-500">Performance metrics across the submission pipeline</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{t('analytics:uwAnalytics.title')}</h1>
+        <p className="mt-0.5 text-sm text-slate-500">{t('analytics:uwAnalytics.subtitle')}</p>
       </div>
 
       {/* KPI cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard title="Total Submissions" value={data.total_submissions} icon={<TrendingUp size={20} />} />
-        <StatCard title="Hit Ratio" value={pct(hitRatioOverall)} subtitle="Quotes / Submissions" icon={<Target size={20} />} />
-        <StatCard title="Bind Rate" value={pct(bindRate)} subtitle="Bound / Submissions" icon={<Target size={20} />} />
+        <StatCard title={t('analytics:uwAnalytics.kpi.totalSubmissions')} value={data.total_submissions} icon={<TrendingUp size={20} />} />
+        <StatCard title={t('analytics:uwAnalytics.kpi.hitRatio')} value={pct(hitRatioOverall)} subtitle={t('analytics:uwAnalytics.kpi.hitRatioSubtitle')} icon={<Target size={20} />} />
+        <StatCard title={t('analytics:uwAnalytics.kpi.bindRate')} value={pct(bindRate)} subtitle={t('analytics:uwAnalytics.kpi.bindRateSubtitle')} icon={<Target size={20} />} />
         <StatCard
-          title="Agent Accuracy"
+          title={t('analytics:uwAnalytics.kpi.agentAccuracy')}
           value={pct(agent_vs_human.agent_accuracy)}
-          subtitle={`${agent_vs_human.human_overrides} overrides`}
+          subtitle={t('analytics:uwAnalytics.kpi.overridesCount', { count: agent_vs_human.human_overrides })}
           icon={<Brain size={20} />}
         />
       </div>
@@ -83,14 +85,14 @@ const UWAnalytics: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Conversion Funnel */}
         <div className="rounded-2xl border border-slate-200/60 bg-white p-6 shadow-[var(--shadow-card)]">
-          <h3 className="text-sm font-semibold text-slate-700 mb-4">Conversion Funnel</h3>
+          <h3 className="text-sm font-semibold text-slate-700 mb-4">{t('analytics:uwAnalytics.charts.conversionFunnel')}</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={conversion_funnel} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
               <XAxis type="number" tick={{ fontSize: 11, fill: '#94a3b8' }} />
               <YAxis dataKey="stage" type="category" tick={{ fontSize: 11, fill: '#94a3b8' }} width={80} />
               <Tooltip content={<ChartTooltipContent />} />
-              <Bar dataKey="count" radius={[0, 6, 6, 0]}>
+              <Bar dataKey="count" name={t('analytics:uwAnalytics.charts.countSeries')} radius={[0, 6, 6, 0]}>
                 {conversion_funnel.map((_entry, index) => (
                   <Cell key={`cell-${index}`} fill={FUNNEL_COLORS[index % FUNNEL_COLORS.length]} />
                 ))}
@@ -101,14 +103,14 @@ const UWAnalytics: React.FC = () => {
 
         {/* Hit Ratio Trend */}
         <div className="rounded-2xl border border-slate-200/60 bg-white p-6 shadow-[var(--shadow-card)]">
-          <h3 className="text-sm font-semibold text-slate-700 mb-4">Hit Ratio Trend</h3>
+          <h3 className="text-sm font-semibold text-slate-700 mb-4">{t('analytics:uwAnalytics.charts.hitRatioTrend')}</h3>
           <ResponsiveContainer width="100%" height={280}>
             <AreaChart data={[...hit_ratio].reverse()}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
               <XAxis dataKey="period" tick={{ fontSize: 10, fill: '#94a3b8' }} />
               <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} domain={[0, 1]} tickFormatter={(v) => `${(v * 100).toFixed(0)}%`} />
               <Tooltip content={<ChartTooltipContent formatter={(v) => pct(v)} />} />
-              <Area type="monotone" dataKey="hit_ratio" stroke="#6366f1" fill="rgba(99,102,241,0.1)" strokeWidth={2} />
+              <Area type="monotone" dataKey="hit_ratio" name={t('analytics:uwAnalytics.charts.hitRatioSeries')} stroke="#6366f1" fill="rgba(99,102,241,0.1)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -118,30 +120,30 @@ const UWAnalytics: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Processing Time */}
         <div className="rounded-2xl border border-slate-200/60 bg-white p-6 shadow-[var(--shadow-card)]">
-          <h3 className="text-sm font-semibold text-slate-700 mb-4">Processing Time (hours)</h3>
+          <h3 className="text-sm font-semibold text-slate-700 mb-4">{t('analytics:uwAnalytics.charts.processingTime')}</h3>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={processing_time}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
               <XAxis dataKey="stage" tick={{ fontSize: 10, fill: '#94a3b8' }} />
               <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} />
-              <Tooltip content={<ChartTooltipContent formatter={(v) => `${v.toFixed(1)}h`} />} />
-              <Bar dataKey="avg_hours" fill="#6366f1" radius={[6, 6, 0, 0]} name="Average" />
-              <Bar dataKey="p90_hours" fill="#c7d2fe" radius={[6, 6, 0, 0]} name="P90" />
+              <Tooltip content={<ChartTooltipContent formatter={(v) => t('analytics:uwAnalytics.charts.hoursUnit', { value: v.toFixed(1) })} />} />
+              <Bar dataKey="avg_hours" fill="#6366f1" radius={[6, 6, 0, 0]} name={t('analytics:uwAnalytics.charts.average')} />
+              <Bar dataKey="p90_hours" fill="#c7d2fe" radius={[6, 6, 0, 0]} name={t('analytics:uwAnalytics.charts.p90')} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         {/* Agent vs Human */}
         <div className="rounded-2xl border border-slate-200/60 bg-white p-6 shadow-[var(--shadow-card)]">
-          <h3 className="text-sm font-semibold text-slate-700 mb-4">Agent vs Human Decisions</h3>
+          <h3 className="text-sm font-semibold text-slate-700 mb-4">{t('analytics:uwAnalytics.charts.agentVsHuman')}</h3>
           <div className="space-y-4 mt-6">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-500">Total Decisions</span>
+              <span className="text-sm text-slate-500">{t('analytics:uwAnalytics.agentVsHuman.totalDecisions')}</span>
               <span className="text-lg font-bold text-slate-900">{agent_vs_human.total_decisions}</span>
             </div>
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-sm text-slate-500">Agent Decisions</span>
+                <span className="text-sm text-slate-500">{t('analytics:uwAnalytics.agentVsHuman.agentDecisions')}</span>
                 <span className="text-sm font-semibold text-indigo-600">{agent_vs_human.agent_decisions}</span>
               </div>
               <div className="h-2 rounded-full bg-slate-100">
@@ -153,7 +155,7 @@ const UWAnalytics: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-sm text-slate-500">Human Overrides</span>
+                <span className="text-sm text-slate-500">{t('analytics:uwAnalytics.agentVsHuman.humanOverrides')}</span>
                 <span className="text-sm font-semibold text-amber-600">{agent_vs_human.human_overrides}</span>
               </div>
               <div className="h-2 rounded-full bg-slate-100">
@@ -164,7 +166,7 @@ const UWAnalytics: React.FC = () => {
               </div>
             </div>
             <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-              <span className="text-sm text-slate-500">Agent Accuracy</span>
+              <span className="text-sm text-slate-500">{t('analytics:uwAnalytics.agentVsHuman.agentAccuracy')}</span>
               <span className="text-lg font-bold text-emerald-600">{pct(agent_vs_human.agent_accuracy)}</span>
             </div>
           </div>

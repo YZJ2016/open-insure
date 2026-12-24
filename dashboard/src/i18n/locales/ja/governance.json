@@ -1,0 +1,522 @@
+{
+  "decisions": {
+    "title": "AI判断記録",
+    "subtitle": "EU AI Act 準拠ビュー — 自動判断に対する人的監督",
+    "agents": {
+      "triage_agent": "トリアージエージェント",
+      "submission_agent": "引受申込エージェント",
+      "underwriting_agent": "引受審査エージェント",
+      "claims_agent": "保険金請求エージェント",
+      "claims_assessment_agent": "損害査定エージェント",
+      "compliance_agent": "コンプライアンスエージェント",
+      "fraud_agent": "不正検知エージェント",
+      "policy_agent": "保険証券エージェント",
+      "policy_review_agent": "証券レビューエージェント",
+      "orchestrator": "オーケストレーター",
+      "renewal_agent": "更改エージェント",
+      "document_agent": "ドキュメントエージェント",
+      "knowledge_agent": "ナレッジエージェント",
+      "enrichment_agent": "データ補完エージェント",
+      "analytics_agent": "分析エージェント"
+    },
+    "oversight": {
+      "none": "不要",
+      "recommended": "推奨",
+      "required": "必須"
+    },
+    "entities": {
+      "submission": "引受申込 {{id}}…",
+      "claim": "保険金請求 {{id}}…",
+      "policy": "保険証券 {{id}}…"
+    },
+    "detail": {
+      "title": "判断詳細",
+      "closeAria": "詳細パネルを閉じる",
+      "agent": "エージェント",
+      "decisionType": "判断種別",
+      "confidence": "信頼度",
+      "humanOversight": "人的監督",
+      "linkedEntity": "関連エンティティ",
+      "timestamp": "日時",
+      "inputSummary": "入力サマリー",
+      "output": "出力",
+      "noInputData": "入力データなし",
+      "noOutputData": "出力データなし",
+      "moreItems": "他 {{count}} 件",
+      "yes": "✓ はい",
+      "no": "✗ いいえ"
+    },
+    "columns": {
+      "id": "判断ID",
+      "agent": "エージェント",
+      "type": "種別",
+      "confidence": "信頼度",
+      "oversight": "人的監督",
+      "outcome": "結果",
+      "timestamp": "日時"
+    },
+    "legend": {
+      "label": "信号インジケーター",
+      "green": "信頼度 80%以上、人的監督不要",
+      "yellow": "信頼度 50〜80%、または人的監督推奨",
+      "red": "信頼度 50%未満、または人的監督必須"
+    },
+    "filters": {
+      "allAgents": "すべてのエージェント",
+      "allTypes": "すべての種別",
+      "allOversight": "すべての監督レベル",
+      "count": "{{count}} 件の判断"
+    },
+    "empty": {
+      "title": "AI判断記録はまだありません",
+      "description": "引受申込を処理するとAI判断記録が生成されます。信頼度スコアと人的監督レベルとともにここに表示されます。",
+      "action": "引受申込を表示"
+    }
+  },
+  "compliance": {
+    "title": "コンプライアンス・ダッシュボード",
+    "subtitle": "EU AI Act 準拠監視および監査証跡",
+    "kpi": {
+      "totalDecisions": "総AI判断件数",
+      "avgConfidence": "平均信頼度",
+      "oversightRequired": "人的監督必須",
+      "oversightRecommended": "推奨 {{count}} 件",
+      "activeSystems": "稼働中AIシステム"
+    },
+    "sections": {
+      "aiSystemInventory": "AIシステム一覧",
+      "decisionsByAgent": "エージェント別判断件数",
+      "decisionsByType": "種別ごとの判断件数",
+      "biasMonitoring": "バイアス監視",
+      "euAiActStatus": "EU AI Act 準拠状況",
+      "auditTrail": "監査証跡"
+    },
+    "system": {
+      "lastAudit": "最終監査: {{date}} · 判断 {{count}} 件"
+    },
+    "riskCategory": {
+      "high": "高リスク",
+      "limited": "限定リスク",
+      "minimal": "最小リスク",
+      "low": "低リスク"
+    },
+    "systemStatus": {
+      "active": "稼働中",
+      "testing": "テスト中",
+      "inactive": "停止中",
+      "retired": "廃止"
+    },
+    "bias": {
+      "pass": "適合",
+      "warning": "注意",
+      "fail": "不適合",
+      "valueThreshold": "計測値: {{value}} · しきい値: {{threshold}}"
+    },
+    "indicators": {
+      "registration": "AIシステム登録",
+      "registrationDetail": "すべての高リスクシステムをEUデータベースに登録済み",
+      "oversight": "人的監督メカニズム",
+      "oversightDetail": "全エージェントに上書きおよびエスカレーション統制を実装済み",
+      "explainability": "判断の説明可能性",
+      "explainabilityDetail": "すべてのAI判断について完全な推論チェーンを記録",
+      "biasMonitoring": "バイアス監視",
+      "biasFailDetail": "対応が必要 — しきい値を下回る指標があります",
+      "biasPassDetail": "すべての指標が許容しきい値内です",
+      "dataGovernance": "データガバナンス",
+      "dataGovernanceDetail": "学習データを文書化しバージョン管理済み",
+      "auditTrail": "監査証跡",
+      "auditTrailDetail": "当期の監査記録 {{count}} 件"
+    }
+  },
+  "escalations": {
+    "title": "エスカレーション・キュー",
+    "subtitle": "引受権限による承認待ちのアクション",
+    "actions": {
+      "bind": "保険証券の引受確定",
+      "quote": "見積書の発行",
+      "settle": "保険金請求の支払確定",
+      "reserve": "支払備金の設定"
+    },
+    "filters": {
+      "pending": "承認待ち",
+      "approved": "承認済",
+      "rejected": "却下済",
+      "all": "すべて"
+    },
+    "statuses": {
+      "pending": "承認待ち",
+      "approved": "承認済",
+      "rejected": "却下済"
+    },
+    "columns": {
+      "action": "アクション",
+      "sourceAgent": "依頼元エージェント",
+      "amount": "金額",
+      "reason": "理由",
+      "requiredRole": "必要権限ロール",
+      "status": "ステータス",
+      "created": "作成日時",
+      "actions": "操作"
+    },
+    "empty": {
+      "title": "承認待ちのエスカレーションはありません",
+      "description": "エージェントのアクションが引受権限額を超える場合、または人的承認が必要な場合にエスカレーションが表示されます。",
+      "action": "引受申込を表示"
+    },
+    "buttons": {
+      "approve": "承認",
+      "reject": "却下"
+    },
+    "resolvedBy": "処理者: {{name}}",
+    "modal": {
+      "approveTitle": "エスカレーションを承認",
+      "rejectTitle": "エスカレーションを却下",
+      "reasonPlaceholder": "判断理由を入力…",
+      "cancel": "キャンセル",
+      "saving": "保存中…",
+      "approve": "承認",
+      "reject": "却下"
+    }
+  },
+  "knowledge": {
+    "title": "ナレッジベース",
+    "subtitle": "引受ガイドライン、料率係数、補償内容オプション、保険金請求先例、コンプライアンス規則、業種別プロファイル、管轄地域ルールを閲覧します。",
+    "loading": "ナレッジベースを読み込み中…",
+    "tabs": {
+      "guidelines": "引受ガイドライン",
+      "rating": "料率係数",
+      "coverage": "補償内容オプション",
+      "claims": "保険金請求先例",
+      "compliance": "コンプライアンス規則",
+      "industry": "業種別プロファイル",
+      "jurisdiction": "管轄地域ルール"
+    },
+    "lobs": {
+      "cyber": "サイバー賠償責任保険",
+      "general_liability": "施設所有管理者賠償責任保険",
+      "property": "企業財産保険"
+    },
+    "search": {
+      "placeholder": "ナレッジベースを検索…",
+      "resultsTitle": "「{{query}}」の検索結果",
+      "failed": "検索に失敗しました。",
+      "noResults": "該当する結果が見つかりません。",
+      "unknownCategory": "不明"
+    },
+    "sync": {
+      "cosmosSynced": "Cosmos DB 同期済み",
+      "inMemoryFallback": "インメモリ・フォールバック",
+      "source": "データソース: {{source}}"
+    },
+    "guidelines": {
+      "loadError": "引受ガイドラインの読み込みに失敗しました。",
+      "emptyTitle": "引受ガイドラインが見つかりません",
+      "emptyDesc": "引受ガイドラインが設定されるとここに表示されます。",
+      "editTitle": "ガイドラインを編集",
+      "saveTitle": "保存",
+      "cancelTitle": "キャンセル"
+    },
+    "rating": {
+      "loadError": "料率係数の読み込みに失敗しました。",
+      "baseRate": "基本料率",
+      "per1kRevenue": "売上1,000ドルあたり ${{rate}}",
+      "minPremium": "最低保険料"
+    },
+    "coverage": {
+      "loadError": "補償内容オプションの読み込みに失敗しました。"
+    },
+    "claims": {
+      "loadError": "保険金請求先例の読み込みに失敗しました。",
+      "emptyTitle": "保険金請求先例がありません",
+      "emptyDesc": "保険金請求先例データが利用可能になるとここに表示されます。",
+      "typeFallback": "種別 {{num}}",
+      "daysAvg": "平均 {{days}} 日",
+      "reserveRange": "支払備金レンジ",
+      "caseExamples": "事例",
+      "reserve": "支払備金: {{amount}}",
+      "settlement": "支払確定額: {{amount}}",
+      "durationDays": "{{days}} 日"
+    },
+    "compliance": {
+      "loadError": "コンプライアンス規則の読み込みに失敗しました。",
+      "emptyTitle": "コンプライアンス規則がありません",
+      "emptyDesc": "コンプライアンス規則が設定されるとここに表示されます。",
+      "frameworkFallback": "フレームワーク {{num}}",
+      "years": "{{count}} 年"
+    },
+    "industry": {
+      "loadError": "業種別プロファイルの読み込みに失敗しました。",
+      "emptyTitle": "業種別プロファイルがありません",
+      "emptyDesc": "業種別のリスクプロファイルが設定されるとここに表示されます。",
+      "industryFallback": "業種 {{num}}",
+      "premiumMultiplier": "保険料 {{factor}}倍"
+    },
+    "jurisdiction": {
+      "loadError": "管轄地域ルールの読み込みに失敗しました。",
+      "emptyTitle": "管轄地域ルールがありません",
+      "emptyDesc": "管轄地域ごとのコンプライアンス規則が設定されるとここに表示されます。",
+      "territoryFallback": "地域 {{num}}",
+      "unknownFramework": "不明"
+    },
+    "fields": {
+      "target_industries": "対象業種",
+      "revenue_range": "売上高レンジ",
+      "employee_range": "従業員数レンジ",
+      "sic_codes": "SICコード",
+      "min_security_score": "最低セキュリティスコア",
+      "required_controls": "必須セキュリティ対策",
+      "preferred_controls": "推奨セキュリティ対策",
+      "max_prior_incidents": "許容過去インシデント数",
+      "exclusions": "免責事由",
+      "subjectivities": "引受条件（サブジェクティビティ）",
+      "common_costs": "主な費用項目",
+      "red_flags": "警戒兆候（レッドフラッグ）",
+      "common_patterns": "典型パターン",
+      "recovery_rate": "回収率",
+      "notification_deadlines": "通知期限",
+      "requirement": "要件",
+      "key_provisions": "主要条項",
+      "penalties": "罰則",
+      "data_retention": "データ保持期間",
+      "right_to_explanation": "説明を受ける権利",
+      "regulatory_frameworks": "規制フレームワーク",
+      "key_risks": "主要リスク",
+      "typical_claim_types": "典型的な請求種別",
+      "avg_breach_cost_per_record": "1件あたり平均漏洩コスト",
+      "regulatory_fine_exposure": "規制制裁金リスク",
+      "requirements": "要件",
+      "notification_deadline": "通知期限",
+      "key_regulations": "主要規制"
+    }
+  },
+  "products": {
+    "title": "商品管理",
+    "subtitle": "保険商品の設定、バージョン管理、公開を行います",
+    "createProduct": "商品を作成",
+    "filters": {
+      "all": "すべて",
+      "active": "有効",
+      "draft": "下書き",
+      "retired": "廃止",
+      "sunset": "販売終了予定"
+    },
+    "statuses": {
+      "active": "有効",
+      "draft": "下書き",
+      "retired": "廃止",
+      "sunset": "販売終了予定"
+    },
+    "lobs": {
+      "cyber": "サイバー",
+      "tech_eo": "テクノロジーE&O",
+      "mpl": "医療過誤（MPL）"
+    },
+    "empty": {
+      "title": "商品が見つかりません",
+      "subtitle": "最初の商品を作成して開始しましょう"
+    },
+    "card": {
+      "coveragesCount": "補償内容 {{count}} 件"
+    },
+    "toasts": {
+      "saved": "商品を保存しました",
+      "saveFailed": "商品の保存に失敗しました",
+      "published": "商品を公開しました — 現在有効です",
+      "publishFailed": "公開に失敗しました",
+      "versionCreated": "新しいバージョンを作成しました",
+      "versionFailed": "バージョンの作成に失敗しました",
+      "created": "商品を作成しました",
+      "createFailed": "商品の作成に失敗しました"
+    },
+    "detail": {
+      "coveragesCount": "補償内容 {{count}} 件",
+      "saving": "保存中…",
+      "saveDraft": "下書き保存",
+      "newVersion": "新バージョン作成",
+      "publish": "公開"
+    },
+    "tabs": {
+      "overview": "概要",
+      "coverages": "補償内容",
+      "rating": "料率係数",
+      "appetite": "引受方針ルール",
+      "authority": "引受権限",
+      "performance": "実績",
+      "history": "履歴"
+    },
+    "overview": {
+      "productName": "商品名",
+      "productLine": "保険種目",
+      "description": "説明",
+      "version": "バージョン",
+      "effectiveDate": "適用開始日",
+      "expirationDate": "適用終了日",
+      "territories": "対象地域",
+      "requiredForms": "必須約款・帳票",
+      "addTerritory": "追加",
+      "territoryPlaceholder": "JP"
+    },
+    "coverages": {
+      "title": "補償構成",
+      "add": "補償内容を追加",
+      "newCoverageName": "新規補償内容",
+      "dragToReorder": "ドラッグして並び替え",
+      "defaultLimit": "標準支払限度額",
+      "maxLimit": "最大支払限度額",
+      "defaultDeductible": "標準免責金額",
+      "optionalCoverage": "特約（任意補償）",
+      "optional": "任意",
+      "done": "完了",
+      "remove": "削除",
+      "maxLabel": "上限: {{amount}}",
+      "deductibleLabel": "免責金額: {{amount}}"
+    },
+    "rating": {
+      "baseRate": "基本料率",
+      "baseRateDesc": "以下の料率係数表を乗じて最終保険料を算出します",
+      "addRow": "行を追加",
+      "addTable": "係数表を追加",
+      "newFactorDesc": "新規料率係数",
+      "colKey": "キー",
+      "colMultiplier": "係数",
+      "colDescription": "説明",
+      "clickToEdit": "クリックして編集"
+    },
+    "appetite": {
+      "title": "引受方針ルール",
+      "subtitle": "この商品の対象となる引受申込の条件を定義します",
+      "addRule": "ルールを追加",
+      "newRuleName": "新規ルール",
+      "field": "項目",
+      "fieldPlaceholder": "例: annual_revenue",
+      "operator": "演算子",
+      "value": "値",
+      "descPlaceholder": "ルールの説明…",
+      "operators": {
+        "in": "いずれかに一致",
+        "not_in": "いずれにも不一致",
+        "gte": "≥",
+        "lte": "≤",
+        "between": "範囲内",
+        "eq": "="
+      }
+    },
+    "authority": {
+      "title": "引受権限額",
+      "subtitle": "自動引受確定のしきい値とエスカレーション条件を定義します",
+      "maxAutoBindPremium": "自動引受確定の上限保険料",
+      "maxAutoBindPremiumDesc": "人的審査なしで自動引受確定できる最大保険料",
+      "maxAutoBindLimit": "自動引受確定の上限支払限度額",
+      "maxAutoBindLimitDesc": "自動引受確定できる最大支払限度額",
+      "seniorReviewAbove": "シニア引受担当者レビュー基準額",
+      "seniorReviewAboveDesc": "シニア引受担当者の承認が必要となる保険料しきい値",
+      "cuoReviewAbove": "CUOレビュー基準額",
+      "cuoReviewAboveDesc": "最高引受責任者（CUO）の承認が必要となる保険料しきい値"
+    },
+    "performance": {
+      "loading": "実績データを読み込み中…",
+      "policiesInForce": "保有契約件数",
+      "gwp": "総収入保険料（GWP）",
+      "lossRatio": "損害率",
+      "bindRate": "成約率",
+      "premiumTrend": "保険料推移",
+      "premium": "保険料",
+      "submissionPipeline": "引受申込パイプライン",
+      "bound": "契約成立",
+      "declined": "謝絶済",
+      "pending": "審査中",
+      "totalSubmissions": "総引受申込件数",
+      "avgPremium": "平均保険料",
+      "policiesBound": "契約成立件数"
+    },
+    "history": {
+      "title": "バージョン履歴",
+      "empty": "バージョン履歴はまだありません。商品を公開すると最初のスナップショットが作成されます。",
+      "current": "（現在）",
+      "inProgress": "編集進行中"
+    },
+    "create": {
+      "title": "新規商品を作成",
+      "productName": "商品名",
+      "namePlaceholder": "例: サイバー賠償責任保険",
+      "productLine": "保険種目",
+      "description": "説明",
+      "descPlaceholder": "商品の補償内容と対象市場を入力…",
+      "cancel": "キャンセル",
+      "creating": "作成中…",
+      "submit": "商品を作成"
+    }
+  },
+  "renewals": {
+    "title": "更改ワークフロー",
+    "subtitle": "満期が近づく保険証券の特定・見積・更改処理",
+    "running": "実行中…",
+    "runScheduler": "スケジューラーを実行",
+    "schedulerCompleted": "スケジューラー完了 — {{stats}}",
+    "kpi": {
+      "totalCandidates": "更改対象件数",
+      "premiumAtRisk": "更改対象保険料 {{amount}}",
+      "within30Days": "30日以内",
+      "urgentAttention": "緊急対応が必要",
+      "within60Days": "60日以内",
+      "actionNeeded": "対応が必要",
+      "within90Days": "90日以内",
+      "planningWindow": "計画期間"
+    },
+    "tabs": {
+      "upcoming": "満期予定",
+      "queue": "更改キュー"
+    },
+    "filters": {
+      "all": "すべて",
+      "days30": "30日以内",
+      "days60": "60日以内",
+      "days90": "90日以内"
+    },
+    "urgency": {
+      "expired": "満期経過",
+      "expiredUpper": "満期経過",
+      "lte30": "30日以内",
+      "lte60": "60日以内",
+      "lte90": "90日以内",
+      "days": "残 {{days}} 日",
+      "daysUnit": "日"
+    },
+    "columns": {
+      "policyNumber": "証券番号",
+      "policyholder": "契約者",
+      "expiration": "満期日",
+      "countdown": "残日数",
+      "urgency": "緊急度",
+      "currentPremium": "現行保険料",
+      "projectedRenewal": "更改予定保険料",
+      "action": "操作"
+    },
+    "actions": {
+      "processing": "処理中…",
+      "processRenewal": "更改を処理",
+      "generating": "生成中…",
+      "generateTerms": "更改条件を生成"
+    },
+    "empty": {
+      "upcoming": "この期間に該当する更改案件はありません",
+      "queueTitle": "更改キューに項目がありません。",
+      "queueHint": "「スケジューラーを実行」をクリックして満期予定の証券をスキャンしてください。"
+    },
+    "queue": {
+      "premium": "保険料: {{amount}}",
+      "aiGeneratedTerms": "AI生成の更改条件",
+      "badges": {
+        "critical": "緊急",
+        "warning": "警告",
+        "soon": "間近",
+        "normal": "通常"
+      },
+      "statuses": {
+        "pending": "処理待ち",
+        "quoted": "見積済",
+        "renewed": "更改済"
+      }
+    }
+  }
+}

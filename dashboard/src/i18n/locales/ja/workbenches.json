@@ -1,0 +1,470 @@
+{
+  "underwriter": {
+    "title": "引受担当者ワークベンチ",
+    "assignedCount": "{{count}}件の引受申込が割当済",
+    "columns": {
+      "priority": "優先度",
+      "applicant": "申込者",
+      "lob": "保険種目",
+      "risk": "リスク",
+      "confidence": "信頼度",
+      "action": "操作"
+    },
+    "processWithAi": "AIで処理",
+    "process": "処理",
+    "selectSubmission": "キューから引受申込を選択してください",
+    "receivedOn": "受付日 {{date}}",
+    "riskBadge": {
+      "high": "高リスク",
+      "medium": "中リスク",
+      "low": "低リスク"
+    },
+    "tabs": {
+      "analysis": "AI分析",
+      "documents": "提出書類",
+      "risk": "リスクデータ",
+      "history": "履歴"
+    },
+    "sections": {
+      "applicantInfo": "申込者情報",
+      "cyberRiskData": "サイバーリスクデータ",
+      "agentRiskAssessment": "AIリスク評価",
+      "comparableAccounts": "類似契約アカウント",
+      "recommendedTerms": "推奨引受条件",
+      "ratingBreakdown": "料率算出内訳",
+      "agentRecommendation": "AI推奨判断",
+      "extractedDocuments": "抽出済書類",
+      "cyberRiskProfile": "サイバーリスクプロファイル",
+      "securityControls": "セキュリティ対策",
+      "decisionTimeline": "判断タイムライン"
+    },
+    "fields": {
+      "name": "氏名",
+      "company": "会社名",
+      "industry": "業種",
+      "revenue": "売上高",
+      "annualRevenue": "年間売上高",
+      "employees": "従業員数",
+      "lob": "保険種目",
+      "requestedCoverage": "希望補償額",
+      "securityPosture": "セキュリティ態勢",
+      "securityRating": "セキュリティ評価",
+      "mfaEnabled": "MFA有効",
+      "endpointProtection": "エンドポイント保護",
+      "encryptionAtRest": "保存データ暗号化",
+      "openVulnerabilities": "未修正の脆弱性",
+      "irPlan": "インシデント対応計画",
+      "thirdPartyRisk": "サードパーティリスク",
+      "thirdPartyRiskScore": "サードパーティリスクスコア",
+      "lastBreach": "直近の情報漏洩",
+      "employeeTraining": "従業員セキュリティ研修",
+      "riskScore": "リスクスコア",
+      "confidence": "信頼度",
+      "recommendation": "推奨判断",
+      "limit": "支払限度額",
+      "deductible": "免責金額",
+      "premium": "保険料",
+      "additionalConditions": "追加条件"
+    },
+    "values": {
+      "yesCheck": "✓ あり",
+      "noCross": "✗ なし",
+      "activeCheck": "✓ 有効",
+      "missingCross": "✗ 未導入",
+      "none": "なし"
+    },
+    "empty": {
+      "noRiskFactors": "リスク要因データはありません",
+      "noComparableAccounts": "類似契約アカウントはありません",
+      "noReasoning": "推論データはありません",
+      "noDocuments": "アップロードされた書類はありません",
+      "noCyberRisk": "サイバーリスクデータはありません",
+      "noDecisions": "記録された判断はまだありません"
+    },
+    "comparable": {
+      "company": "会社名",
+      "industry": "業種",
+      "premium": "保険料",
+      "limit": "支払限度額",
+      "lossRatio": "損害率"
+    },
+    "rating": {
+      "factor": "係数",
+      "value": "値",
+      "basePremium": "基準保険料",
+      "adjustedPremium": "調整後保険料",
+      "finalPremium": "最終保険料"
+    },
+    "recommendationMeta": "信頼度: {{confidence}}% ・ リスクスコア: {{score}}/10",
+    "viewDecisionRecord": "AI判断記録を表示 →",
+    "documentMeta": "{{type}} ・ {{size}} KB ・ アップロード日 {{date}}",
+    "view": "表示",
+    "escalationWarning": "⚠ 保険料が引受権限額（{{limit}}）を超過しています。承認にはエスカレーションが必要です。",
+    "needsEscalation": "エスカレーション要",
+    "confirmTitle": "確認: {{action}}",
+    "reasonPlaceholder": "理由を入力（監査証跡のため必須）…",
+    "declineReasonTitle": "引受謝絶理由",
+    "declineReasonPlaceholder": "引受謝絶の理由を入力してください（必須）…",
+    "addConditionsPlaceholder": "追加条件を入力…",
+    "actions": {
+      "approveQuote": "見積を承認",
+      "modifyTerms": "条件を変更",
+      "submitModifiedTerms": "変更条件を提出",
+      "decline": "引受謝絶",
+      "confirmDecline": "謝絶を確定",
+      "refer": "上位審査回付"
+    },
+    "actionConfirmedAlert": "操作「{{action}}」を確定しました（理由: {{reason}}）"
+  },
+  "claims": {
+    "title": "保険金請求ワークベンチ",
+    "assignedCount": "{{count}}件の保険金請求が割当済",
+    "columns": {
+      "claimNumber": "請求番号",
+      "policy": "保険証券",
+      "status": "ステータス",
+      "severity": "重大度",
+      "lossDate": "事故発生日",
+      "reserve": "支払備金",
+      "days": "経過日数"
+    },
+    "selectClaim": "キューから保険金請求を選択してください",
+    "fraudScore": "不正リスクスコア",
+    "tabs": {
+      "assessment": "AI査定",
+      "timeline": "タイムライン",
+      "documents": "書類",
+      "financials": "収支・備金"
+    },
+    "sections": {
+      "coverageVerification": "補償内容確認",
+      "reserveRecommendation": "初期支払備金の推奨",
+      "comparableClaims": "類似保険金請求",
+      "fraudIndicators": "不正兆候インジケーター",
+      "claimTimeline": "保険金請求タイムライン",
+      "claimDocuments": "保険金請求書類",
+      "financialSummary": "財務サマリー",
+      "reserveUtilization": "支払備金消化率"
+    },
+    "coverage": {
+      "policyActive": "保険証券 有効",
+      "policyInactive": "保険証券 無効",
+      "withinCoverage": "補償範囲内",
+      "coverageQuestion": "補償対象要確認"
+    },
+    "fields": {
+      "indemnity": "保険金（損害賠償）",
+      "expense": "調査・対応費用",
+      "confidence": "信頼度:"
+    },
+    "comparable": {
+      "claimNumber": "請求番号",
+      "type": "種別",
+      "settled": "示談・支払済額",
+      "duration": "処理期間",
+      "daysValue": "{{days}}日"
+    },
+    "view": "表示",
+    "financials": {
+      "indemnityReserve": "保険金支払備金",
+      "expenseReserve": "費用支払備金",
+      "totalIncurred": "発生損害合計",
+      "indemnityPaid": "保険金支払済額",
+      "expensePaid": "費用支払済額",
+      "recovery": "回収額",
+      "paidOfTotal": "発生損害 {{total}} のうち {{paid}} 支払済"
+    },
+    "actions": {
+      "updateReserve": "支払備金を更新",
+      "approveSettlement": "支払・示談を承認",
+      "escalateToCco": "CCOへエスカレーション",
+      "closeClaim": "事案をクローズ"
+    },
+    "form": {
+      "amount": "金額",
+      "amountPlaceholder": "$0",
+      "payee": "受取人",
+      "closeReason": "クローズ理由",
+      "reasonNotes": "理由 / 備考",
+      "reasonPlaceholder": "監査証跡のため入力必須…"
+    },
+    "closeReasons": {
+      "settled": "示談・支払完了",
+      "withdrawn": "取下げ",
+      "denied": "免責・否認",
+      "subrogation": "求償完了"
+    },
+    "escalationWarning": "⚠ 金額が支払承認権限額（{{limit}}）を超過しています。CCOの承認が必要です。",
+    "actionFailedAlert": "処理に失敗しました。再度お試しください。{{message}}"
+  },
+  "compliance": {
+    "title": "コンプライアンス・ワークベンチ",
+    "subtitle": "AIガバナンス、AI判断記録の監査、バイアス監視",
+    "sections": {
+      "aiInventory": "AIシステム一覧",
+      "decisionAudit": "AI判断監査 — ランダム抽出",
+      "biasMonitoring": "バイアス監視",
+      "overrideLog": "人間による上書き履歴"
+    },
+    "inventory": {
+      "name": "システム名",
+      "version": "バージョン",
+      "riskClass": "リスク区分",
+      "status": "ステータス",
+      "decisions": "判断件数",
+      "avgConf": "平均信頼度",
+      "highRiskEuAiAct": "高リスク（EU AI Act）",
+      "emptyTitle": "登録されたAIシステムはありません",
+      "emptyDesc": "AIシステムを設定・デプロイするとここに表示されます。"
+    },
+    "audit": {
+      "emptyTitle": "監査対象はありません",
+      "emptyDesc": "AIエージェントが引受申込や保険金請求を処理すると、監査エントリが表示されます。",
+      "viewAgentDecisions": "AI判断記録を表示",
+      "input": "入力:",
+      "output": "出力:",
+      "reasoningChain": "推論プロセス",
+      "reviewed": "✓ 確認済",
+      "markReviewed": "確認済にする",
+      "flagged": "⚑ 要確認フラグ済",
+      "flagIssue": "問題を報告"
+    },
+    "bias": {
+      "compliant": "適合",
+      "flagged": "要確認",
+      "generating": "レポート生成中…",
+      "generateReport": "レポート生成",
+      "submissionsAnalyzed": "分析対象の引受申込数",
+      "euAiAct": "EU AI Act 参照条項",
+      "recommendation": "推奨対応",
+      "fourFifthsRatio": "4/5ルール比率:",
+      "fourFifthsLabel": "4/5基準",
+      "pass": "合格",
+      "fail": "不合格",
+      "approvalRateTooltip": "承認率 {{rate}}%",
+      "flaggedGroups": "⚠ 要確認グループ:",
+      "approvalBySector": "業種別承認率",
+      "premiumBySize": "企業規模別の保険料分布",
+      "medianPremium": "保険料中央値",
+      "disparateImpact": "格差影響比率（Disparate Impact）",
+      "thresholdTitle": "しきい値: {{threshold}}",
+      "alert": "警告",
+      "emptyTitle": "バイアス監視データはありません",
+      "emptyDesc": "バイアスレポートを生成して、AI判断の公平性指標を監視してください。"
+    },
+    "overrides": {
+      "emptyTitle": "上書き履歴はありません",
+      "emptyDesc": "人間がAIエージェントの推奨判断を上書きするとここに記録されます。",
+      "decisionType": "判断種別:",
+      "original": "元の推奨:",
+      "override": "上書き内容:",
+      "reason": "理由:"
+    }
+  },
+  "actuarial": {
+    "title": "アクチュアリー・ワークベンチ",
+    "subtitle": "支払備金、ロストライアングル、IBNR備金・料率妥当性 — 保険会社専用",
+    "kpi": {
+      "totalCarriedReserves": "計上支払備金合計",
+      "totalSelectedReserves": "選定支払備金合計",
+      "totalIbnrCyber": "IBNR備金合計（サイバー）",
+      "avgRateAdequacy": "平均料率妥当性",
+      "ratesAdequate": "料率水準は適正",
+      "ratesDeficient": "料率水準が不足"
+    },
+    "sections": {
+      "reserveSummary": "支払備金サマリー",
+      "lossTriangle": "損害進展トライアングル — {{lob}}",
+      "rateAdequacy": "料率妥当性 — 現行料率 vs 適正料率",
+      "ibnrByAccidentYear": "事故年度別IBNR備金 — サイバー",
+      "developmentFactors": "進展係数（チェーンラダー法）"
+    },
+    "columns": {
+      "lob": "保険種目",
+      "accidentYear": "事故年度",
+      "ay": "事故年度",
+      "case": "個別備金",
+      "ibnr": "IBNR備金",
+      "total": "合計",
+      "indicated": "推計額",
+      "adequacyPct": "充足率 %"
+    },
+    "monthSuffix": "{{months}}ヶ月",
+    "devFactorPeriod": "{{period}}ヶ月 → 次期",
+    "charts": {
+      "currentRate": "現行料率",
+      "indicatedRate": "適正料率",
+      "ibnr": "IBNR備金"
+    }
+  },
+  "reinsurance": {
+    "title": "再保険ダッシュボード",
+    "subtitle": "特約管理、出再、再保険回収トラッキング — 保険会社ビュー",
+    "kpi": {
+      "activeTreaties": "有効な特約数",
+      "totalCapacity": "総引受キャパシティ",
+      "utilizedPct": "消化率 {{pct}}",
+      "cededPremiumYtd": "出再保険料（年初来）",
+      "recoveriesYtd": "再保険回収額（年初来）"
+    },
+    "sections": {
+      "treatySummary": "特約サマリー",
+      "capacityUtilization": "キャパシティ消化状況",
+      "recentCessions": "最近の出再明細",
+      "recoveryTracking": "再保険回収トラッキング"
+    },
+    "treatyTypes": {
+      "quota_share": "比例再保険（クォータシェア）",
+      "excess_of_loss": "超過損害額再保険（XL）",
+      "surplus": "超過額再保険（サープラス）",
+      "facultative": "任意再保険"
+    },
+    "statuses": {
+      "active": "有効",
+      "expired": "満期終了",
+      "pending": "保留中",
+      "billed": "請求済",
+      "collected": "回収済"
+    },
+    "capacity": {
+      "used": "{{amount}} 使用済",
+      "total": "総額 {{amount}}"
+    },
+    "columns": {
+      "treatyNumber": "特約番号",
+      "type": "種別",
+      "reinsurer": "再保険会社",
+      "status": "ステータス",
+      "capacity": "キャパシティ",
+      "usedPct": "使用率 %",
+      "expiry": "満期日",
+      "policy": "保険証券",
+      "cededPremium": "出再保険料",
+      "cededLimit": "出再限度額",
+      "date": "日付",
+      "claim": "保険金請求",
+      "amount": "金額"
+    }
+  },
+  "broker": {
+    "badge": "ブローカーポータル",
+    "tabs": {
+      "submissions": "引受申込一覧",
+      "policies": "保険証券一覧",
+      "claims": "保険金請求一覧",
+      "documents": "書類"
+    },
+    "submissions": {
+      "title": "引受申込一覧",
+      "newButton": "新規引受申込",
+      "backToList": "← 引受申込一覧に戻る",
+      "columns": {
+        "id": "申込ID",
+        "applicant": "申込者",
+        "lob": "保険種目",
+        "status": "ステータス",
+        "submitted": "申込日",
+        "lastUpdate": "最終更新日"
+      }
+    },
+    "lifecycle": {
+      "received": "受付済",
+      "triaging": "一次審査中",
+      "underwriting": "引受審査中",
+      "quoted": "見積済",
+      "bound": "契約成立"
+    },
+    "quote": {
+      "available": "見積が提示されています",
+      "annualPremium": "年間保険料",
+      "accept": "見積を承諾",
+      "downloadPdf": "見積PDFをダウンロード",
+      "acceptedTitle": "見積を承諾しました",
+      "acceptedDesc": "この引受申込は契約成立となりました。まもなく保険証券が発行されます。"
+    },
+    "timeline": {
+      "title": "タイムライン履歴",
+      "currentStatus": "現在のステータス:",
+      "submittedOn": "申込日 {{date}}"
+    },
+    "policies": {
+      "title": "保険証券一覧",
+      "columns": {
+        "policyNumber": "証券番号",
+        "insured": "記名被保険者",
+        "lob": "保険種目",
+        "effective": "始期日",
+        "expiry": "満期日",
+        "premium": "保険料",
+        "actions": "操作"
+      },
+      "actions": {
+        "download": "ダウンロード",
+        "certificate": "付保証明書",
+        "endorsement": "裏書（異動）"
+      }
+    },
+    "claims": {
+      "title": "保険金請求一覧",
+      "fileFnol": "事故第一報（FNOL）を届出",
+      "fnolSuccess": "✓ 事故第一報（FNOL）を受け付けました。保険金請求の処理を進めています。",
+      "columns": {
+        "claimNumber": "請求番号",
+        "policy": "保険証券",
+        "status": "ステータス",
+        "lossDate": "事故発生日"
+      }
+    },
+    "documents": {
+      "title": "書類",
+      "centerTitle": "ドキュメントセンター",
+      "centerDesc": "上記の保険証券一覧から、保険証券・付保証明書（COI）・裏書書類にアクセスできます。"
+    },
+    "newSubmissionModal": {
+      "title": "新規引受申込",
+      "applicantName": "申込者名",
+      "applicantPlaceholder": "会社名を入力",
+      "industry": "業種",
+      "annualRevenue": "年間売上高（$）",
+      "employeeCount": "従業員数",
+      "lob": "保険種目",
+      "securityDetails": "セキュリティ対策状況",
+      "mfaEnabled": "MFA有効",
+      "encryptionAtRest": "保存データ暗号化",
+      "irPlan": "インシデント対応計画",
+      "submitting": "送信中…",
+      "submit": "申し込む"
+    },
+    "industries": {
+      "Technology": "テクノロジー",
+      "Healthcare": "ヘルスケア・医療",
+      "Financial Services": "金融サービス",
+      "Retail": "小売",
+      "Manufacturing": "製造業",
+      "Education": "教育",
+      "Energy": "エネルギー",
+      "Media": "メディア",
+      "Legal": "法務",
+      "Logistics": "物流"
+    },
+    "lossTypes": {
+      "Data Breach": "情報漏洩",
+      "Ransomware": "ランサムウェア",
+      "Business Interruption": "事業中断",
+      "Third Party Liability": "第三者賠償責任",
+      "Social Engineering": "ソーシャルエンジニアリング",
+      "Other": "その他"
+    },
+    "fnolModal": {
+      "title": "事故第一報（FNOL）の届出",
+      "policy": "保険証券",
+      "selectPolicy": "保険証券を選択…",
+      "lossType": "事故種別",
+      "lossDate": "事故発生日",
+      "description": "事故の詳細",
+      "descriptionPlaceholder": "発生した事故の状況をご記入ください…",
+      "submitting": "送信中…",
+      "submit": "FNOLを提出"
+    }
+  }
+}

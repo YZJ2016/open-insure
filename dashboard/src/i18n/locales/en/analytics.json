@@ -1,0 +1,253 @@
+{
+  "executive": {
+    "title": "Executive Dashboard",
+    "subtitle": "Strategic overview — CEO / CUO view",
+    "lastUpdated": "Last updated {{time}}",
+    "live": "Live",
+    "timeAgo": {
+      "justNow": "just now",
+      "oneMinute": "1 minute ago",
+      "minutes": "{{count}} minutes ago",
+      "oneHour": "1 hour ago",
+      "hours": "{{count}} hours ago"
+    },
+    "kpi": {
+      "gwp": "Gross Written Premium",
+      "gwpSubtitle": "Year to date",
+      "nwp": "Net Written Premium",
+      "nwpSubtitle": "After reinsurance",
+      "lossRatio": "Loss Ratio",
+      "lossRatioTarget": "Target: <60%",
+      "combinedRatio": "Combined Ratio",
+      "combinedRatioTarget": "Target: <95%",
+      "growthRate": "Growth Rate"
+    },
+    "charts": {
+      "premiumTrend": "Premium Trend",
+      "premiumTrendSubtitle": "12-month rolling view",
+      "lossRatioByLob": "Loss Ratio by LOB",
+      "lossRatioByLobSubtitle": "Performance by line of business",
+      "topExposures": "Top 5 Exposures",
+      "topExposuresSubtitle": "Concentration risk monitoring",
+      "submissionPipeline": "Submission Pipeline",
+      "submissionPipelineSubtitle": "Current funnel status",
+      "agentImpact": "AI Agent Impact",
+      "agentImpactSubtitle": "Automation performance metrics"
+    },
+    "agentImpact": {
+      "processingTimeReduction": "Processing Time Reduction",
+      "processingTimeReductionSubtitle": "Avg time from submission to quote",
+      "autoBindRate": "Auto-Bind Rate",
+      "autoBindRateSubtitle": "Straight-through processing",
+      "escalationRate": "Escalation Rate",
+      "escalationRateSubtitle": "Needing human review"
+    },
+    "insights": {
+      "title": "AI Portfolio Insights",
+      "sourceFoundry": "🤖 Foundry",
+      "sourceSystem": "📊 System"
+    }
+  },
+  "finance": {
+    "title": "Finance Dashboard",
+    "subtitle": "Financial overview — premium, claims, cash flow & commissions",
+    "subtitleWithRatios": "Financial overview — premium, claims, cash flow & commissions · Loss ratio {{lossRatio}} · Combined ratio {{combinedRatio}}",
+    "sections": {
+      "premium": "Premium",
+      "claims": "Claims"
+    },
+    "kpi": {
+      "premiumWritten": "Premium Written",
+      "premiumEarned": "Premium Earned",
+      "premiumUnearned": "Premium Unearned",
+      "claimsPaid": "Claims Paid",
+      "claimsReserved": "Claims Reserved",
+      "claimsIncurred": "Claims Incurred"
+    },
+    "cashFlow": {
+      "title": "Cash Flow (12 Months)",
+      "titleWithNet": "Cash Flow (12 Months) · Net {{net}}",
+      "collections": "Collections",
+      "disbursements": "Disbursements"
+    },
+    "commissions": {
+      "title": "Commissions",
+      "titleWithTotal": "Commissions · Total {{total}}",
+      "columns": {
+        "broker": "Broker",
+        "policies": "Policies",
+        "premium": "Premium",
+        "rate": "Rate",
+        "commission": "Commission",
+        "status": "Status"
+      }
+    },
+    "reconciliation": {
+      "title": "Reconciliation Status",
+      "columns": {
+        "item": "Item",
+        "expected": "Expected",
+        "actual": "Actual",
+        "variance": "Variance",
+        "status": "Status"
+      }
+    },
+    "statuses": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "overdue": "Overdue",
+      "matched": "Matched",
+      "warning": "Warning",
+      "issued": "Issued",
+      "past_due": "Past Due",
+      "void": "Void",
+      "draft": "Draft"
+    },
+    "billing": {
+      "title": "Billing Account Lookup",
+      "placeholder": "Enter billing account ID…",
+      "lookup": "Lookup",
+      "notFound": "Account not found or API unavailable.",
+      "status": "Status",
+      "totalPremium": "Total Premium",
+      "totalPaid": "Total Paid",
+      "balanceDue": "Balance Due",
+      "invoices": "Invoices",
+      "columns": {
+        "description": "Description",
+        "amount": "Amount",
+        "dueDate": "Due Date",
+        "status": "Status"
+      }
+    }
+  },
+  "mga": {
+    "title": "MGA Oversight",
+    "subtitle": "Delegated authority monitoring — Carrier view",
+    "kpi": {
+      "activeMgas": "Active MGAs",
+      "totalMgas": "{{count}} total",
+      "totalPremiumWritten": "Total Premium Written",
+      "ofAuthority": "of {{amount}} authority",
+      "avgComplianceScore": "Avg Compliance Score",
+      "complianceTarget": "Target: >85",
+      "openAuditFindings": "Open Audit Findings",
+      "totalFindings": "{{count}} total findings"
+    },
+    "charts": {
+      "authorityUtilization": "Authority Utilization"
+    },
+    "tabs": {
+      "scorecard": "MGA Scorecard",
+      "bordereaux": "Bordereaux",
+      "audit": "Audit Findings"
+    },
+    "scorecard": {
+      "columns": {
+        "mgaName": "MGA Name",
+        "status": "Status",
+        "premiumVsAuthority": "Premium Written / Authority",
+        "lossRatio": "Loss Ratio",
+        "complianceScore": "Compliance Score",
+        "lobs": "LOBs",
+        "lastAudit": "Last Audit"
+      }
+    },
+    "bordereaux": {
+      "columns": {
+        "mga": "MGA",
+        "period": "Period",
+        "premium": "Premium",
+        "claims": "Claims",
+        "lossRatio": "Loss Ratio",
+        "policies": "Policies",
+        "status": "Status",
+        "exceptions": "Exceptions"
+      }
+    },
+    "audit": {
+      "columns": {
+        "mga": "MGA",
+        "date": "Date",
+        "severity": "Severity",
+        "finding": "Finding",
+        "status": "Status"
+      },
+      "findings": {
+        "f1": "Premium authority exceeded by 96.7% — near breach of limit",
+        "f2": "Late bordereau submissions for 2 consecutive quarters",
+        "f3": "Minor documentation gaps in 3 cyber policies",
+        "f4": "Loss ratio exceeds 70% threshold — corrective action required"
+      }
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "expired": "Expired",
+      "validated": "Validated",
+      "exceptions": "Exceptions",
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "open": "Open",
+      "remediated": "Remediated",
+      "closed": "Closed",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    }
+  },
+  "uwAnalytics": {
+    "title": "Underwriting Analytics",
+    "subtitle": "Performance metrics across the submission pipeline",
+    "kpi": {
+      "totalSubmissions": "Total Submissions",
+      "hitRatio": "Hit Ratio",
+      "hitRatioSubtitle": "Quotes / Submissions",
+      "bindRate": "Bind Rate",
+      "bindRateSubtitle": "Bound / Submissions",
+      "agentAccuracy": "Agent Accuracy",
+      "overridesCount": "{{count}} overrides"
+    },
+    "charts": {
+      "conversionFunnel": "Conversion Funnel",
+      "hitRatioTrend": "Hit Ratio Trend",
+      "hitRatioSeries": "Hit Ratio",
+      "countSeries": "Count",
+      "processingTime": "Processing Time (hours)",
+      "average": "Average",
+      "p90": "P90",
+      "hoursUnit": "{{value}}h",
+      "agentVsHuman": "Agent vs Human Decisions"
+    },
+    "agentVsHuman": {
+      "totalDecisions": "Total Decisions",
+      "agentDecisions": "Agent Decisions",
+      "humanOverrides": "Human Overrides",
+      "agentAccuracy": "Agent Accuracy"
+    }
+  },
+  "claimsAnalytics": {
+    "title": "Claims Analytics",
+    "subtitle": "Frequency, severity, and fraud analysis across the claims book",
+    "kpi": {
+      "totalClaims": "Total Claims",
+      "openClaims": "Open Claims",
+      "totalIncurred": "Total Incurred",
+      "avgFraudScore": "Avg Fraud Score",
+      "avgFraudScoreSubtitle": "0 = clean, 1 = suspicious"
+    },
+    "charts": {
+      "frequencySeverity": "Frequency & Severity Trend",
+      "claimsSeries": "Claims",
+      "avgSeveritySeries": "Avg Severity",
+      "reserveDevelopment": "Reserve Development",
+      "initialSeries": "Initial",
+      "currentSeries": "Current",
+      "paidSeries": "Paid",
+      "fraudDistribution": "Fraud Score Distribution",
+      "claimsCount": "{{count}} claims",
+      "scoreRange": "Score {{start}}–{{end}}",
+      "severityByType": "Severity by Claim Type"
+    }
+  }
+}

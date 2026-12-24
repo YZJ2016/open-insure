@@ -1,0 +1,522 @@
+{
+  "decisions": {
+    "title": "Agent Decisions",
+    "subtitle": "EU AI Act compliance view — human oversight of automated decisions",
+    "agents": {
+      "triage_agent": "Triage Agent",
+      "submission_agent": "Submission Agent",
+      "underwriting_agent": "Underwriting Agent",
+      "claims_agent": "Claims Agent",
+      "claims_assessment_agent": "Claims Assessment Agent",
+      "compliance_agent": "Compliance Agent",
+      "fraud_agent": "Fraud Detection",
+      "policy_agent": "Policy Agent",
+      "policy_review_agent": "Policy Review Agent",
+      "orchestrator": "Orchestrator",
+      "renewal_agent": "Renewal Agent",
+      "document_agent": "Document Agent",
+      "knowledge_agent": "Knowledge Agent",
+      "enrichment_agent": "Enrichment Agent",
+      "analytics_agent": "Analytics Agent"
+    },
+    "oversight": {
+      "none": "None",
+      "recommended": "Recommended",
+      "required": "Required"
+    },
+    "entities": {
+      "submission": "Submission {{id}}…",
+      "claim": "Claim {{id}}…",
+      "policy": "Policy {{id}}…"
+    },
+    "detail": {
+      "title": "Decision Detail",
+      "closeAria": "Close detail panel",
+      "agent": "Agent",
+      "decisionType": "Decision Type",
+      "confidence": "Confidence",
+      "humanOversight": "Human Oversight",
+      "linkedEntity": "Linked Entity",
+      "timestamp": "Timestamp",
+      "inputSummary": "Input Summary",
+      "output": "Output",
+      "noInputData": "No input data",
+      "noOutputData": "No output data",
+      "moreItems": "+ {{count}} more",
+      "yes": "✓ Yes",
+      "no": "✗ No"
+    },
+    "columns": {
+      "id": "Decision ID",
+      "agent": "Agent",
+      "type": "Type",
+      "confidence": "Confidence",
+      "oversight": "Human Oversight",
+      "outcome": "Outcome",
+      "timestamp": "Timestamp"
+    },
+    "legend": {
+      "label": "Traffic Light",
+      "green": "Confidence ≥ 80%, no oversight needed",
+      "yellow": "Confidence 50–80%, or oversight recommended",
+      "red": "Confidence < 50%, or oversight required"
+    },
+    "filters": {
+      "allAgents": "All Agents",
+      "allTypes": "All Types",
+      "allOversight": "All Oversight Levels",
+      "count": "{{count}} decisions"
+    },
+    "empty": {
+      "title": "No agent decisions yet",
+      "description": "Process a submission to generate agent decisions. Decisions will appear here with confidence scores and oversight levels.",
+      "action": "View Submissions"
+    }
+  },
+  "compliance": {
+    "title": "Compliance Dashboard",
+    "subtitle": "EU AI Act compliance monitoring and audit trail",
+    "kpi": {
+      "totalDecisions": "Total AI Decisions",
+      "avgConfidence": "Avg Confidence",
+      "oversightRequired": "Oversight Required",
+      "oversightRecommended": "{{count}} recommended",
+      "activeSystems": "AI Systems Active"
+    },
+    "sections": {
+      "aiSystemInventory": "AI System Inventory",
+      "decisionsByAgent": "Decisions by Agent",
+      "decisionsByType": "Decisions by Type",
+      "biasMonitoring": "Bias Monitoring",
+      "euAiActStatus": "EU AI Act Compliance Status",
+      "auditTrail": "Audit Trail"
+    },
+    "system": {
+      "lastAudit": "Last audit: {{date}} · {{count}} decisions"
+    },
+    "riskCategory": {
+      "high": "High",
+      "limited": "Limited",
+      "minimal": "Minimal",
+      "low": "Low"
+    },
+    "systemStatus": {
+      "active": "Active",
+      "testing": "Testing",
+      "inactive": "Inactive",
+      "retired": "Retired"
+    },
+    "bias": {
+      "pass": "Pass",
+      "warning": "Warning",
+      "fail": "Fail",
+      "valueThreshold": "Value: {{value}} · Threshold: {{threshold}}"
+    },
+    "indicators": {
+      "registration": "AI System Registration",
+      "registrationDetail": "All high-risk systems registered in EU database",
+      "oversight": "Human Oversight Mechanisms",
+      "oversightDetail": "Override and escalation controls in place for all agents",
+      "explainability": "Decision Explainability",
+      "explainabilityDetail": "Full reasoning chain recorded for every AI decision",
+      "biasMonitoring": "Bias Monitoring",
+      "biasFailDetail": "Action needed — some metrics below threshold",
+      "biasPassDetail": "All metrics within acceptable thresholds",
+      "dataGovernance": "Data Governance",
+      "dataGovernanceDetail": "Training data documented and version-controlled",
+      "auditTrail": "Audit Trail",
+      "auditTrailDetail": "{{count}} audit entries in current period"
+    }
+  },
+  "escalations": {
+    "title": "Escalation Queue",
+    "subtitle": "Actions awaiting authority approval",
+    "actions": {
+      "bind": "Bind Policy",
+      "quote": "Issue Quote",
+      "settle": "Settle Claim",
+      "reserve": "Set Reserve"
+    },
+    "filters": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "action": "Action",
+      "sourceAgent": "Source Agent",
+      "amount": "Amount",
+      "reason": "Reason",
+      "requiredRole": "Required Role",
+      "status": "Status",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "empty": {
+      "title": "No escalations pending",
+      "description": "Escalations appear when agent actions exceed authority limits or require human approval.",
+      "action": "View Submissions"
+    },
+    "buttons": {
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "resolvedBy": "by {{name}}",
+    "modal": {
+      "approveTitle": "Approve Escalation",
+      "rejectTitle": "Reject Escalation",
+      "reasonPlaceholder": "Reason for decision…",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "approve": "Approve",
+      "reject": "Reject"
+    }
+  },
+  "knowledge": {
+    "title": "Knowledge Base",
+    "subtitle": "Browse underwriting guidelines, rating factors, coverage options, claims precedents, compliance rules, industry profiles, and jurisdiction rules.",
+    "loading": "Loading knowledge base…",
+    "tabs": {
+      "guidelines": "Guidelines",
+      "rating": "Rating Factors",
+      "coverage": "Coverage Options",
+      "claims": "Claims Precedents",
+      "compliance": "Compliance Rules",
+      "industry": "Industry Profiles",
+      "jurisdiction": "Jurisdiction Rules"
+    },
+    "lobs": {
+      "cyber": "Cyber Liability",
+      "general_liability": "General Liability",
+      "property": "Commercial Property"
+    },
+    "search": {
+      "placeholder": "Search knowledge base…",
+      "resultsTitle": "Search results for \"{{query}}\"",
+      "failed": "Search failed.",
+      "noResults": "No results found.",
+      "unknownCategory": "unknown"
+    },
+    "sync": {
+      "cosmosSynced": "Cosmos DB synced",
+      "inMemoryFallback": "In-memory fallback",
+      "source": "Source: {{source}}"
+    },
+    "guidelines": {
+      "loadError": "Failed to load guidelines.",
+      "emptyTitle": "No guidelines found",
+      "emptyDesc": "Underwriting guidelines will appear here once configured.",
+      "editTitle": "Edit guidelines",
+      "saveTitle": "Save",
+      "cancelTitle": "Cancel"
+    },
+    "rating": {
+      "loadError": "Failed to load rating factors.",
+      "baseRate": "Base Rate",
+      "per1kRevenue": "${{rate}}/1K revenue",
+      "minPremium": "Min Premium"
+    },
+    "coverage": {
+      "loadError": "Failed to load coverage options."
+    },
+    "claims": {
+      "loadError": "Failed to load claims precedents.",
+      "emptyTitle": "No claims precedents",
+      "emptyDesc": "Claims precedent data will appear here once available.",
+      "typeFallback": "Type {{num}}",
+      "daysAvg": "{{days}} days avg",
+      "reserveRange": "Reserve Range",
+      "caseExamples": "Case Examples",
+      "reserve": "Reserve: {{amount}}",
+      "settlement": "Settlement: {{amount}}",
+      "durationDays": "{{days}} days"
+    },
+    "compliance": {
+      "loadError": "Failed to load compliance rules.",
+      "emptyTitle": "No compliance rules",
+      "emptyDesc": "Compliance rules will appear here once configured.",
+      "frameworkFallback": "Framework {{num}}",
+      "years": "{{count}} years"
+    },
+    "industry": {
+      "loadError": "Failed to load industry profiles.",
+      "emptyTitle": "No industry profiles",
+      "emptyDesc": "Industry-specific risk profiles will appear here once configured.",
+      "industryFallback": "Industry {{num}}",
+      "premiumMultiplier": "{{factor}}x premium"
+    },
+    "jurisdiction": {
+      "loadError": "Failed to load jurisdiction rules.",
+      "emptyTitle": "No jurisdiction rules",
+      "emptyDesc": "Jurisdiction-specific compliance rules will appear here once configured.",
+      "territoryFallback": "Territory {{num}}",
+      "unknownFramework": "Unknown"
+    },
+    "fields": {
+      "target_industries": "Target Industries",
+      "revenue_range": "Revenue Range",
+      "employee_range": "Employee Range",
+      "sic_codes": "SIC Codes",
+      "min_security_score": "Min Security Score",
+      "required_controls": "Required Controls",
+      "preferred_controls": "Preferred Controls",
+      "max_prior_incidents": "Max Prior Incidents",
+      "exclusions": "Exclusions",
+      "subjectivities": "Subjectivities",
+      "common_costs": "Common Costs",
+      "red_flags": "Red Flags",
+      "common_patterns": "Common Patterns",
+      "recovery_rate": "Recovery Rate",
+      "notification_deadlines": "Notification Deadlines",
+      "requirement": "Requirement",
+      "key_provisions": "Key Provisions",
+      "penalties": "Penalties",
+      "data_retention": "Data Retention",
+      "right_to_explanation": "Right to Explanation",
+      "regulatory_frameworks": "Regulatory Frameworks",
+      "key_risks": "Key Risks",
+      "typical_claim_types": "Typical Claim Types",
+      "avg_breach_cost_per_record": "Avg Breach Cost Per Record",
+      "regulatory_fine_exposure": "Regulatory Fine Exposure",
+      "requirements": "Requirements",
+      "notification_deadline": "Notification Deadline",
+      "key_regulations": "Key Regulations"
+    }
+  },
+  "products": {
+    "title": "Product Management",
+    "subtitle": "Configure, version, and publish insurance products",
+    "createProduct": "Create Product",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "draft": "Draft",
+      "retired": "Retired",
+      "sunset": "Sunset"
+    },
+    "statuses": {
+      "active": "Active",
+      "draft": "Draft",
+      "retired": "Retired",
+      "sunset": "Sunset"
+    },
+    "lobs": {
+      "cyber": "Cyber",
+      "tech_eo": "Tech E&O",
+      "mpl": "MPL"
+    },
+    "empty": {
+      "title": "No products found",
+      "subtitle": "Create your first product to get started"
+    },
+    "card": {
+      "coveragesCount": "{{count}} coverages"
+    },
+    "toasts": {
+      "saved": "Product saved",
+      "saveFailed": "Failed to save product",
+      "published": "Product published — now active",
+      "publishFailed": "Publish failed",
+      "versionCreated": "New version created",
+      "versionFailed": "Version creation failed",
+      "created": "Product created",
+      "createFailed": "Failed to create product"
+    },
+    "detail": {
+      "coveragesCount": "{{count}} coverages",
+      "saving": "Saving…",
+      "saveDraft": "Save Draft",
+      "newVersion": "New Version",
+      "publish": "Publish"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "coverages": "Coverages",
+      "rating": "Rating Factors",
+      "appetite": "Appetite Rules",
+      "authority": "Authority",
+      "performance": "Performance",
+      "history": "History"
+    },
+    "overview": {
+      "productName": "Product Name",
+      "productLine": "Product Line",
+      "description": "Description",
+      "version": "Version",
+      "effectiveDate": "Effective Date",
+      "expirationDate": "Expiration Date",
+      "territories": "Territories",
+      "requiredForms": "Required Forms",
+      "addTerritory": "Add",
+      "territoryPlaceholder": "US"
+    },
+    "coverages": {
+      "title": "Coverage Parts",
+      "add": "Add Coverage",
+      "newCoverageName": "New Coverage",
+      "dragToReorder": "Drag to reorder",
+      "defaultLimit": "Default Limit",
+      "maxLimit": "Max Limit",
+      "defaultDeductible": "Default Deductible",
+      "optionalCoverage": "Optional coverage",
+      "optional": "Optional",
+      "done": "Done",
+      "remove": "Remove",
+      "maxLabel": "Max: {{amount}}",
+      "deductibleLabel": "Deductible: {{amount}}"
+    },
+    "rating": {
+      "baseRate": "Base Rate",
+      "baseRateDesc": "Multiplied by factor tables below to calculate final premium",
+      "addRow": "Add Row",
+      "addTable": "Add Factor Table",
+      "newFactorDesc": "New rating factor",
+      "colKey": "Key",
+      "colMultiplier": "Multiplier",
+      "colDescription": "Description",
+      "clickToEdit": "click to edit"
+    },
+    "appetite": {
+      "title": "Appetite Rules",
+      "subtitle": "Define which submissions qualify for this product",
+      "addRule": "Add Rule",
+      "newRuleName": "New Rule",
+      "field": "Field",
+      "fieldPlaceholder": "e.g. annual_revenue",
+      "operator": "Operator",
+      "value": "Value",
+      "descPlaceholder": "Rule description…",
+      "operators": {
+        "in": "in",
+        "not_in": "not in",
+        "gte": "≥",
+        "lte": "≤",
+        "between": "between",
+        "eq": "="
+      }
+    },
+    "authority": {
+      "title": "Authority Limits",
+      "subtitle": "Define auto-bind thresholds and escalation triggers",
+      "maxAutoBindPremium": "Max Auto-Bind Premium",
+      "maxAutoBindPremiumDesc": "Maximum premium for automatic binding without human review",
+      "maxAutoBindLimit": "Max Auto-Bind Limit",
+      "maxAutoBindLimitDesc": "Maximum coverage limit for automatic binding",
+      "seniorReviewAbove": "Senior UW Review Above",
+      "seniorReviewAboveDesc": "Premium threshold requiring senior underwriter approval",
+      "cuoReviewAbove": "CUO Review Above",
+      "cuoReviewAboveDesc": "Premium threshold requiring CUO sign-off"
+    },
+    "performance": {
+      "loading": "Loading performance data…",
+      "policiesInForce": "Policies in Force",
+      "gwp": "Gross Written Premium",
+      "lossRatio": "Loss Ratio",
+      "bindRate": "Bind Rate",
+      "premiumTrend": "Premium Trend",
+      "premium": "Premium",
+      "submissionPipeline": "Submission Pipeline",
+      "bound": "Bound",
+      "declined": "Declined",
+      "pending": "Pending",
+      "totalSubmissions": "Total Submissions",
+      "avgPremium": "Avg Premium",
+      "policiesBound": "Policies Bound"
+    },
+    "history": {
+      "title": "Version History",
+      "empty": "No version history yet. Publish the product to create the first snapshot.",
+      "current": "(current)",
+      "inProgress": "In progress"
+    },
+    "create": {
+      "title": "Create New Product",
+      "productName": "Product Name",
+      "namePlaceholder": "e.g. Cyber Liability",
+      "productLine": "Product Line",
+      "description": "Description",
+      "descPlaceholder": "Describe the product coverage and target market…",
+      "cancel": "Cancel",
+      "creating": "Creating…",
+      "submit": "Create Product"
+    }
+  },
+  "renewals": {
+    "title": "Renewal Workflow",
+    "subtitle": "Policies approaching renewal — identify, quote, and process",
+    "running": "Running…",
+    "runScheduler": "Run Scheduler",
+    "schedulerCompleted": "Scheduler completed — {{stats}}",
+    "kpi": {
+      "totalCandidates": "Total Candidates",
+      "premiumAtRisk": "{{amount}} premium at risk",
+      "within30Days": "Within 30 Days",
+      "urgentAttention": "Urgent attention",
+      "within60Days": "Within 60 Days",
+      "actionNeeded": "Action needed",
+      "within90Days": "Within 90 Days",
+      "planningWindow": "Planning window"
+    },
+    "tabs": {
+      "upcoming": "Upcoming",
+      "queue": "Queue"
+    },
+    "filters": {
+      "all": "All",
+      "days30": "≤30 Days",
+      "days60": "≤60 Days",
+      "days90": "≤90 Days"
+    },
+    "urgency": {
+      "expired": "Expired",
+      "expiredUpper": "EXPIRED",
+      "lte30": "≤30 days",
+      "lte60": "≤60 days",
+      "lte90": "≤90 days",
+      "days": "{{days}} days",
+      "daysUnit": "days"
+    },
+    "columns": {
+      "policyNumber": "Policy #",
+      "policyholder": "Policyholder",
+      "expiration": "Expiration",
+      "countdown": "Countdown",
+      "urgency": "Urgency",
+      "currentPremium": "Current Premium",
+      "projectedRenewal": "Projected Renewal",
+      "action": "Action"
+    },
+    "actions": {
+      "processing": "Processing…",
+      "processRenewal": "Process Renewal",
+      "generating": "Generating…",
+      "generateTerms": "Generate Terms"
+    },
+    "empty": {
+      "upcoming": "No renewals in this window",
+      "queueTitle": "No items in the renewal queue.",
+      "queueHint": "Click \"Run Scheduler\" to scan for upcoming renewals."
+    },
+    "queue": {
+      "premium": "Premium: {{amount}}",
+      "aiGeneratedTerms": "AI-Generated Terms",
+      "badges": {
+        "critical": "Critical",
+        "warning": "Warning",
+        "soon": "Soon",
+        "normal": "Normal"
+      },
+      "statuses": {
+        "pending": "Pending",
+        "quoted": "Quoted",
+        "renewed": "Renewed"
+      }
+    }
+  }
+}

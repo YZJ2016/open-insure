@@ -1,0 +1,470 @@
+{
+  "underwriter": {
+    "title": "Underwriter Workbench",
+    "assignedCount": "{{count}} submissions assigned",
+    "columns": {
+      "priority": "Pri",
+      "applicant": "Applicant",
+      "lob": "LOB",
+      "risk": "Risk",
+      "confidence": "Conf",
+      "action": "Action"
+    },
+    "processWithAi": "Process with AI",
+    "process": "Process",
+    "selectSubmission": "Select a submission from the queue",
+    "receivedOn": "Received {{date}}",
+    "riskBadge": {
+      "high": "High Risk",
+      "medium": "Medium Risk",
+      "low": "Low Risk"
+    },
+    "tabs": {
+      "analysis": "Agent Analysis",
+      "documents": "Documents",
+      "risk": "Risk Data",
+      "history": "History"
+    },
+    "sections": {
+      "applicantInfo": "Applicant Information",
+      "cyberRiskData": "Cyber Risk Data",
+      "agentRiskAssessment": "Agent Risk Assessment",
+      "comparableAccounts": "Comparable Accounts",
+      "recommendedTerms": "Recommended Terms",
+      "ratingBreakdown": "Rating Breakdown",
+      "agentRecommendation": "Agent Recommendation",
+      "extractedDocuments": "Extracted Documents",
+      "cyberRiskProfile": "Cyber Risk Profile",
+      "securityControls": "Security Controls",
+      "decisionTimeline": "Decision Timeline"
+    },
+    "fields": {
+      "name": "Name",
+      "company": "Company",
+      "industry": "Industry",
+      "revenue": "Revenue",
+      "annualRevenue": "Annual Revenue",
+      "employees": "Employees",
+      "lob": "Line of Business",
+      "requestedCoverage": "Requested Coverage",
+      "securityPosture": "Security Posture",
+      "securityRating": "Security Rating",
+      "mfaEnabled": "MFA Enabled",
+      "endpointProtection": "Endpoint Protection",
+      "encryptionAtRest": "Encryption at Rest",
+      "openVulnerabilities": "Open Vulnerabilities",
+      "irPlan": "IR Plan",
+      "thirdPartyRisk": "3rd-Party Risk",
+      "thirdPartyRiskScore": "3rd-Party Risk Score",
+      "lastBreach": "Last Breach",
+      "employeeTraining": "Employee Training",
+      "riskScore": "Risk Score",
+      "confidence": "Confidence",
+      "recommendation": "Recommendation",
+      "limit": "Limit",
+      "deductible": "Deductible",
+      "premium": "Premium",
+      "additionalConditions": "Additional Conditions"
+    },
+    "values": {
+      "yesCheck": "✓ Yes",
+      "noCross": "✗ No",
+      "activeCheck": "✓ Active",
+      "missingCross": "✗ Missing",
+      "none": "None"
+    },
+    "empty": {
+      "noRiskFactors": "No risk factor data available",
+      "noComparableAccounts": "No comparable accounts available",
+      "noReasoning": "No reasoning data available",
+      "noDocuments": "No documents uploaded",
+      "noCyberRisk": "No cyber risk data available",
+      "noDecisions": "No decisions recorded yet"
+    },
+    "comparable": {
+      "company": "Company",
+      "industry": "Industry",
+      "premium": "Premium",
+      "limit": "Limit",
+      "lossRatio": "Loss Ratio"
+    },
+    "rating": {
+      "factor": "Factor",
+      "value": "Value",
+      "basePremium": "Base Premium",
+      "adjustedPremium": "Adjusted Premium",
+      "finalPremium": "Final Premium"
+    },
+    "recommendationMeta": "Confidence: {{confidence}}% · Risk Score: {{score}}/10",
+    "viewDecisionRecord": "View Decision Record →",
+    "documentMeta": "{{type}} · {{size}} KB · Uploaded {{date}}",
+    "view": "View",
+    "escalationWarning": "⚠ Premium exceeds your authority limit ({{limit}}). Approval requires escalation.",
+    "needsEscalation": "Needs Escalation",
+    "confirmTitle": "Confirm: {{action}}",
+    "reasonPlaceholder": "Reason (required for audit trail)…",
+    "declineReasonTitle": "Decline Reason",
+    "declineReasonPlaceholder": "Provide decline reason (required)…",
+    "addConditionsPlaceholder": "Add conditions…",
+    "actions": {
+      "approveQuote": "Approve Quote",
+      "modifyTerms": "Modify Terms",
+      "submitModifiedTerms": "Submit Modified Terms",
+      "decline": "Decline",
+      "confirmDecline": "Confirm Decline",
+      "refer": "Refer"
+    },
+    "actionConfirmedAlert": "Action \"{{action}}\" confirmed with reason: {{reason}}"
+  },
+  "claims": {
+    "title": "Claims Workbench",
+    "assignedCount": "{{count}} assigned claims",
+    "columns": {
+      "claimNumber": "Claim #",
+      "policy": "Policy",
+      "status": "Status",
+      "severity": "Severity",
+      "lossDate": "Loss Date",
+      "reserve": "Reserve",
+      "days": "Days"
+    },
+    "selectClaim": "Select a claim from the queue",
+    "fraudScore": "Fraud Score",
+    "tabs": {
+      "assessment": "Agent Assessment",
+      "timeline": "Timeline",
+      "documents": "Documents",
+      "financials": "Financials"
+    },
+    "sections": {
+      "coverageVerification": "Coverage Verification",
+      "reserveRecommendation": "Initial Reserve Recommendation",
+      "comparableClaims": "Comparable Claims",
+      "fraudIndicators": "Fraud Indicators",
+      "claimTimeline": "Claim Timeline",
+      "claimDocuments": "Claim Documents",
+      "financialSummary": "Financial Summary",
+      "reserveUtilization": "Reserve Utilization"
+    },
+    "coverage": {
+      "policyActive": "Policy Active",
+      "policyInactive": "Policy Inactive",
+      "withinCoverage": "Within coverage",
+      "coverageQuestion": "Coverage question"
+    },
+    "fields": {
+      "indemnity": "Indemnity",
+      "expense": "Expense",
+      "confidence": "Confidence:"
+    },
+    "comparable": {
+      "claimNumber": "Claim #",
+      "type": "Type",
+      "settled": "Settled",
+      "duration": "Duration",
+      "daysValue": "{{days}} days"
+    },
+    "view": "View",
+    "financials": {
+      "indemnityReserve": "Indemnity Reserve",
+      "expenseReserve": "Expense Reserve",
+      "totalIncurred": "Total Incurred",
+      "indemnityPaid": "Indemnity Paid",
+      "expensePaid": "Expense Paid",
+      "recovery": "Recovery",
+      "paidOfTotal": "{{paid}} paid of {{total}}"
+    },
+    "actions": {
+      "updateReserve": "Update Reserve",
+      "approveSettlement": "Approve Settlement",
+      "escalateToCco": "Escalate to CCO",
+      "closeClaim": "Close Claim"
+    },
+    "form": {
+      "amount": "Amount",
+      "amountPlaceholder": "$0",
+      "payee": "Payee",
+      "closeReason": "Close Reason",
+      "reasonNotes": "Reason / Notes",
+      "reasonPlaceholder": "Required for audit trail…"
+    },
+    "closeReasons": {
+      "settled": "Settled",
+      "withdrawn": "Withdrawn",
+      "denied": "Denied",
+      "subrogation": "Subrogation Complete"
+    },
+    "escalationWarning": "⚠ Amount exceeds settlement authority ({{limit}}). Requires CCO approval.",
+    "actionFailedAlert": "Action failed — please try again. {{message}}"
+  },
+  "compliance": {
+    "title": "Compliance Workbench",
+    "subtitle": "AI governance, decision auditing, and bias monitoring",
+    "sections": {
+      "aiInventory": "AI System Inventory",
+      "decisionAudit": "Decision Audit — Random Sample",
+      "biasMonitoring": "Bias Monitoring",
+      "overrideLog": "Override Log"
+    },
+    "inventory": {
+      "name": "Name",
+      "version": "Version",
+      "riskClass": "Risk Class",
+      "status": "Status",
+      "decisions": "Decisions",
+      "avgConf": "Avg Conf",
+      "highRiskEuAiAct": "High (EU AI Act)",
+      "emptyTitle": "No AI systems registered",
+      "emptyDesc": "AI systems will appear here once they are configured and deployed."
+    },
+    "audit": {
+      "emptyTitle": "No audit items",
+      "emptyDesc": "Decision audit entries will appear once AI agents process submissions or claims.",
+      "viewAgentDecisions": "View Agent Decisions",
+      "input": "Input:",
+      "output": "Output:",
+      "reasoningChain": "Reasoning chain",
+      "reviewed": "✓ Reviewed",
+      "markReviewed": "Mark Reviewed",
+      "flagged": "⚑ Flagged",
+      "flagIssue": "Flag Issue"
+    },
+    "bias": {
+      "compliant": "Compliant",
+      "flagged": "Flagged",
+      "generating": "Generating…",
+      "generateReport": "Generate Report",
+      "submissionsAnalyzed": "Submissions Analyzed",
+      "euAiAct": "EU AI Act",
+      "recommendation": "Recommendation",
+      "fourFifthsRatio": "4/5ths ratio:",
+      "fourFifthsLabel": "4/5ths",
+      "pass": "PASS",
+      "fail": "FAIL",
+      "approvalRateTooltip": "{{rate}}% Approval Rate",
+      "flaggedGroups": "⚠ Flagged groups:",
+      "approvalBySector": "Approval Rates by Industry Sector",
+      "premiumBySize": "Premium Distribution by Company Size",
+      "medianPremium": "Median Premium",
+      "disparateImpact": "Disparate Impact Ratios",
+      "thresholdTitle": "Threshold: {{threshold}}",
+      "alert": "ALERT",
+      "emptyTitle": "No bias data available",
+      "emptyDesc": "Generate a bias report to monitor fairness metrics across AI decisions."
+    },
+    "overrides": {
+      "emptyTitle": "No overrides recorded",
+      "emptyDesc": "Override entries appear when a human overrides an AI agent recommendation.",
+      "decisionType": "Decision Type:",
+      "original": "Original:",
+      "override": "Override:",
+      "reason": "Reason:"
+    }
+  },
+  "actuarial": {
+    "title": "Actuarial Workbench",
+    "subtitle": "Reserves, loss triangles, IBNR & rate adequacy — Carrier only",
+    "kpi": {
+      "totalCarriedReserves": "Total Carried Reserves",
+      "totalSelectedReserves": "Total Selected Reserves",
+      "totalIbnrCyber": "Total IBNR (Cyber)",
+      "avgRateAdequacy": "Avg Rate Adequacy",
+      "ratesAdequate": "Rates adequate",
+      "ratesDeficient": "Rates deficient"
+    },
+    "sections": {
+      "reserveSummary": "Reserve Summary",
+      "lossTriangle": "Loss Development Triangle — {{lob}}",
+      "rateAdequacy": "Rate Adequacy — Current vs Indicated",
+      "ibnrByAccidentYear": "IBNR by Accident Year — Cyber",
+      "developmentFactors": "Age-to-Age Development Factors (Chain Ladder)"
+    },
+    "columns": {
+      "lob": "LOB",
+      "accidentYear": "Accident Year",
+      "ay": "AY",
+      "case": "Case",
+      "ibnr": "IBNR",
+      "total": "Total",
+      "indicated": "Indicated",
+      "adequacyPct": "Adequacy %"
+    },
+    "monthSuffix": "{{months}}m",
+    "devFactorPeriod": "{{period}}m → next",
+    "charts": {
+      "currentRate": "Current Rate",
+      "indicatedRate": "Indicated Rate",
+      "ibnr": "IBNR"
+    }
+  },
+  "reinsurance": {
+    "title": "Reinsurance Dashboard",
+    "subtitle": "Treaty management, cessions & recovery tracking — Carrier view",
+    "kpi": {
+      "activeTreaties": "Active Treaties",
+      "totalCapacity": "Total Capacity",
+      "utilizedPct": "{{pct}} utilized",
+      "cededPremiumYtd": "Ceded Premium (YTD)",
+      "recoveriesYtd": "Recoveries (YTD)"
+    },
+    "sections": {
+      "treatySummary": "Treaty Summary",
+      "capacityUtilization": "Capacity Utilization",
+      "recentCessions": "Recent Cessions",
+      "recoveryTracking": "Recovery Tracking"
+    },
+    "treatyTypes": {
+      "quota_share": "Quota Share",
+      "excess_of_loss": "Excess of Loss",
+      "surplus": "Surplus",
+      "facultative": "Facultative"
+    },
+    "statuses": {
+      "active": "Active",
+      "expired": "Expired",
+      "pending": "Pending",
+      "billed": "Billed",
+      "collected": "Collected"
+    },
+    "capacity": {
+      "used": "{{amount}} used",
+      "total": "{{amount}} total"
+    },
+    "columns": {
+      "treatyNumber": "Treaty #",
+      "type": "Type",
+      "reinsurer": "Reinsurer",
+      "status": "Status",
+      "capacity": "Capacity",
+      "usedPct": "Used %",
+      "expiry": "Expiry",
+      "policy": "Policy",
+      "cededPremium": "Ceded Premium",
+      "cededLimit": "Ceded Limit",
+      "date": "Date",
+      "claim": "Claim",
+      "amount": "Amount"
+    }
+  },
+  "broker": {
+    "badge": "Broker Portal",
+    "tabs": {
+      "submissions": "My Submissions",
+      "policies": "My Policies",
+      "claims": "My Claims",
+      "documents": "Documents"
+    },
+    "submissions": {
+      "title": "My Submissions",
+      "newButton": "New Submission",
+      "backToList": "← Back to submissions",
+      "columns": {
+        "id": "ID",
+        "applicant": "Applicant",
+        "lob": "LOB",
+        "status": "Status",
+        "submitted": "Submitted",
+        "lastUpdate": "Last Update"
+      }
+    },
+    "lifecycle": {
+      "received": "Received",
+      "triaging": "Triaging",
+      "underwriting": "Underwriting",
+      "quoted": "Quoted",
+      "bound": "Bound"
+    },
+    "quote": {
+      "available": "Quote Available",
+      "annualPremium": "annual premium",
+      "accept": "Accept Quote",
+      "downloadPdf": "Download Quote PDF",
+      "acceptedTitle": "Quote Accepted",
+      "acceptedDesc": "This submission has been bound. A policy document will be issued shortly."
+    },
+    "timeline": {
+      "title": "Timeline Events",
+      "currentStatus": "Current status:",
+      "submittedOn": "Submitted {{date}}"
+    },
+    "policies": {
+      "title": "My Policies",
+      "columns": {
+        "policyNumber": "Policy #",
+        "insured": "Insured",
+        "lob": "LOB",
+        "effective": "Effective",
+        "expiry": "Expiry",
+        "premium": "Premium",
+        "actions": "Actions"
+      },
+      "actions": {
+        "download": "Download",
+        "certificate": "Certificate",
+        "endorsement": "Endorsement"
+      }
+    },
+    "claims": {
+      "title": "My Claims",
+      "fileFnol": "File FNOL",
+      "fnolSuccess": "✓ FNOL submitted successfully. Your claim is being processed.",
+      "columns": {
+        "claimNumber": "Claim #",
+        "policy": "Policy",
+        "status": "Status",
+        "lossDate": "Loss Date"
+      }
+    },
+    "documents": {
+      "title": "Documents",
+      "centerTitle": "Document Center",
+      "centerDesc": "Access policy documents, certificates, and endorsements from your policies above."
+    },
+    "newSubmissionModal": {
+      "title": "New Submission",
+      "applicantName": "Applicant Name",
+      "applicantPlaceholder": "Company name",
+      "industry": "Industry",
+      "annualRevenue": "Annual Revenue ($)",
+      "employeeCount": "Employee Count",
+      "lob": "Line of Business",
+      "securityDetails": "Security Details",
+      "mfaEnabled": "MFA Enabled",
+      "encryptionAtRest": "Encryption at Rest",
+      "irPlan": "Incident Response Plan",
+      "submitting": "Submitting…",
+      "submit": "Submit"
+    },
+    "industries": {
+      "Technology": "Technology",
+      "Healthcare": "Healthcare",
+      "Financial Services": "Financial Services",
+      "Retail": "Retail",
+      "Manufacturing": "Manufacturing",
+      "Education": "Education",
+      "Energy": "Energy",
+      "Media": "Media",
+      "Legal": "Legal",
+      "Logistics": "Logistics"
+    },
+    "lossTypes": {
+      "Data Breach": "Data Breach",
+      "Ransomware": "Ransomware",
+      "Business Interruption": "Business Interruption",
+      "Third Party Liability": "Third Party Liability",
+      "Social Engineering": "Social Engineering",
+      "Other": "Other"
+    },
+    "fnolModal": {
+      "title": "File FNOL — First Notice of Loss",
+      "policy": "Policy",
+      "selectPolicy": "Select a policy…",
+      "lossType": "Loss Type",
+      "lossDate": "Date of Loss",
+      "description": "Description",
+      "descriptionPlaceholder": "Describe the loss event…",
+      "submitting": "Submitting…",
+      "submit": "Submit FNOL"
+    }
+  }
+}

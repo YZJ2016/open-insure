@@ -1,0 +1,447 @@
+{
+  "newSubmission": {
+    "title": "新規引受申込",
+    "sections": {
+      "applicantInfo": "申込人情報",
+      "submissionDetails": "引受申込詳細",
+      "cyberRiskData": "サイバーリスク情報"
+    },
+    "fields": {
+      "companyName": "会社名",
+      "contactName": "担当者名",
+      "contactEmail": "担当者メールアドレス",
+      "contactPhone": "担当者電話番号",
+      "streetAddress": "番地・建物名",
+      "city": "市区町村",
+      "state": "州",
+      "selectState": "選択…",
+      "zipCode": "郵便番号",
+      "lineOfBusiness": "保険種目（LOB）",
+      "selectLob": "保険種目を選択…",
+      "channel": "チャネル",
+      "selectChannel": "チャネルを選択…",
+      "requestedEffectiveDate": "希望始期日",
+      "requestedExpirationDate": "希望満期日",
+      "annualRevenue": "年間売上高",
+      "employeeCount": "従業員数",
+      "industrySicCode": "業種 SIC コード",
+      "securityMaturityScore": "セキュリティ成熟度スコア",
+      "hasMfa": "MFA 導入済",
+      "endpointProtection": "エンドポイント保護",
+      "backupStrategy": "バックアップ体制",
+      "incidentResponsePlan": "インシデント対応計画",
+      "priorCyberIncidents": "過去のサイバー事故件数"
+    },
+    "channels": {
+      "email": "メール",
+      "api": "API",
+      "portal": "ポータル",
+      "broker_platform": "ブローカープラットフォーム"
+    },
+    "validation": {
+      "companyNameRequired": "会社名は必須です",
+      "contactNameRequired": "担当者名は必須です",
+      "emailRequired": "メールアドレスは必須です",
+      "invalidEmailFormat": "メールアドレスの形式が正しくありません",
+      "lobRequired": "保険種目は必須です"
+    },
+    "toast": {
+      "createdSuccess": "引受申込を作成しました。",
+      "createFailed": "引受申込の作成に失敗しました"
+    },
+    "actions": {
+      "submitting": "送信中…"
+    }
+  },
+  "newPolicy": {
+    "title": "新規保険証券",
+    "sections": {
+      "policyDetails": "保険証券詳細",
+      "coverages": "補償内容"
+    },
+    "fields": {
+      "policyNumber": "証券番号",
+      "policyNumberPlaceholder": "空欄の場合は自動採番",
+      "product": "保険商品",
+      "selectProduct": "商品を選択…",
+      "insuredCompanyName": "記名被保険者（会社名）",
+      "totalPremium": "合計保険料",
+      "effectiveDate": "保険始期日",
+      "expirationDate": "保険満期日",
+      "coverageItem": "補償 #{{num}}",
+      "coverageCode": "補償コード",
+      "selectCoverage": "選択…",
+      "limit": "支払限度額",
+      "deductible": "免責金額",
+      "premium": "保険料"
+    },
+    "coverageCodes": {
+      "BREACH-RESP": "情報漏えい対応費用",
+      "THIRD-PARTY": "第三者賠償責任",
+      "REG-DEFENSE": "規制当局対応・防御費用",
+      "BUS-INTERRUPT": "事業中断補償",
+      "RANSOMWARE": "ランサムウェア対応"
+    },
+    "validation": {
+      "insuredNameRequired": "記名被保険者（会社名）は必須です",
+      "effectiveDateRequired": "保険始期日は必須です",
+      "expirationDateRequired": "保険満期日は必須です",
+      "totalPremiumRequired": "合計保険料は必須です"
+    },
+    "toast": {
+      "createdSuccess": "保険証券を作成しました。",
+      "createFailed": "保険証券の作成に失敗しました"
+    },
+    "actions": {
+      "addCoverage": "補償を追加",
+      "remove": "削除",
+      "creating": "作成中…",
+      "createPolicy": "保険証券を作成"
+    }
+  },
+  "newClaim": {
+    "title": "保険金請求の登録",
+    "sections": {
+      "claimDetails": "保険金請求詳細",
+      "reporterInfo": "報告者情報"
+    },
+    "fields": {
+      "policy": "保険証券",
+      "selectPolicy": "保険証券を選択…",
+      "dateOfLoss": "事故発生日",
+      "claimType": "請求種別",
+      "selectType": "種別を選択…",
+      "description": "事故内容の詳細",
+      "descriptionPlaceholder": "事故発生の経緯・損害状況を詳しく記載してください…",
+      "reportedBy": "報告者名",
+      "contactEmail": "連絡先メールアドレス",
+      "contactPhone": "連絡先電話番号"
+    },
+    "claimTypes": {
+      "data_breach": "情報漏えい",
+      "ransomware": "ランサムウェア",
+      "business_interruption": "事業中断",
+      "third_party_liability": "第三者賠償責任",
+      "regulatory_proceeding": "規制当局による手続き",
+      "other": "その他"
+    },
+    "validation": {
+      "policyRequired": "保険証券の選択は必須です",
+      "lossDateRequired": "事故発生日は必須です",
+      "claimTypeRequired": "請求種別は必須です",
+      "descriptionRequired": "事故内容の詳細は必須です",
+      "descriptionMinLength": "事故内容の詳細は20文字以上で入力してください",
+      "reportedByRequired": "報告者名は必須です"
+    },
+    "toast": {
+      "filedWithNumber": "保険金請求 {{claimNumber}} を登録しました。",
+      "filedSuccess": "保険金請求を登録しました。",
+      "fileFailed": "保険金請求の登録に失敗しました"
+    },
+    "actions": {
+      "filing": "登録中…",
+      "fileClaim": "保険金請求を登録"
+    }
+  },
+  "submissionDetail": {
+    "notFound": "引受申込が見つかりません",
+    "idPrefix": "ID: {{id}}",
+    "pipeline": {
+      "title": "引受申込ステータス推移",
+      "received": "受付済",
+      "triaging": "トリアージ",
+      "underwriting": "引受審査",
+      "quoted": "見積",
+      "bound": "引受確定",
+      "declinedTerminal": "引受謝絶済",
+      "referredTerminal": "上位審査回付済"
+    },
+    "enrichment": {
+      "title": "データエンリッチメント",
+      "enriching": "取得中…",
+      "reEnrich": "再取得",
+      "enrichNow": "今すぐ取得",
+      "error": "データエンリッチメントに失敗しました。再度お試しください。",
+      "riskScore": "リスクスコア",
+      "securityGrade": "セキュリティ評価",
+      "breachCount": "情報漏えい件数",
+      "creditRating": "信用格付",
+      "notAvailable": "該当なし",
+      "lastEnriched": "最終更新: {{timestamp}}",
+      "empty": "エンリッチメントデータがありません。「今すぐ取得」をクリックして外部データソースを照会してください。"
+    },
+    "toast": {
+      "triaged": "トリアージ完了。リスクスコア: {{score}}",
+      "quotedWithPremium": "見積完了。保険料: {{premium}}",
+      "quotedSuccess": "見積を作成しました。",
+      "boundWithPolicy": "引受確定しました。作成された証券: {{policyId}}",
+      "boundSuccess": "契約が成立しました。",
+      "declined": "引受謝絶としました。",
+      "escalated": "上位審査へ回付しました。",
+      "actionFailed": "{{action}}に失敗しました: {{error}}",
+      "unknownError": "不明なエラー",
+      "actionNames": {
+        "triage": "トリアージ",
+        "quote": "見積作成",
+        "bind": "引受確定",
+        "decline": "引受謝絶",
+        "refer": "上位審査回付"
+      }
+    },
+    "summary": {
+      "riskScore": "リスクスコア",
+      "riskLow": "低",
+      "riskMedium": "中",
+      "riskHigh": "高",
+      "scale": "スケール: 0-10",
+      "quotedPremium": "見積保険料",
+      "annualPremium": "年間保険料",
+      "recommendation": "推奨判定"
+    },
+    "rating": {
+      "title": "料率算定内訳",
+      "basePremium": "基準保険料",
+      "adjustedPremium": "調整後保険料",
+      "finalPremium": "最終保険料",
+      "factorsApplied": "適用係数"
+    },
+    "info": {
+      "title": "引受申込詳細",
+      "applicant": "申込人",
+      "company": "会社名",
+      "industry": "業種",
+      "lineOfBusiness": "保険種目",
+      "annualRevenue": "年間売上高",
+      "employeeCount": "従業員数",
+      "requestedCoverage": "希望補償額",
+      "receivedDate": "受付日"
+    },
+    "cyberRisk": {
+      "title": "サイバーリスク評価",
+      "securityRating": "セキュリティ評価点",
+      "openVulnerabilities": "未対応の脆弱性",
+      "lastBreach": "直近の漏えい事故",
+      "noneReported": "報告なし",
+      "thirdPartyRiskScore": "サードパーティリスクスコア",
+      "mfaEnabled": "MFA 有効",
+      "encryptionAtRest": "保存時暗号化",
+      "irPlan": "インシデント対応計画",
+      "securityTraining": "セキュリティ教育"
+    },
+    "documents": {
+      "title": "関連書類",
+      "sizeKb": "{{size}} KB"
+    },
+    "triage": {
+      "title": "トリアージ結果",
+      "appetiteMatch": "リスク選好適合",
+      "riskScore": "リスクスコア",
+      "priority": "優先度",
+      "timestamp": "実施日時"
+    },
+    "recommendationSection": {
+      "title": "AIエージェント推奨",
+      "recommendedPremium": "推奨保険料: {{premium}}"
+    },
+    "actions": {
+      "title": "操作",
+      "triage": "トリアージ実行",
+      "quote": "見積作成",
+      "bindPolicy": "引受確定（証券発行）",
+      "viewPolicy": "保険証券を表示",
+      "boundNoPolicyId": "引受確定済 — 証券IDはまだ発行されていません。",
+      "declined": "引受謝絶済",
+      "escalate": "エスカレーション",
+      "decline": "引受謝絶"
+    },
+    "bindConfirm": {
+      "title": "引受確定の確認",
+      "message": "この引受申込を確定してよろしいですか？保険証券が新規作成されます。",
+      "confirm": "引受確定する"
+    },
+    "confidence": {
+      "title": "AI信頼度",
+      "high": "高信頼度 — 自動処理の対象",
+      "medium": "中信頼度 — 担当者による確認を推奨",
+      "low": "低信頼度 — 担当者による確認が必須"
+    },
+    "history": {
+      "title": "判断履歴",
+      "empty": "判断履歴はまだありません"
+    }
+  },
+  "policyDetail": {
+    "notFound": "保険証券が見つかりません",
+    "info": {
+      "title": "保険証券詳細",
+      "policyNumber": "証券番号",
+      "insured": "記名被保険者",
+      "lineOfBusiness": "保険種目",
+      "status": "ステータス",
+      "effectiveDate": "保険始期日",
+      "expirationDate": "保険満期日"
+    },
+    "financials": {
+      "title": "金額情報",
+      "premium": "保険料",
+      "coverageLimit": "支払限度額",
+      "deductible": "免責金額",
+      "submissionId": "引受申込 ID"
+    },
+    "documents": {
+      "title": "証券関連書類",
+      "generating": "生成中…",
+      "viewDeclaration": "保険証券明細表を表示",
+      "downloadCertificate": "付保証明書（COI）をダウンロード",
+      "coverageSchedule": "補償一覧表",
+      "error": "{{docType}}の生成に失敗しました。APIが利用できない可能性があります。",
+      "generatedAt": "生成日時: {{timestamp}}",
+      "docTypes": {
+        "declaration": "保険証券明細表（Declarations）",
+        "certificate": "付保証明書（COI）",
+        "schedule": "補償一覧表"
+      }
+    }
+  },
+  "claimDetail": {
+    "notFound": "保険金請求が見つかりません",
+    "claimTypes": {
+      "data_breach": "情報漏えい",
+      "ransomware": "ランサムウェア",
+      "business_interruption": "事業中断",
+      "third_party_liability": "第三者賠償責任",
+      "regulatory_proceeding": "規制当局による手続き",
+      "other": "その他"
+    },
+    "pipeline": {
+      "title": "保険金請求ステータス推移",
+      "reported": "事故受付",
+      "investigating": "損害調査",
+      "reserved": "支払備金計上",
+      "closed": "クローズ",
+      "deniedTerminal": "請求否認",
+      "litigationTerminal": "訴訟対応中"
+    },
+    "subrogation": {
+      "title": "代位求償",
+      "newReferral": "+ 新規求償登録",
+      "liableParty": "責任当事者",
+      "liablePartyPlaceholder": "例: ベンダー株式会社",
+      "basis": "求償根拠",
+      "basisPlaceholder": "例: 委託先の過失による情報漏えい",
+      "estimatedRecovery": "回収見込額 ($)",
+      "creating": "作成中…",
+      "createReferral": "求償案件を作成",
+      "empty": "この保険金請求に対する代位求償記録はありません。",
+      "estRecoveryLabel": "回収見込:",
+      "actualLabel": "回収実績:",
+      "statuses": {
+        "identified": "特定済",
+        "referred": "回付済",
+        "demand_sent": "請求書送付済",
+        "negotiating": "交渉中",
+        "settled": "和解済",
+        "collected": "回収完了",
+        "closed": "クローズ"
+      }
+    },
+    "processingOverlay": {
+      "title": "AIエージェント処理中…",
+      "subtitle": "最大30秒ほどかかる場合があります"
+    },
+    "closeConfirm": {
+      "title": "保険金請求のクローズ",
+      "message": "この保険金請求をクローズしてよろしいですか？精算処理が確定します。",
+      "confirm": "クローズする"
+    },
+    "reserveDialog": {
+      "title": "支払備金の設定",
+      "subtitle": "この保険金請求の支払備金を設定または更新します。",
+      "category": "区分",
+      "categories": {
+        "indemnity": "保険金（損害賠償）",
+        "expense": "調査・処理費用",
+        "defense": "争訟・防御費用"
+      },
+      "amount": "金額 ($)",
+      "submit": "支払備金を設定"
+    },
+    "toast": {
+      "assessmentComplete": "AI査定完了 — 判定結果: {{outcome}}",
+      "assessmentFailed": "AI査定に失敗しました: {{error}}",
+      "reserveSet": "支払備金を設定しました: {{total}}",
+      "reserveUpdated": "支払備金を更新しました。",
+      "reserveFailed": "支払備金の設定に失敗しました: {{error}}",
+      "closedSuccess": "保険金請求をクローズしました。",
+      "closeFailed": "クローズ処理に失敗しました: {{error}}",
+      "reopenedSuccess": "保険金請求を再開しました。",
+      "reopenFailed": "再開処理に失敗しました: {{error}}",
+      "unknownError": "不明なエラー"
+    },
+    "metrics": {
+      "severity": "重大度",
+      "fraudRisk": "不正リスク",
+      "riskLow": "低",
+      "riskMedium": "中",
+      "riskHigh": "高",
+      "financialSummary": "財務サマリー",
+      "outstandingReserve": "未払支払備金",
+      "paid": "支払済",
+      "totalIncurred": "発生損害総額",
+      "totalReserved": "支払備金合計",
+      "currentReserve": "現在の支払備金",
+      "totalPaid": "支払済合計",
+      "paidToDate": "累計支払額",
+      "reservedPlusPaid": "支払備金 + 支払済"
+    },
+    "info": {
+      "title": "保険金請求詳細",
+      "claimNumber": "請求番号",
+      "policy": "保険証券",
+      "type": "種別",
+      "status": "ステータス",
+      "severity": "重大度",
+      "assignedAdjuster": "担当損害調査員",
+      "reportedBy": "報告者"
+    },
+    "description": {
+      "title": "事故内容の詳細"
+    },
+    "dates": {
+      "title": "主要日付",
+      "dateOfLoss": "事故発生日",
+      "reportedDate": "報告日"
+    },
+    "reserves": {
+      "title": "支払備金・財務情報",
+      "reserveVsPaid": "支払備金 vs 支払済",
+      "reserved": "支払備金",
+      "paid": "支払済",
+      "reserveBreakdown": "支払備金内訳",
+      "defaultReserveLabel": "支払備金"
+    },
+    "aiAssessment": {
+      "title": "AI査定結果",
+      "fraudScore": "不正スコア",
+      "subrogationPotential": "代位求償可能性",
+      "coverage": "補償適用",
+      "confirmed": "適用確認済",
+      "denied": "適用否認"
+    },
+    "actions": {
+      "title": "操作",
+      "aiAssessment": "AI査定を実行",
+      "setReserve": "支払備金を設定",
+      "processClaim": "保険金請求を処理",
+      "closeClaim": "請求をクローズ",
+      "reopenClaim": "請求を再開"
+    },
+    "summary": {
+      "title": "サマリー",
+      "policy": "保険証券",
+      "lineOfBusiness": "保険種目",
+      "adjuster": "損害調査員",
+      "reportedBy": "報告者"
+    }
+  }
+}

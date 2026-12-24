@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Loader2, CheckCircle, AlertCircle, Plus, Trash2 } from 'lucide-react';
 import FormField from '../components/FormField';
 import { createPolicy } from '../api/policies';
 import { getProducts } from '../api/products';
 
-const COVERAGE_CODE_OPTIONS = [
-  { value: 'BREACH-RESP', label: 'Breach Response' },
-  { value: 'THIRD-PARTY', label: 'Third Party Liability' },
-  { value: 'REG-DEFENSE', label: 'Regulatory Defense' },
-  { value: 'BUS-INTERRUPT', label: 'Business Interruption' },
-  { value: 'RANSOMWARE', label: 'Ransomware' },
-];
+const COVERAGE_CODES = [
+  'BREACH-RESP',
+  'THIRD-PARTY',
+  'REG-DEFENSE',
+  'BUS-INTERRUPT',
+  'RANSOMWARE',
+] as const;
 
 interface Coverage {
   code: string;
@@ -42,6 +43,7 @@ const initial: FormData = {
 };
 
 const NewPolicy: React.FC = () => {
+  const { t } = useTranslation(['details', 'common']);
   const navigate = useNavigate();
   const { data: products = [] } = useQuery({ queryKey: ['products'], queryFn: getProducts });
 
@@ -61,13 +63,17 @@ const NewPolicy: React.FC = () => {
   const removeCoverage = (idx: number) => setCoverages((prev) => prev.filter((_, i) => i !== idx));
 
   const productOptions = products.map((p) => ({ value: p.id, label: p.name }));
+  const coverageCodeOptions = COVERAGE_CODES.map((code) => ({
+    value: code,
+    label: t(`details:newPolicy.coverageCodes.${code}`),
+  }));
 
   const validate = (): boolean => {
     const e: Partial<Record<keyof FormData, string>> = {};
-    if (!form.insuredName.trim()) e.insuredName = 'Insured company name is required';
-    if (!form.effectiveDate) e.effectiveDate = 'Effective date is required';
-    if (!form.expirationDate) e.expirationDate = 'Expiration date is required';
-    if (form.totalPremium === '' || form.totalPremium <= 0) e.totalPremium = 'Total premium is required';
+    if (!form.insuredName.trim()) e.insuredName = t('details:newPolicy.validation.insuredNameRequired');
+    if (!form.effectiveDate) e.effectiveDate = t('details:newPolicy.validation.effectiveDateRequired');
+    if (!form.expirationDate) e.expirationDate = t('details:newPolicy.validation.expirationDateRequired');
+    if (form.totalPremium === '' || form.totalPremium <= 0) e.totalPremium = t('details:newPolicy.validation.totalPremiumRequired');
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -95,10 +101,10 @@ const NewPolicy: React.FC = () => {
           })),
       };
       await createPolicy(payload);
-      setToast({ type: 'success', message: 'Policy created successfully!' });
+      setToast({ type: 'success', message: t('details:newPolicy.toast.createdSuccess') });
       setTimeout(() => navigate('/policies'), 800);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to create policy';
+      const msg = err instanceof Error ? err.message : t('details:newPolicy.toast.createFailed');
       setToast({ type: 'error', message: msg });
     } finally {
       setSubmitting(false);
@@ -112,7 +118,7 @@ const NewPolicy: React.FC = () => {
         <button onClick={() => navigate('/policies')} className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-all hover:bg-slate-50 hover:text-slate-700 hover:border-slate-300">
           <ArrowLeft size={18} />
         </button>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">New Policy</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{t('details:newPolicy.title')}</h1>
       </div>
 
       {/* Toast */}
@@ -132,23 +138,23 @@ const NewPolicy: React.FC = () => {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Policy Details */}
         <section className="rounded-xl border border-slate-200/60 bg-white p-5 shadow-[var(--shadow-xs)]">
-          <h2 className="mb-4 text-sm font-semibold text-slate-800">Policy Details</h2>
+          <h2 className="mb-4 text-sm font-semibold text-slate-800">{t('details:newPolicy.sections.policyDetails')}</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField type="text" label="Policy Number" name="policyNumber" value={form.policyNumber} onChange={(v) => set('policyNumber', v)} placeholder="Auto-generated if blank" />
-            <FormField type="select" label="Product" name="product" value={form.product} onChange={(v) => set('product', v)} options={productOptions} placeholder="Select product…" />
-            <FormField type="text" label="Insured Company Name" name="insuredName" value={form.insuredName} onChange={(v) => set('insuredName', v)} error={errors.insuredName} required />
-            <FormField type="currency" label="Total Premium" name="totalPremium" value={form.totalPremium} onChange={(v) => set('totalPremium', v)} error={errors.totalPremium} required />
-            <FormField type="date" label="Effective Date" name="effectiveDate" value={form.effectiveDate} onChange={(v) => set('effectiveDate', v)} error={errors.effectiveDate} required />
-            <FormField type="date" label="Expiration Date" name="expirationDate" value={form.expirationDate} onChange={(v) => set('expirationDate', v)} error={errors.expirationDate} required />
+            <FormField type="text" label={t('details:newPolicy.fields.policyNumber')} name="policyNumber" value={form.policyNumber} onChange={(v) => set('policyNumber', v)} placeholder={t('details:newPolicy.fields.policyNumberPlaceholder')} />
+            <FormField type="select" label={t('details:newPolicy.fields.product')} name="product" value={form.product} onChange={(v) => set('product', v)} options={productOptions} placeholder={t('details:newPolicy.fields.selectProduct')} />
+            <FormField type="text" label={t('details:newPolicy.fields.insuredCompanyName')} name="insuredName" value={form.insuredName} onChange={(v) => set('insuredName', v)} error={errors.insuredName} required />
+            <FormField type="currency" label={t('details:newPolicy.fields.totalPremium')} name="totalPremium" value={form.totalPremium} onChange={(v) => set('totalPremium', v)} error={errors.totalPremium} required />
+            <FormField type="date" label={t('details:newPolicy.fields.effectiveDate')} name="effectiveDate" value={form.effectiveDate} onChange={(v) => set('effectiveDate', v)} error={errors.effectiveDate} required />
+            <FormField type="date" label={t('details:newPolicy.fields.expirationDate')} name="expirationDate" value={form.expirationDate} onChange={(v) => set('expirationDate', v)} error={errors.expirationDate} required />
           </div>
         </section>
 
         {/* Coverages */}
         <section className="rounded-xl border border-slate-200/60 bg-white p-5 shadow-[var(--shadow-xs)]">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-800">Coverages</h2>
+            <h2 className="text-sm font-semibold text-slate-800">{t('details:newPolicy.sections.coverages')}</h2>
             <button type="button" onClick={addCoverage} className="inline-flex items-center gap-1 rounded-lg border border-slate-200/60 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-all">
-              <Plus size={14} /> Add Coverage
+              <Plus size={14} /> {t('details:newPolicy.actions.addCoverage')}
             </button>
           </div>
 
@@ -156,18 +162,18 @@ const NewPolicy: React.FC = () => {
             {coverages.map((cov, idx) => (
               <div key={idx} className="rounded-lg border border-slate-100 bg-slate-50 p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500">Coverage #{idx + 1}</span>
+                  <span className="text-xs font-medium text-slate-500">{t('details:newPolicy.fields.coverageItem', { num: idx + 1 })}</span>
                   {coverages.length > 1 && (
                     <button type="button" onClick={() => removeCoverage(idx)} className="inline-flex items-center gap-1 text-xs text-red-600 hover:text-red-700">
-                      <Trash2 size={12} /> Remove
+                      <Trash2 size={12} /> {t('details:newPolicy.actions.remove')}
                     </button>
                   )}
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <FormField type="select" label="Coverage Code" name={`cov-code-${idx}`} value={cov.code} onChange={(v) => setCov(idx, 'code', v)} options={COVERAGE_CODE_OPTIONS} placeholder="Select…" />
-                  <FormField type="currency" label="Limit" name={`cov-limit-${idx}`} value={cov.limit} onChange={(v) => setCov(idx, 'limit', v)} />
-                  <FormField type="currency" label="Deductible" name={`cov-ded-${idx}`} value={cov.deductible} onChange={(v) => setCov(idx, 'deductible', v)} />
-                  <FormField type="currency" label="Premium" name={`cov-prem-${idx}`} value={cov.premium} onChange={(v) => setCov(idx, 'premium', v)} />
+                  <FormField type="select" label={t('details:newPolicy.fields.coverageCode')} name={`cov-code-${idx}`} value={cov.code} onChange={(v) => setCov(idx, 'code', v)} options={coverageCodeOptions} placeholder={t('details:newPolicy.fields.selectCoverage')} />
+                  <FormField type="currency" label={t('details:newPolicy.fields.limit')} name={`cov-limit-${idx}`} value={cov.limit} onChange={(v) => setCov(idx, 'limit', v)} />
+                  <FormField type="currency" label={t('details:newPolicy.fields.deductible')} name={`cov-ded-${idx}`} value={cov.deductible} onChange={(v) => setCov(idx, 'deductible', v)} />
+                  <FormField type="currency" label={t('details:newPolicy.fields.premium')} name={`cov-prem-${idx}`} value={cov.premium} onChange={(v) => setCov(idx, 'premium', v)} />
                 </div>
               </div>
             ))}
@@ -177,7 +183,7 @@ const NewPolicy: React.FC = () => {
         {/* Actions */}
         <div className="flex items-center justify-end gap-3">
           <button type="button" onClick={() => navigate('/policies')} className="rounded-lg border border-slate-200/60 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all">
-            Cancel
+            {t('common:actions.cancel')}
           </button>
           <button
             type="submit"
@@ -185,7 +191,7 @@ const NewPolicy: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-50 transition-all"
           >
             {submitting && <Loader2 size={16} className="animate-spin" />}
-            {submitting ? 'Creating…' : 'Create Policy'}
+            {submitting ? t('details:newPolicy.actions.creating') : t('details:newPolicy.actions.createPolicy')}
           </button>
         </div>
       </form>

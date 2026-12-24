@@ -1,0 +1,253 @@
+{
+  "executive": {
+    "title": "経営ダッシュボード",
+    "subtitle": "戦略概要 — CEO / 最高引受責任者（CUO）ビュー",
+    "lastUpdated": "最終更新: {{time}}",
+    "live": "ライブ",
+    "timeAgo": {
+      "justNow": "たった今",
+      "oneMinute": "1分前",
+      "minutes": "{{count}}分前",
+      "oneHour": "1時間前",
+      "hours": "{{count}}時間前"
+    },
+    "kpi": {
+      "gwp": "総収入保険料（GWP）",
+      "gwpSubtitle": "年初来累計",
+      "nwp": "正味収入保険料（NWP）",
+      "nwpSubtitle": "再保険控除後",
+      "lossRatio": "損害率",
+      "lossRatioTarget": "目標: 60%未満",
+      "combinedRatio": "コンバインド・レシオ",
+      "combinedRatioTarget": "目標: 95%未満",
+      "growthRate": "成長率"
+    },
+    "charts": {
+      "premiumTrend": "保険料推移",
+      "premiumTrendSubtitle": "直近12ヶ月推移",
+      "lossRatioByLob": "保険種目別損害率",
+      "lossRatioByLobSubtitle": "保険種目別パフォーマンス",
+      "topExposures": "上位5件エクスポージャー",
+      "topExposuresSubtitle": "集中リスクのモニタリング",
+      "submissionPipeline": "引受申込パイプライン",
+      "submissionPipelineSubtitle": "現在のファネル状況",
+      "agentImpact": "AIエージェント効果",
+      "agentImpactSubtitle": "自動化パフォーマンス指標"
+    },
+    "agentImpact": {
+      "processingTimeReduction": "処理時間削減率",
+      "processingTimeReductionSubtitle": "引受申込から見積までの平均時間",
+      "autoBindRate": "自動引受確定率",
+      "autoBindRateSubtitle": "ストレート・スルー・プロセシング",
+      "escalationRate": "エスカレーション率",
+      "escalationRateSubtitle": "担当者審査が必要な割合"
+    },
+    "insights": {
+      "title": "AIポートフォリオ・インサイト",
+      "sourceFoundry": "🤖 Foundry",
+      "sourceSystem": "📊 システム"
+    }
+  },
+  "finance": {
+    "title": "財務ダッシュボード",
+    "subtitle": "財務概要 — 保険料・保険金請求・キャッシュフロー・手数料",
+    "subtitleWithRatios": "財務概要 — 保険料・保険金請求・キャッシュフロー・手数料 · 損害率 {{lossRatio}} · コンバインド・レシオ {{combinedRatio}}",
+    "sections": {
+      "premium": "保険料",
+      "claims": "保険金請求"
+    },
+    "kpi": {
+      "premiumWritten": "収入保険料",
+      "premiumEarned": "既経過保険料",
+      "premiumUnearned": "未経過保険料",
+      "claimsPaid": "支払済保険金",
+      "claimsReserved": "支払備金",
+      "claimsIncurred": "発生損害額"
+    },
+    "cashFlow": {
+      "title": "キャッシュフロー（12ヶ月）",
+      "titleWithNet": "キャッシュフロー（12ヶ月） · 純額 {{net}}",
+      "collections": "収入（回収）",
+      "disbursements": "支出（支払）"
+    },
+    "commissions": {
+      "title": "手数料（コミッション）",
+      "titleWithTotal": "手数料（コミッション） · 合計 {{total}}",
+      "columns": {
+        "broker": "ブローカー",
+        "policies": "保険証券数",
+        "premium": "保険料",
+        "rate": "手数料率",
+        "commission": "手数料額",
+        "status": "ステータス"
+      }
+    },
+    "reconciliation": {
+      "title": "照合（リコンサイル）状況",
+      "columns": {
+        "item": "項目",
+        "expected": "予定額",
+        "actual": "実績額",
+        "variance": "差異",
+        "status": "ステータス"
+      }
+    },
+    "statuses": {
+      "paid": "支払済",
+      "pending": "保留中",
+      "overdue": "期限超過",
+      "matched": "照合一致",
+      "warning": "警告",
+      "issued": "発行済",
+      "past_due": "支払遅延",
+      "void": "無効",
+      "draft": "下書き"
+    },
+    "billing": {
+      "title": "請求口座検索",
+      "placeholder": "請求口座IDを入力…",
+      "lookup": "検索",
+      "notFound": "口座が見つからないか、APIが利用できません。",
+      "status": "ステータス",
+      "totalPremium": "合計保険料",
+      "totalPaid": "支払済合計",
+      "balanceDue": "未払残高",
+      "invoices": "請求書一覧",
+      "columns": {
+        "description": "摘要",
+        "amount": "金額",
+        "dueDate": "支払期日",
+        "status": "ステータス"
+      }
+    }
+  },
+  "mga": {
+    "title": "MGA（管理総代理店）監督",
+    "subtitle": "引受権限委任モニタリング — 保険会社ビュー",
+    "kpi": {
+      "activeMgas": "稼働中MGA数",
+      "totalMgas": "全{{count}}社",
+      "totalPremiumWritten": "総収入保険料",
+      "ofAuthority": "引受権限額 {{amount}} のうち",
+      "avgComplianceScore": "平均コンプライアンススコア",
+      "complianceTarget": "目標: 85超",
+      "openAuditFindings": "未解決の監査指摘事項",
+      "totalFindings": "全{{count}}件の指摘"
+    },
+    "charts": {
+      "authorityUtilization": "引受権限使用率"
+    },
+    "tabs": {
+      "scorecard": "MGAスコアカード",
+      "bordereaux": "ボルデロー（業務明細表）",
+      "audit": "監査指摘事項"
+    },
+    "scorecard": {
+      "columns": {
+        "mgaName": "MGA名",
+        "status": "ステータス",
+        "premiumVsAuthority": "収入保険料 / 引受権限額",
+        "lossRatio": "損害率",
+        "complianceScore": "コンプライアンススコア",
+        "lobs": "保険種目",
+        "lastAudit": "前回監査日"
+      }
+    },
+    "bordereaux": {
+      "columns": {
+        "mga": "MGA",
+        "period": "対象期間",
+        "premium": "保険料",
+        "claims": "保険金請求",
+        "lossRatio": "損害率",
+        "policies": "保険証券数",
+        "status": "ステータス",
+        "exceptions": "例外事項"
+      }
+    },
+    "audit": {
+      "columns": {
+        "mga": "MGA",
+        "date": "日付",
+        "severity": "重要度",
+        "finding": "指摘内容",
+        "status": "ステータス"
+      },
+      "findings": {
+        "f1": "引受権限額の96.7%に達しており、上限超過の恐れあり",
+        "f2": "2四半期連続でボルデロー（業務明細表）の提出が遅延",
+        "f3": "サイバー保険証券3件に軽微な書類不備あり",
+        "f4": "損害率が70%の閾値を超過 — 是正措置が必要"
+      }
+    },
+    "statuses": {
+      "active": "有効",
+      "suspended": "停止中",
+      "expired": "満期終了",
+      "validated": "検証済",
+      "exceptions": "例外あり",
+      "pending": "保留中",
+      "accepted": "受理済",
+      "open": "オープン",
+      "remediated": "是正済",
+      "closed": "クローズ",
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    }
+  },
+  "uwAnalytics": {
+    "title": "引受審査アナリティクス",
+    "subtitle": "引受申込パイプライン全体のパフォーマンス指標",
+    "kpi": {
+      "totalSubmissions": "総引受申込数",
+      "hitRatio": "見積化率（ヒット率）",
+      "hitRatioSubtitle": "見積数 / 引受申込数",
+      "bindRate": "引受確定率",
+      "bindRateSubtitle": "引受確定数 / 引受申込数",
+      "agentAccuracy": "AIエージェント精度",
+      "overridesCount": "人手修正 {{count}}件"
+    },
+    "charts": {
+      "conversionFunnel": "コンバージョンファネル",
+      "hitRatioTrend": "見積化率推移",
+      "hitRatioSeries": "見積化率",
+      "countSeries": "件数",
+      "processingTime": "処理時間（時間）",
+      "average": "平均",
+      "p90": "P90（90パーセンタイル）",
+      "hoursUnit": "{{value}}時間",
+      "agentVsHuman": "AIエージェント vs 担当者判断"
+    },
+    "agentVsHuman": {
+      "totalDecisions": "総判断件数",
+      "agentDecisions": "AIエージェント判断",
+      "humanOverrides": "担当者による上書き",
+      "agentAccuracy": "AIエージェント精度"
+    }
+  },
+  "claimsAnalytics": {
+    "title": "保険金請求アナリティクス",
+    "subtitle": "クレームポートフォリオ全体の発生頻度・損害規模・不正リスク分析",
+    "kpi": {
+      "totalClaims": "総保険金請求数",
+      "openClaims": "未解決クレーム数",
+      "totalIncurred": "総発生損害額",
+      "avgFraudScore": "平均不正スコア",
+      "avgFraudScoreSubtitle": "0 = 問題なし、1 = 不正疑い"
+    },
+    "charts": {
+      "frequencySeverity": "発生頻度・平均損害額推移",
+      "claimsSeries": "請求件数",
+      "avgSeveritySeries": "平均損害額",
+      "reserveDevelopment": "支払備金推移",
+      "initialSeries": "当初備金",
+      "currentSeries": "現在備金",
+      "paidSeries": "支払済",
+      "fraudDistribution": "不正スコア分布",
+      "claimsCount": "{{count}}件",
+      "scoreRange": "スコア {{start}}〜{{end}}",
+      "severityByType": "請求種別ごとの平均損害額"
+    }
+  }
+}

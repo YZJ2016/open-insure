@@ -1,0 +1,447 @@
+{
+  "newSubmission": {
+    "title": "新建投保申请",
+    "sections": {
+      "applicantInfo": "投保人信息",
+      "submissionDetails": "投保申请详情",
+      "cyberRiskData": "网络安全风险数据"
+    },
+    "fields": {
+      "companyName": "公司名称",
+      "contactName": "联系人姓名",
+      "contactEmail": "联系人邮箱",
+      "contactPhone": "联系人电话",
+      "streetAddress": "街道地址",
+      "city": "城市",
+      "state": "州/省",
+      "selectState": "请选择…",
+      "zipCode": "邮政编码",
+      "lineOfBusiness": "险种（LOB）",
+      "selectLob": "选择险种…",
+      "channel": "渠道",
+      "selectChannel": "选择渠道…",
+      "requestedEffectiveDate": "期望起保日期",
+      "requestedExpirationDate": "期望到期日期",
+      "annualRevenue": "年营业收入",
+      "employeeCount": "员工人数",
+      "industrySicCode": "行业 SIC 代码",
+      "securityMaturityScore": "安全成熟度评分",
+      "hasMfa": "已启用 MFA",
+      "endpointProtection": "终端安全防护",
+      "backupStrategy": "数据备份策略",
+      "incidentResponsePlan": "应急响应预案",
+      "priorCyberIncidents": "历史网络安全事件数"
+    },
+    "channels": {
+      "email": "电子邮件",
+      "api": "API",
+      "portal": "门户网站",
+      "broker_platform": "保险经纪人平台"
+    },
+    "validation": {
+      "companyNameRequired": "请填写公司名称",
+      "contactNameRequired": "请填写联系人姓名",
+      "emailRequired": "请填写电子邮箱",
+      "invalidEmailFormat": "电子邮箱格式不正确",
+      "lobRequired": "请选择险种"
+    },
+    "toast": {
+      "createdSuccess": "投保申请创建成功！",
+      "createFailed": "创建投保申请失败"
+    },
+    "actions": {
+      "submitting": "提交中…"
+    }
+  },
+  "newPolicy": {
+    "title": "新建保单",
+    "sections": {
+      "policyDetails": "保单详情",
+      "coverages": "保障责任"
+    },
+    "fields": {
+      "policyNumber": "保单号",
+      "policyNumberPlaceholder": "留空则自动生成",
+      "product": "保险产品",
+      "selectProduct": "选择产品…",
+      "insuredCompanyName": "记名被保险人（公司名称）",
+      "totalPremium": "总保费",
+      "effectiveDate": "起保日期",
+      "expirationDate": "到期日期",
+      "coverageItem": "保障责任 #{{num}}",
+      "coverageCode": "险别代码",
+      "selectCoverage": "请选择…",
+      "limit": "赔偿限额",
+      "deductible": "免赔额",
+      "premium": "保费"
+    },
+    "coverageCodes": {
+      "BREACH-RESP": "数据泄露应急响应",
+      "THIRD-PARTY": "第三方责任",
+      "REG-DEFENSE": "监管抗辩费用",
+      "BUS-INTERRUPT": "营业中断损失",
+      "RANSOMWARE": "勒索软件响应"
+    },
+    "validation": {
+      "insuredNameRequired": "请填写记名被保险人公司名称",
+      "effectiveDateRequired": "请选择起保日期",
+      "expirationDateRequired": "请选择到期日期",
+      "totalPremiumRequired": "请填写总保费"
+    },
+    "toast": {
+      "createdSuccess": "保单创建成功！",
+      "createFailed": "创建保单失败"
+    },
+    "actions": {
+      "addCoverage": "添加保障责任",
+      "remove": "移除",
+      "creating": "创建中…",
+      "createPolicy": "创建保单"
+    }
+  },
+  "newClaim": {
+    "title": "理赔报案",
+    "sections": {
+      "claimDetails": "理赔详情",
+      "reporterInfo": "报案人信息"
+    },
+    "fields": {
+      "policy": "保单",
+      "selectPolicy": "选择保单…",
+      "dateOfLoss": "出险日期",
+      "claimType": "理赔类型",
+      "selectType": "选择类型…",
+      "description": "出险经过描述",
+      "descriptionPlaceholder": "请详细描述出险事件经过及损失情况…",
+      "reportedBy": "报案人",
+      "contactEmail": "联系邮箱",
+      "contactPhone": "联系电话"
+    },
+    "claimTypes": {
+      "data_breach": "数据泄露",
+      "ransomware": "勒索软件",
+      "business_interruption": "营业中断",
+      "third_party_liability": "第三方责任",
+      "regulatory_proceeding": "监管调查程序",
+      "other": "其他"
+    },
+    "validation": {
+      "policyRequired": "请选择关联保单",
+      "lossDateRequired": "请选择出险日期",
+      "claimTypeRequired": "请选择理赔类型",
+      "descriptionRequired": "请填写出险经过描述",
+      "descriptionMinLength": "出险经过描述至少需要 20 个字符",
+      "reportedByRequired": "请填写报案人姓名"
+    },
+    "toast": {
+      "filedWithNumber": "理赔案件 {{claimNumber}} 报案成功！",
+      "filedSuccess": "理赔报案成功！",
+      "fileFailed": "提交理赔报案失败"
+    },
+    "actions": {
+      "filing": "提交中…",
+      "fileClaim": "提交理赔报案"
+    }
+  },
+  "submissionDetail": {
+    "notFound": "未找到该投保申请",
+    "idPrefix": "ID：{{id}}",
+    "pipeline": {
+      "title": "投保申请流程",
+      "received": "已受理",
+      "triaging": "分流",
+      "underwriting": "核保",
+      "quoted": "报价",
+      "bound": "承保",
+      "declinedTerminal": "投保申请已拒保",
+      "referredTerminal": "已转人工核保"
+    },
+    "enrichment": {
+      "title": "外部数据增强",
+      "enriching": "获取中…",
+      "reEnrich": "重新获取",
+      "enrichNow": "立即获取",
+      "error": "数据增强失败，请重试。",
+      "riskScore": "风险评分",
+      "securityGrade": "安全评级",
+      "breachCount": "泄露事件数",
+      "creditRating": "信用评级",
+      "notAvailable": "暂无",
+      "lastEnriched": "最近更新时间：{{timestamp}}",
+      "empty": "暂无数据增强信息。点击“立即获取”以查询外部数据源。"
+    },
+    "toast": {
+      "triaged": "分流完成！风险评分：{{score}}",
+      "quotedWithPremium": "报价完成！保费：{{premium}}",
+      "quotedSuccess": "报价生成成功！",
+      "boundWithPolicy": "承保成功！已生成保单：{{policyId}}",
+      "boundSuccess": "保单承保成功！",
+      "declined": "投保申请已拒保。",
+      "escalated": "投保申请已升级转人工核保。",
+      "actionFailed": "{{action}}失败：{{error}}",
+      "unknownError": "未知错误",
+      "actionNames": {
+        "triage": "分流",
+        "quote": "报价",
+        "bind": "承保",
+        "decline": "拒保",
+        "refer": "升级审批"
+      }
+    },
+    "summary": {
+      "riskScore": "风险评分",
+      "riskLow": "低",
+      "riskMedium": "中",
+      "riskHigh": "高",
+      "scale": "分值范围：0-10",
+      "quotedPremium": "报价保费",
+      "annualPremium": "年保费",
+      "recommendation": "核保建议"
+    },
+    "rating": {
+      "title": "费率明细",
+      "basePremium": "基准保费",
+      "adjustedPremium": "调整后保费",
+      "finalPremium": "最终保费",
+      "factorsApplied": "已应用费率因子"
+    },
+    "info": {
+      "title": "投保申请详情",
+      "applicant": "投保人",
+      "company": "公司名称",
+      "industry": "所属行业",
+      "lineOfBusiness": "险种",
+      "annualRevenue": "年营业收入",
+      "employeeCount": "员工人数",
+      "requestedCoverage": "申请保额",
+      "receivedDate": "受理日期"
+    },
+    "cyberRisk": {
+      "title": "网络安全风险评估",
+      "securityRating": "安全评分",
+      "openVulnerabilities": "未修复漏洞数",
+      "lastBreach": "最近一次泄露事件",
+      "noneReported": "无历史记录",
+      "thirdPartyRiskScore": "第三方风险评分",
+      "mfaEnabled": "已启用 MFA",
+      "encryptionAtRest": "静态数据加密",
+      "irPlan": "应急响应预案",
+      "securityTraining": "安全意识培训"
+    },
+    "documents": {
+      "title": "相关文档",
+      "sizeKb": "{{size}} KB"
+    },
+    "triage": {
+      "title": "分流结果",
+      "appetiteMatch": "风险偏好匹配",
+      "riskScore": "风险评分",
+      "priority": "优先级",
+      "timestamp": "时间戳"
+    },
+    "recommendationSection": {
+      "title": "AI 智能体建议",
+      "recommendedPremium": "建议保费：{{premium}}"
+    },
+    "actions": {
+      "title": "操作",
+      "triage": "执行分流",
+      "quote": "生成报价",
+      "bindPolicy": "确认承保",
+      "viewPolicy": "查看保单",
+      "boundNoPolicyId": "已承保 — 尚未生成保单 ID。",
+      "declined": "已拒保",
+      "escalate": "升级审批",
+      "decline": "拒保"
+    },
+    "bindConfirm": {
+      "title": "确认承保",
+      "message": "确定要承保此投保申请吗？此操作将正式生成保单。",
+      "confirm": "确认承保"
+    },
+    "confidence": {
+      "title": "AI 置信度",
+      "high": "高置信度 — 符合自动处理条件",
+      "medium": "中等置信度 — 建议人工复核",
+      "low": "低置信度 — 必须人工复核"
+    },
+    "history": {
+      "title": "决策历史",
+      "empty": "暂无决策记录"
+    }
+  },
+  "policyDetail": {
+    "notFound": "未找到该保单",
+    "info": {
+      "title": "保单详情",
+      "policyNumber": "保单号",
+      "insured": "记名被保险人",
+      "lineOfBusiness": "险种",
+      "status": "状态",
+      "effectiveDate": "起保日期",
+      "expirationDate": "到期日期"
+    },
+    "financials": {
+      "title": "财务信息",
+      "premium": "保费",
+      "coverageLimit": "赔偿限额",
+      "deductible": "免赔额",
+      "submissionId": "投保申请 ID"
+    },
+    "documents": {
+      "title": "保单文档",
+      "generating": "生成中…",
+      "viewDeclaration": "查看保单声明页",
+      "downloadCertificate": "下载保险凭证",
+      "coverageSchedule": "保障责任明细表",
+      "error": "生成{{docType}}失败，API 可能暂时不可用。",
+      "generatedAt": "生成时间：{{timestamp}}",
+      "docTypes": {
+        "declaration": "保单声明页",
+        "certificate": "保险凭证",
+        "schedule": "保障责任明细表"
+      }
+    }
+  },
+  "claimDetail": {
+    "notFound": "未找到该理赔案件",
+    "claimTypes": {
+      "data_breach": "数据泄露",
+      "ransomware": "勒索软件",
+      "business_interruption": "营业中断",
+      "third_party_liability": "第三方责任",
+      "regulatory_proceeding": "监管调查程序",
+      "other": "其他"
+    },
+    "pipeline": {
+      "title": "理赔处理流程",
+      "reported": "已报案",
+      "investigating": "查勘调查",
+      "reserved": "已立备金",
+      "closed": "已结案",
+      "deniedTerminal": "已拒赔",
+      "litigationTerminal": "诉讼处理中"
+    },
+    "subrogation": {
+      "title": "代位求偿",
+      "newReferral": "+ 新增追偿案件",
+      "liableParty": "责任方",
+      "liablePartyPlaceholder": "例如：某供应商有限公司",
+      "basis": "追偿依据",
+      "basisPlaceholder": "例如：供应商疏忽导致数据泄露",
+      "estimatedRecovery": "预计追偿金额 ($)",
+      "creating": "创建中…",
+      "createReferral": "创建追偿案件",
+      "empty": "该理赔案件暂无代位求偿记录。",
+      "estRecoveryLabel": "预计追偿：",
+      "actualLabel": "实际追回：",
+      "statuses": {
+        "identified": "已识别",
+        "referred": "已移交",
+        "demand_sent": "已发催款函",
+        "negotiating": "协商中",
+        "settled": "已和解",
+        "collected": "已追回",
+        "closed": "已关闭"
+      }
+    },
+    "processingOverlay": {
+      "title": "AI 智能体正在处理…",
+      "subtitle": "此过程可能需要最多 30 秒"
+    },
+    "closeConfirm": {
+      "title": "关闭理赔案件",
+      "message": "确定要关闭此理赔案件吗？此操作将最终完成理赔结案。",
+      "confirm": "确认关闭"
+    },
+    "reserveDialog": {
+      "title": "设定准备金",
+      "subtitle": "为此理赔案件设定或更新准备金。",
+      "category": "类别",
+      "categories": {
+        "indemnity": "赔款准备金",
+        "expense": "理赔费用",
+        "defense": "抗辩费用"
+      },
+      "amount": "金额 ($)",
+      "submit": "设定准备金"
+    },
+    "toast": {
+      "assessmentComplete": "AI 评估完成 — 结果：{{outcome}}",
+      "assessmentFailed": "评估失败：{{error}}",
+      "reserveSet": "准备金已设定：{{total}}",
+      "reserveUpdated": "准备金更新成功！",
+      "reserveFailed": "设定准备金失败：{{error}}",
+      "closedSuccess": "理赔案件已成功关闭！",
+      "closeFailed": "关闭失败：{{error}}",
+      "reopenedSuccess": "理赔案件已成功重启！",
+      "reopenFailed": "重启失败：{{error}}",
+      "unknownError": "未知错误"
+    },
+    "metrics": {
+      "severity": "严重程度",
+      "fraudRisk": "欺诈风险",
+      "riskLow": "低",
+      "riskMedium": "中",
+      "riskHigh": "高",
+      "financialSummary": "财务汇总",
+      "outstandingReserve": "未决准备金",
+      "paid": "已赔付",
+      "totalIncurred": "总发生赔款",
+      "totalReserved": "总准备金",
+      "currentReserve": "当前准备金",
+      "totalPaid": "累计已赔付",
+      "paidToDate": "截至目前赔付",
+      "reservedPlusPaid": "准备金 + 已赔付"
+    },
+    "info": {
+      "title": "理赔详情",
+      "claimNumber": "理赔单号",
+      "policy": "关联保单",
+      "type": "理赔类型",
+      "status": "状态",
+      "severity": "严重程度",
+      "assignedAdjuster": "负责理赔查勘员",
+      "reportedBy": "报案人"
+    },
+    "description": {
+      "title": "出险描述"
+    },
+    "dates": {
+      "title": "关键日期",
+      "dateOfLoss": "出险日期",
+      "reportedDate": "报案日期"
+    },
+    "reserves": {
+      "title": "准备金与财务",
+      "reserveVsPaid": "准备金与已赔付对比",
+      "reserved": "准备金",
+      "paid": "已赔付",
+      "reserveBreakdown": "准备金明细",
+      "defaultReserveLabel": "准备金"
+    },
+    "aiAssessment": {
+      "title": "AI 评估",
+      "fraudScore": "欺诈评分",
+      "subrogationPotential": "代位求偿可能性",
+      "coverage": "保障责任",
+      "confirmed": "已确认承保",
+      "denied": "不予承保"
+    },
+    "actions": {
+      "title": "操作",
+      "aiAssessment": "AI 评估",
+      "setReserve": "设定准备金",
+      "processClaim": "处理理赔",
+      "closeClaim": "关闭理赔",
+      "reopenClaim": "重启理赔"
+    },
+    "summary": {
+      "title": "摘要",
+      "policy": "关联保单",
+      "lineOfBusiness": "险种",
+      "adjuster": "理赔查勘员",
+      "reportedBy": "报案人"
+    }
+  }
+}

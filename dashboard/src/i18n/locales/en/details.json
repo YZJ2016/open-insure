@@ -1,0 +1,447 @@
+{
+  "newSubmission": {
+    "title": "New Submission",
+    "sections": {
+      "applicantInfo": "Applicant Information",
+      "submissionDetails": "Submission Details",
+      "cyberRiskData": "Cyber Risk Data"
+    },
+    "fields": {
+      "companyName": "Company Name",
+      "contactName": "Contact Name",
+      "contactEmail": "Contact Email",
+      "contactPhone": "Contact Phone",
+      "streetAddress": "Street Address",
+      "city": "City",
+      "state": "State",
+      "selectState": "Select…",
+      "zipCode": "Zip Code",
+      "lineOfBusiness": "Line of Business",
+      "selectLob": "Select LOB…",
+      "channel": "Channel",
+      "selectChannel": "Select channel…",
+      "requestedEffectiveDate": "Requested Effective Date",
+      "requestedExpirationDate": "Requested Expiration Date",
+      "annualRevenue": "Annual Revenue",
+      "employeeCount": "Employee Count",
+      "industrySicCode": "Industry SIC Code",
+      "securityMaturityScore": "Security Maturity Score",
+      "hasMfa": "Has MFA",
+      "endpointProtection": "Endpoint Protection",
+      "backupStrategy": "Backup Strategy",
+      "incidentResponsePlan": "Incident Response Plan",
+      "priorCyberIncidents": "Prior Cyber Incidents"
+    },
+    "channels": {
+      "email": "Email",
+      "api": "API",
+      "portal": "Portal",
+      "broker_platform": "Broker Platform"
+    },
+    "validation": {
+      "companyNameRequired": "Company name is required",
+      "contactNameRequired": "Contact name is required",
+      "emailRequired": "Email is required",
+      "invalidEmailFormat": "Invalid email format",
+      "lobRequired": "Line of business is required"
+    },
+    "toast": {
+      "createdSuccess": "Submission created successfully!",
+      "createFailed": "Failed to create submission"
+    },
+    "actions": {
+      "submitting": "Submitting…"
+    }
+  },
+  "newPolicy": {
+    "title": "New Policy",
+    "sections": {
+      "policyDetails": "Policy Details",
+      "coverages": "Coverages"
+    },
+    "fields": {
+      "policyNumber": "Policy Number",
+      "policyNumberPlaceholder": "Auto-generated if blank",
+      "product": "Product",
+      "selectProduct": "Select product…",
+      "insuredCompanyName": "Insured Company Name",
+      "totalPremium": "Total Premium",
+      "effectiveDate": "Effective Date",
+      "expirationDate": "Expiration Date",
+      "coverageItem": "Coverage #{{num}}",
+      "coverageCode": "Coverage Code",
+      "selectCoverage": "Select…",
+      "limit": "Limit",
+      "deductible": "Deductible",
+      "premium": "Premium"
+    },
+    "coverageCodes": {
+      "BREACH-RESP": "Breach Response",
+      "THIRD-PARTY": "Third Party Liability",
+      "REG-DEFENSE": "Regulatory Defense",
+      "BUS-INTERRUPT": "Business Interruption",
+      "RANSOMWARE": "Ransomware"
+    },
+    "validation": {
+      "insuredNameRequired": "Insured company name is required",
+      "effectiveDateRequired": "Effective date is required",
+      "expirationDateRequired": "Expiration date is required",
+      "totalPremiumRequired": "Total premium is required"
+    },
+    "toast": {
+      "createdSuccess": "Policy created successfully!",
+      "createFailed": "Failed to create policy"
+    },
+    "actions": {
+      "addCoverage": "Add Coverage",
+      "remove": "Remove",
+      "creating": "Creating…",
+      "createPolicy": "Create Policy"
+    }
+  },
+  "newClaim": {
+    "title": "File a Claim",
+    "sections": {
+      "claimDetails": "Claim Details",
+      "reporterInfo": "Reporter Information"
+    },
+    "fields": {
+      "policy": "Policy",
+      "selectPolicy": "Select policy…",
+      "dateOfLoss": "Date of Loss",
+      "claimType": "Claim Type",
+      "selectType": "Select type…",
+      "description": "Description",
+      "descriptionPlaceholder": "Describe the loss event in detail…",
+      "reportedBy": "Reported By",
+      "contactEmail": "Contact Email",
+      "contactPhone": "Contact Phone"
+    },
+    "claimTypes": {
+      "data_breach": "Data Breach",
+      "ransomware": "Ransomware",
+      "business_interruption": "Business Interruption",
+      "third_party_liability": "Third-Party Liability",
+      "regulatory_proceeding": "Regulatory Proceeding",
+      "other": "Other"
+    },
+    "validation": {
+      "policyRequired": "Policy is required",
+      "lossDateRequired": "Loss date is required",
+      "claimTypeRequired": "Claim type is required",
+      "descriptionRequired": "Description is required",
+      "descriptionMinLength": "Description must be at least 20 characters",
+      "reportedByRequired": "Reported by is required"
+    },
+    "toast": {
+      "filedWithNumber": "Claim {{claimNumber}} filed successfully!",
+      "filedSuccess": "Claim filed successfully!",
+      "fileFailed": "Failed to file claim"
+    },
+    "actions": {
+      "filing": "Filing…",
+      "fileClaim": "File Claim"
+    }
+  },
+  "submissionDetail": {
+    "notFound": "Submission not found",
+    "idPrefix": "ID: {{id}}",
+    "pipeline": {
+      "title": "Submission Journey",
+      "received": "Received",
+      "triaging": "Triage",
+      "underwriting": "Underwriting",
+      "quoted": "Quote",
+      "bound": "Bind",
+      "declinedTerminal": "Submission declined",
+      "referredTerminal": "Referred for manual review"
+    },
+    "enrichment": {
+      "title": "Data Enrichment",
+      "enriching": "Enriching…",
+      "reEnrich": "Re-Enrich",
+      "enrichNow": "Enrich Now",
+      "error": "Enrichment failed. Please try again.",
+      "riskScore": "Risk Score",
+      "securityGrade": "Security Grade",
+      "breachCount": "Breach Count",
+      "creditRating": "Credit Rating",
+      "notAvailable": "N/A",
+      "lastEnriched": "Last enriched: {{timestamp}}",
+      "empty": "No enrichment data available. Click \"Enrich Now\" to query external data sources."
+    },
+    "toast": {
+      "triaged": "Triaged! Risk score: {{score}}",
+      "quotedWithPremium": "Quoted! Premium: {{premium}}",
+      "quotedSuccess": "Quote generated successfully!",
+      "boundWithPolicy": "Bound! Policy created: {{policyId}}",
+      "boundSuccess": "Policy bound successfully!",
+      "declined": "Submission declined.",
+      "escalated": "Submission escalated for manual review.",
+      "actionFailed": "Failed to {{action}}: {{error}}",
+      "unknownError": "Unknown error",
+      "actionNames": {
+        "triage": "triage",
+        "quote": "quote",
+        "bind": "bind",
+        "decline": "decline",
+        "refer": "escalate"
+      }
+    },
+    "summary": {
+      "riskScore": "Risk Score",
+      "riskLow": "Low",
+      "riskMedium": "Medium",
+      "riskHigh": "High",
+      "scale": "Scale: 0-10",
+      "quotedPremium": "Quoted Premium",
+      "annualPremium": "Annual premium",
+      "recommendation": "Recommendation"
+    },
+    "rating": {
+      "title": "Rating Breakdown",
+      "basePremium": "Base Premium",
+      "adjustedPremium": "Adjusted Premium",
+      "finalPremium": "Final Premium",
+      "factorsApplied": "Factors Applied"
+    },
+    "info": {
+      "title": "Submission Details",
+      "applicant": "Applicant",
+      "company": "Company",
+      "industry": "Industry",
+      "lineOfBusiness": "Line of Business",
+      "annualRevenue": "Annual Revenue",
+      "employeeCount": "Employee Count",
+      "requestedCoverage": "Requested Coverage",
+      "receivedDate": "Received Date"
+    },
+    "cyberRisk": {
+      "title": "Cyber Risk Assessment",
+      "securityRating": "Security Rating",
+      "openVulnerabilities": "Open Vulnerabilities",
+      "lastBreach": "Last Breach",
+      "noneReported": "None reported",
+      "thirdPartyRiskScore": "3rd Party Risk Score",
+      "mfaEnabled": "MFA Enabled",
+      "encryptionAtRest": "Encryption at Rest",
+      "irPlan": "IR Plan",
+      "securityTraining": "Security Training"
+    },
+    "documents": {
+      "title": "Documents",
+      "sizeKb": "{{size}} KB"
+    },
+    "triage": {
+      "title": "Triage Result",
+      "appetiteMatch": "Appetite Match",
+      "riskScore": "Risk Score",
+      "priority": "Priority",
+      "timestamp": "Timestamp"
+    },
+    "recommendationSection": {
+      "title": "Agent Recommendation",
+      "recommendedPremium": "Recommended Premium: {{premium}}"
+    },
+    "actions": {
+      "title": "Actions",
+      "triage": "Triage",
+      "quote": "Quote",
+      "bindPolicy": "Bind Policy",
+      "viewPolicy": "View Policy",
+      "boundNoPolicyId": "Policy bound — no policy ID available yet.",
+      "declined": "Declined",
+      "escalate": "Escalate",
+      "decline": "Decline"
+    },
+    "bindConfirm": {
+      "title": "Confirm Bind",
+      "message": "Are you sure you want to bind this submission? This will create a policy.",
+      "confirm": "Confirm Bind"
+    },
+    "confidence": {
+      "title": "AI Confidence",
+      "high": "High confidence — automated processing eligible",
+      "medium": "Medium confidence — human review recommended",
+      "low": "Low confidence — human review required"
+    },
+    "history": {
+      "title": "Decision History",
+      "empty": "No decisions recorded yet"
+    }
+  },
+  "policyDetail": {
+    "notFound": "Policy not found",
+    "info": {
+      "title": "Policy Details",
+      "policyNumber": "Policy Number",
+      "insured": "Insured",
+      "lineOfBusiness": "Line of Business",
+      "status": "Status",
+      "effectiveDate": "Effective Date",
+      "expirationDate": "Expiration Date"
+    },
+    "financials": {
+      "title": "Financial Details",
+      "premium": "Premium",
+      "coverageLimit": "Coverage Limit",
+      "deductible": "Deductible",
+      "submissionId": "Submission ID"
+    },
+    "documents": {
+      "title": "Policy Documents",
+      "generating": "Generating…",
+      "viewDeclaration": "View Declaration",
+      "downloadCertificate": "Download Certificate",
+      "coverageSchedule": "Coverage Schedule",
+      "error": "Failed to generate {{docType}} document. API may be unavailable.",
+      "generatedAt": "Generated at {{timestamp}}",
+      "docTypes": {
+        "declaration": "Declarations Page",
+        "certificate": "Certificate of Insurance",
+        "schedule": "Coverage Schedule"
+      }
+    }
+  },
+  "claimDetail": {
+    "notFound": "Claim not found",
+    "claimTypes": {
+      "data_breach": "Data Breach",
+      "ransomware": "Ransomware",
+      "business_interruption": "Business Interruption",
+      "third_party_liability": "Third-Party Liability",
+      "regulatory_proceeding": "Regulatory Proceeding",
+      "other": "Other"
+    },
+    "pipeline": {
+      "title": "Claims Journey",
+      "reported": "Reported",
+      "investigating": "Investigation",
+      "reserved": "Reserved",
+      "closed": "Closed",
+      "deniedTerminal": "Claim denied",
+      "litigationTerminal": "In litigation"
+    },
+    "subrogation": {
+      "title": "Subrogation",
+      "newReferral": "+ New Referral",
+      "liableParty": "Liable Party",
+      "liablePartyPlaceholder": "e.g., Vendor Inc.",
+      "basis": "Basis",
+      "basisPlaceholder": "e.g., Vendor negligence caused data breach",
+      "estimatedRecovery": "Estimated Recovery ($)",
+      "creating": "Creating…",
+      "createReferral": "Create Referral",
+      "empty": "No subrogation records for this claim.",
+      "estRecoveryLabel": "Est. Recovery:",
+      "actualLabel": "Actual:",
+      "statuses": {
+        "identified": "Identified",
+        "referred": "Referred",
+        "demand_sent": "Demand Sent",
+        "negotiating": "Negotiating",
+        "settled": "Settled",
+        "collected": "Collected",
+        "closed": "Closed"
+      }
+    },
+    "processingOverlay": {
+      "title": "AI agent processing…",
+      "subtitle": "This may take up to 30 seconds"
+    },
+    "closeConfirm": {
+      "title": "Close Claim",
+      "message": "Are you sure you want to close this claim? This will finalize the settlement.",
+      "confirm": "Close Claim"
+    },
+    "reserveDialog": {
+      "title": "Set Reserve",
+      "subtitle": "Set or update reserves for this claim.",
+      "category": "Category",
+      "categories": {
+        "indemnity": "Indemnity",
+        "expense": "Expense",
+        "defense": "Defense"
+      },
+      "amount": "Amount ($)",
+      "submit": "Set Reserve"
+    },
+    "toast": {
+      "assessmentComplete": "AI Assessment complete — outcome: {{outcome}}",
+      "assessmentFailed": "Assessment failed: {{error}}",
+      "reserveSet": "Reserve set: {{total}}",
+      "reserveUpdated": "Reserve updated successfully!",
+      "reserveFailed": "Set reserve failed: {{error}}",
+      "closedSuccess": "Claim closed successfully!",
+      "closeFailed": "Close failed: {{error}}",
+      "reopenedSuccess": "Claim reopened successfully!",
+      "reopenFailed": "Reopen failed: {{error}}",
+      "unknownError": "Unknown error"
+    },
+    "metrics": {
+      "severity": "Severity",
+      "fraudRisk": "Fraud Risk",
+      "riskLow": "Low",
+      "riskMedium": "Medium",
+      "riskHigh": "High",
+      "financialSummary": "Financial Summary",
+      "outstandingReserve": "Outstanding Reserve",
+      "paid": "Paid",
+      "totalIncurred": "Total Incurred",
+      "totalReserved": "Total Reserved",
+      "currentReserve": "Current reserve",
+      "totalPaid": "Total Paid",
+      "paidToDate": "Paid to date",
+      "reservedPlusPaid": "Reserved + Paid"
+    },
+    "info": {
+      "title": "Claim Details",
+      "claimNumber": "Claim Number",
+      "policy": "Policy",
+      "type": "Type",
+      "status": "Status",
+      "severity": "Severity",
+      "assignedAdjuster": "Assigned Adjuster",
+      "reportedBy": "Reported By"
+    },
+    "description": {
+      "title": "Description"
+    },
+    "dates": {
+      "title": "Key Dates",
+      "dateOfLoss": "Date of Loss",
+      "reportedDate": "Reported Date"
+    },
+    "reserves": {
+      "title": "Reserves & Financials",
+      "reserveVsPaid": "Reserve vs Paid",
+      "reserved": "Reserved",
+      "paid": "Paid",
+      "reserveBreakdown": "Reserve Breakdown",
+      "defaultReserveLabel": "Reserve"
+    },
+    "aiAssessment": {
+      "title": "AI Assessment",
+      "fraudScore": "Fraud Score",
+      "subrogationPotential": "Subrogation Potential",
+      "coverage": "Coverage",
+      "confirmed": "Confirmed",
+      "denied": "Denied"
+    },
+    "actions": {
+      "title": "Actions",
+      "aiAssessment": "AI Assessment",
+      "setReserve": "Set Reserve",
+      "processClaim": "Process Claim",
+      "closeClaim": "Close Claim",
+      "reopenClaim": "Reopen Claim"
+    },
+    "summary": {
+      "title": "Summary",
+      "policy": "Policy",
+      "lineOfBusiness": "Line of Business",
+      "adjuster": "Adjuster",
+      "reportedBy": "Reported By"
+    }
+  }
+}

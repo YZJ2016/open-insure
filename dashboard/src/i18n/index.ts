@@ -11,6 +11,10 @@ import enDashboard from './locales/en/dashboard.json';
 import enSubmissions from './locales/en/submissions.json';
 import enPolicies from './locales/en/policies.json';
 import enClaims from './locales/en/claims.json';
+import enDetails from './locales/en/details.json';
+import enGovernance from './locales/en/governance.json';
+import enWorkbenches from './locales/en/workbenches.json';
+import enAnalytics from './locales/en/analytics.json';
 
 import jaCommon from './locales/ja/common.json';
 import jaNav from './locales/ja/nav.json';
@@ -21,6 +25,10 @@ import jaDashboard from './locales/ja/dashboard.json';
 import jaSubmissions from './locales/ja/submissions.json';
 import jaPolicies from './locales/ja/policies.json';
 import jaClaims from './locales/ja/claims.json';
+import jaDetails from './locales/ja/details.json';
+import jaGovernance from './locales/ja/governance.json';
+import jaWorkbenches from './locales/ja/workbenches.json';
+import jaAnalytics from './locales/ja/analytics.json';
 
 import zhCommon from './locales/zh-CN/common.json';
 import zhNav from './locales/zh-CN/nav.json';
@@ -31,6 +39,10 @@ import zhDashboard from './locales/zh-CN/dashboard.json';
 import zhSubmissions from './locales/zh-CN/submissions.json';
 import zhPolicies from './locales/zh-CN/policies.json';
 import zhClaims from './locales/zh-CN/claims.json';
+import zhDetails from './locales/zh-CN/details.json';
+import zhGovernance from './locales/zh-CN/governance.json';
+import zhWorkbenches from './locales/zh-CN/workbenches.json';
+import zhAnalytics from './locales/zh-CN/analytics.json';
 
 export const LANGUAGE_STORAGE_KEY = 'openinsure_lang';
 
@@ -60,6 +72,10 @@ export const resources = {
     submissions: enSubmissions,
     policies: enPolicies,
     claims: enClaims,
+    details: enDetails,
+    governance: enGovernance,
+    workbenches: enWorkbenches,
+    analytics: enAnalytics,
   },
   ja: {
     common: jaCommon,
@@ -71,6 +87,10 @@ export const resources = {
     submissions: jaSubmissions,
     policies: jaPolicies,
     claims: jaClaims,
+    details: jaDetails,
+    governance: jaGovernance,
+    workbenches: jaWorkbenches,
+    analytics: jaAnalytics,
   },
   'zh-CN': {
     common: zhCommon,
@@ -82,6 +102,10 @@ export const resources = {
     submissions: zhSubmissions,
     policies: zhPolicies,
     claims: zhClaims,
+    details: zhDetails,
+    governance: zhGovernance,
+    workbenches: zhWorkbenches,
+    analytics: zhAnalytics,
   },
 } as const;
 
@@ -130,6 +154,10 @@ i18n
       'submissions',
       'policies',
       'claims',
+      'details',
+      'governance',
+      'workbenches',
+      'analytics',
     ],
     interpolation: {
       escapeValue: false, // React already escapes values

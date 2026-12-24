@@ -1,0 +1,253 @@
+{
+  "executive": {
+    "title": "高管仪表板",
+    "subtitle": "战略概览 — CEO / 首席核保官（CUO）视图",
+    "lastUpdated": "最后更新：{{time}}",
+    "live": "实时",
+    "timeAgo": {
+      "justNow": "刚刚",
+      "oneMinute": "1 分钟前",
+      "minutes": "{{count}} 分钟前",
+      "oneHour": "1 小时前",
+      "hours": "{{count}} 小时前"
+    },
+    "kpi": {
+      "gwp": "毛签单保费（GWP）",
+      "gwpSubtitle": "年初至今",
+      "nwp": "净签单保费（NWP）",
+      "nwpSubtitle": "再保险分出后",
+      "lossRatio": "赔付率",
+      "lossRatioTarget": "目标：<60%",
+      "combinedRatio": "综合成本率",
+      "combinedRatioTarget": "目标：<95%",
+      "growthRate": "增长率"
+    },
+    "charts": {
+      "premiumTrend": "保费趋势",
+      "premiumTrendSubtitle": "近 12 个月滚动视图",
+      "lossRatioByLob": "各险种赔付率",
+      "lossRatioByLobSubtitle": "按业务条线划分的表现",
+      "topExposures": "前 5 大风险敞口",
+      "topExposuresSubtitle": "集中度风险监控",
+      "submissionPipeline": "投保申请漏斗",
+      "submissionPipelineSubtitle": "当前漏斗状态",
+      "agentImpact": "AI 智能体成效",
+      "agentImpactSubtitle": "自动化效能指标"
+    },
+    "agentImpact": {
+      "processingTimeReduction": "处理耗时缩短",
+      "processingTimeReductionSubtitle": "从投保申请到报价的平均耗时",
+      "autoBindRate": "自动承保率",
+      "autoBindRateSubtitle": "直通式处理（STP）",
+      "escalationRate": "升级审批率",
+      "escalationRateSubtitle": "需人工复核比例"
+    },
+    "insights": {
+      "title": "AI 业务组合洞察",
+      "sourceFoundry": "🤖 Foundry",
+      "sourceSystem": "📊 系统"
+    }
+  },
+  "finance": {
+    "title": "财务仪表板",
+    "subtitle": "财务概览 — 保费、理赔、现金流与佣金",
+    "subtitleWithRatios": "财务概览 — 保费、理赔、现金流与佣金 · 赔付率 {{lossRatio}} · 综合成本率 {{combinedRatio}}",
+    "sections": {
+      "premium": "保费",
+      "claims": "理赔"
+    },
+    "kpi": {
+      "premiumWritten": "签单保费",
+      "premiumEarned": "已赚保费",
+      "premiumUnearned": "未满期保费",
+      "claimsPaid": "已决赔款",
+      "claimsReserved": "未决准备金",
+      "claimsIncurred": "已发生赔款"
+    },
+    "cashFlow": {
+      "title": "现金流（12 个月）",
+      "titleWithNet": "现金流（12 个月） · 净额 {{net}}",
+      "collections": "保费回款",
+      "disbursements": "赔款及费用支出"
+    },
+    "commissions": {
+      "title": "佣金明细",
+      "titleWithTotal": "佣金明细 · 合计 {{total}}",
+      "columns": {
+        "broker": "保险经纪人",
+        "policies": "保单数",
+        "premium": "保费",
+        "rate": "佣金率",
+        "commission": "佣金金额",
+        "status": "状态"
+      }
+    },
+    "reconciliation": {
+      "title": "对账状态",
+      "columns": {
+        "item": "项目",
+        "expected": "应收/应付金额",
+        "actual": "实际金额",
+        "variance": "差异",
+        "status": "状态"
+      }
+    },
+    "statuses": {
+      "paid": "已支付",
+      "pending": "待处理",
+      "overdue": "已逾期",
+      "matched": "已匹配",
+      "warning": "异常警告",
+      "issued": "已开具",
+      "past_due": "已逾期",
+      "void": "已作废",
+      "draft": "草稿"
+    },
+    "billing": {
+      "title": "账单账户查询",
+      "placeholder": "输入账单账户 ID…",
+      "lookup": "查询",
+      "notFound": "未找到该账户或 API 不可用。",
+      "status": "状态",
+      "totalPremium": "总保费",
+      "totalPaid": "已付总额",
+      "balanceDue": "应付余额",
+      "invoices": "账单发票",
+      "columns": {
+        "description": "描述",
+        "amount": "金额",
+        "dueDate": "到期日",
+        "status": "状态"
+      }
+    }
+  },
+  "mga": {
+    "title": "MGA（管理总代理）监管",
+    "subtitle": "授权业务监控 — 保险公司视图",
+    "kpi": {
+      "activeMgas": "活跃 MGA 数",
+      "totalMgas": "共 {{count}} 家",
+      "totalPremiumWritten": "总签单保费",
+      "ofAuthority": "总授权额度 {{amount}}",
+      "avgComplianceScore": "平均合规评分",
+      "complianceTarget": "目标：>85",
+      "openAuditFindings": "未关闭审计发现",
+      "totalFindings": "共 {{count}} 项发现"
+    },
+    "charts": {
+      "authorityUtilization": "授权额度使用率"
+    },
+    "tabs": {
+      "scorecard": "MGA 评分卡",
+      "bordereaux": "业务清单（Bordereaux）",
+      "audit": "审计发现"
+    },
+    "scorecard": {
+      "columns": {
+        "mgaName": "MGA 名称",
+        "status": "状态",
+        "premiumVsAuthority": "签单保费 / 授权额度",
+        "lossRatio": "赔付率",
+        "complianceScore": "合规评分",
+        "lobs": "险种",
+        "lastAudit": "上次审计日期"
+      }
+    },
+    "bordereaux": {
+      "columns": {
+        "mga": "MGA",
+        "period": "账期",
+        "premium": "保费",
+        "claims": "理赔金额",
+        "lossRatio": "赔付率",
+        "policies": "保单数",
+        "status": "状态",
+        "exceptions": "异常项"
+      }
+    },
+    "audit": {
+      "columns": {
+        "mga": "MGA",
+        "date": "日期",
+        "severity": "严重程度",
+        "finding": "审计发现",
+        "status": "状态"
+      },
+      "findings": {
+        "f1": "保费授权额度使用率达 96.7% — 接近上限阈值",
+        "f2": "连续 2 个季度延迟提交业务清单（Bordereaux）",
+        "f3": "3 份网络安全责任险保单存在轻微文档缺失",
+        "f4": "赔付率超过 70% 阈值 — 需采取整改措施"
+      }
+    },
+    "statuses": {
+      "active": "生效中",
+      "suspended": "已暂停",
+      "expired": "已到期",
+      "validated": "已校验",
+      "exceptions": "存在异常",
+      "pending": "待处理",
+      "accepted": "已接受",
+      "open": "处理中",
+      "remediated": "已整改",
+      "closed": "已关闭",
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    }
+  },
+  "uwAnalytics": {
+    "title": "核保分析",
+    "subtitle": "投保申请全流程效能指标",
+    "kpi": {
+      "totalSubmissions": "总投保申请数",
+      "hitRatio": "报价率（Hit Ratio）",
+      "hitRatioSubtitle": "报价数 / 投保申请数",
+      "bindRate": "承保率",
+      "bindRateSubtitle": "承保数 / 投保申请数",
+      "agentAccuracy": "智能体准确率",
+      "overridesCount": "人工覆盖 {{count}} 次"
+    },
+    "charts": {
+      "conversionFunnel": "转化漏斗",
+      "hitRatioTrend": "报价率趋势",
+      "hitRatioSeries": "报价率",
+      "countSeries": "数量",
+      "processingTime": "处理耗时（小时）",
+      "average": "平均值",
+      "p90": "P90",
+      "hoursUnit": "{{value}} 小时",
+      "agentVsHuman": "智能体与人工决策对比"
+    },
+    "agentVsHuman": {
+      "totalDecisions": "总决策数",
+      "agentDecisions": "智能体决策",
+      "humanOverrides": "人工覆盖",
+      "agentAccuracy": "智能体准确率"
+    }
+  },
+  "claimsAnalytics": {
+    "title": "理赔分析",
+    "subtitle": "理赔业务组合的出险频率、案均赔款与欺诈分析",
+    "kpi": {
+      "totalClaims": "总理赔案件数",
+      "openClaims": "未决理赔数",
+      "totalIncurred": "总已发生赔款",
+      "avgFraudScore": "平均欺诈评分",
+      "avgFraudScoreSubtitle": "0 = 正常，1 = 高度可疑"
+    },
+    "charts": {
+      "frequencySeverity": "出险频率与案均赔款趋势",
+      "claimsSeries": "理赔件数",
+      "avgSeveritySeries": "案均赔款",
+      "reserveDevelopment": "准备金进展",
+      "initialSeries": "初始准备金",
+      "currentSeries": "当前准备金",
+      "paidSeries": "已赔付",
+      "fraudDistribution": "欺诈评分分布",
+      "claimsCount": "{{count}} 件",
+      "scoreRange": "评分 {{start}}–{{end}}",
+      "severityByType": "各理赔类型案均赔款"
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "underwriter": {
+    "title": "核保人工作台",
+    "assignedCount": "已分配 {{count}} 份投保申请",
+    "columns": {
+      "priority": "优先级",
+      "applicant": "投保人",
+      "lob": "险种",
+      "risk": "风险",
+      "confidence": "置信度",
+      "action": "操作"
+    },
+    "processWithAi": "使用 AI 处理",
+    "process": "处理",
+    "selectSubmission": "请从队列中选择一份投保申请",
+    "receivedOn": "接收日期 {{date}}",
+    "riskBadge": {
+      "high": "高风险",
+      "medium": "中风险",
+      "low": "低风险"
+    },
+    "tabs": {
+      "analysis": "AI 分析",
+      "documents": "单证资料",
+      "risk": "风险数据",
+      "history": "历史记录"
+    },
+    "sections": {
+      "applicantInfo": "投保人信息",
+      "cyberRiskData": "网络安全风险数据",
+      "agentRiskAssessment": "AI 风险评估",
+      "comparableAccounts": "可比客户案例",
+      "recommendedTerms": "建议承保条件",
+      "ratingBreakdown": "费率计算明细",
+      "agentRecommendation": "AI 核保建议",
+      "extractedDocuments": "已提取文档",
+      "cyberRiskProfile": "网络安全风险画像",
+      "securityControls": "安全控制措施",
+      "decisionTimeline": "决策时间线"
+    },
+    "fields": {
+      "name": "姓名",
+      "company": "公司",
+      "industry": "行业",
+      "revenue": "营收",
+      "annualRevenue": "年营收",
+      "employees": "员工人数",
+      "lob": "险种",
+      "requestedCoverage": "申请保障限额",
+      "securityPosture": "安全态势",
+      "securityRating": "安全评级",
+      "mfaEnabled": "已启用 MFA",
+      "endpointProtection": "终端防护",
+      "encryptionAtRest": "静态数据加密",
+      "openVulnerabilities": "未修复漏洞",
+      "irPlan": "应急响应计划",
+      "thirdPartyRisk": "第三方风险",
+      "thirdPartyRiskScore": "第三方风险评分",
+      "lastBreach": "最近数据泄露",
+      "employeeTraining": "员工安全培训",
+      "riskScore": "风险评分",
+      "confidence": "置信度",
+      "recommendation": "核保建议",
+      "limit": "赔偿限额",
+      "deductible": "免赔额",
+      "premium": "保费",
+      "additionalConditions": "附加条件"
+    },
+    "values": {
+      "yesCheck": "✓ 是",
+      "noCross": "✗ 否",
+      "activeCheck": "✓ 已启用",
+      "missingCross": "✗ 缺失",
+      "none": "无"
+    },
+    "empty": {
+      "noRiskFactors": "暂无风险因素数据",
+      "noComparableAccounts": "暂无可比客户数据",
+      "noReasoning": "暂无推理过程数据",
+      "noDocuments": "暂未上传文档",
+      "noCyberRisk": "暂无网络安全风险数据",
+      "noDecisions": "暂无决策记录"
+    },
+    "comparable": {
+      "company": "公司",
+      "industry": "行业",
+      "premium": "保费",
+      "limit": "赔偿限额",
+      "lossRatio": "赔付率"
+    },
+    "rating": {
+      "factor": "因子",
+      "value": "数值",
+      "basePremium": "基础保费",
+      "adjustedPremium": "调整后保费",
+      "finalPremium": "最终保费"
+    },
+    "recommendationMeta": "置信度：{{confidence}}% · 风险评分：{{score}}/10",
+    "viewDecisionRecord": "查看 AI 决策记录 →",
+    "documentMeta": "{{type}} · {{size}} KB · 上传于 {{date}}",
+    "view": "查看",
+    "escalationWarning": "⚠ 保费超出您的核保授权额度（{{limit}}），批准需要升级审批。",
+    "needsEscalation": "需升级审批",
+    "confirmTitle": "确认：{{action}}",
+    "reasonPlaceholder": "请输入原因（审计追踪必填）…",
+    "declineReasonTitle": "拒保原因",
+    "declineReasonPlaceholder": "请填写拒保原因（必填）…",
+    "addConditionsPlaceholder": "添加附加条件…",
+    "actions": {
+      "approveQuote": "批准报价",
+      "modifyTerms": "修改承保条件",
+      "submitModifiedTerms": "提交修改后的条件",
+      "decline": "拒保",
+      "confirmDecline": "确认拒保",
+      "refer": "转人工核保"
+    },
+    "actionConfirmedAlert": "操作“{{action}}”已确认，原因：{{reason}}"
+  },
+  "claims": {
+    "title": "理赔工作台",
+    "assignedCount": "已分配 {{count}} 件理赔案件",
+    "columns": {
+      "claimNumber": "赔案号",
+      "policy": "保单",
+      "status": "状态",
+      "severity": "严重程度",
+      "lossDate": "出险日期",
+      "reserve": "准备金",
+      "days": "天数"
+    },
+    "selectClaim": "请从队列中选择一件理赔案件",
+    "fraudScore": "欺诈风险评分",
+    "tabs": {
+      "assessment": "AI 评估",
+      "timeline": "时间线",
+      "documents": "理赔单证",
+      "financials": "财务信息"
+    },
+    "sections": {
+      "coverageVerification": "保障责任核验",
+      "reserveRecommendation": "初始准备金建议",
+      "comparableClaims": "可比理赔案例",
+      "fraudIndicators": "欺诈风险指标",
+      "claimTimeline": "理赔时间线",
+      "claimDocuments": "理赔单证",
+      "financialSummary": "财务汇总",
+      "reserveUtilization": "准备金使用率"
+    },
+    "coverage": {
+      "policyActive": "保单有效",
+      "policyInactive": "保单无效",
+      "withinCoverage": "属于保障范围",
+      "coverageQuestion": "保障责任存疑"
+    },
+    "fields": {
+      "indemnity": "赔款",
+      "expense": "理赔费用",
+      "confidence": "置信度："
+    },
+    "comparable": {
+      "claimNumber": "赔案号",
+      "type": "类型",
+      "settled": "已决赔款",
+      "duration": "结案周期",
+      "daysValue": "{{days}} 天"
+    },
+    "view": "查看",
+    "financials": {
+      "indemnityReserve": "赔款准备金",
+      "expenseReserve": "费用准备金",
+      "totalIncurred": "已发生总赔款",
+      "indemnityPaid": "已付赔款",
+      "expensePaid": "已付费用",
+      "recovery": "追偿/追回金额",
+      "paidOfTotal": "已支付 {{paid}} / 总计 {{total}}"
+    },
+    "actions": {
+      "updateReserve": "更新准备金",
+      "approveSettlement": "批准理算赔付",
+      "escalateToCco": "升级至首席理赔官（CCO）",
+      "closeClaim": "结案"
+    },
+    "form": {
+      "amount": "金额",
+      "amountPlaceholder": "$0",
+      "payee": "收款人",
+      "closeReason": "结案原因",
+      "reasonNotes": "原因 / 备注",
+      "reasonPlaceholder": "审计追踪必填…"
+    },
+    "closeReasons": {
+      "settled": "已赔付结案",
+      "withdrawn": "撤案",
+      "denied": "拒赔",
+      "subrogation": "代位求偿完成"
+    },
+    "escalationWarning": "⚠ 金额超出理赔审批权限（{{limit}}），需要 CCO 批准。",
+    "actionFailedAlert": "操作失败，请重试。{{message}}"
+  },
+  "compliance": {
+    "title": "合规工作台",
+    "subtitle": "AI 治理、决策审计与偏差监控",
+    "sections": {
+      "aiInventory": "AI 系统清单",
+      "decisionAudit": "决策审计 — 随机抽样",
+      "biasMonitoring": "偏差监控",
+      "overrideLog": "人工覆盖日志"
+    },
+    "inventory": {
+      "name": "系统名称",
+      "version": "版本",
+      "riskClass": "风险等级",
+      "status": "状态",
+      "decisions": "决策数",
+      "avgConf": "平均置信度",
+      "highRiskEuAiAct": "高风险（EU AI Act）",
+      "emptyTitle": "暂未注册 AI 系统",
+      "emptyDesc": "配置并部署 AI 系统后，将在此处显示。"
+    },
+    "audit": {
+      "emptyTitle": "暂无审计条目",
+      "emptyDesc": "AI 智能体处理投保申请或理赔案件后，将在此显示决策审计记录。",
+      "viewAgentDecisions": "查看 AI 决策记录",
+      "input": "输入：",
+      "output": "输出：",
+      "reasoningChain": "推理链",
+      "reviewed": "✓ 已复核",
+      "markReviewed": "标记为已复核",
+      "flagged": "⚑ 已标记",
+      "flagIssue": "标记问题"
+    },
+    "bias": {
+      "compliant": "合规",
+      "flagged": "已预警",
+      "generating": "正在生成…",
+      "generateReport": "生成报告",
+      "submissionsAnalyzed": "已分析投保申请数",
+      "euAiAct": "EU AI Act 依据",
+      "recommendation": "建议措施",
+      "fourFifthsRatio": "4/5 规则比率：",
+      "fourFifthsLabel": "4/5 阈值",
+      "pass": "通过",
+      "fail": "未通过",
+      "approvalRateTooltip": "批准率 {{rate}}%",
+      "flaggedGroups": "⚠ 预警分组：",
+      "approvalBySector": "各行业批准率",
+      "premiumBySize": "按企业规模划分的保费分布",
+      "medianPremium": "中位保费",
+      "disparateImpact": "差异性影响比率",
+      "thresholdTitle": "阈值：{{threshold}}",
+      "alert": "预警",
+      "emptyTitle": "暂无偏差监控数据",
+      "emptyDesc": "生成偏差报告以监控 AI 决策的公平性指标。"
+    },
+    "overrides": {
+      "emptyTitle": "暂无人工覆盖记录",
+      "emptyDesc": "当人工覆盖 AI 智能体建议时，记录将显示在此处。",
+      "decisionType": "决策类型：",
+      "original": "原始建议：",
+      "override": "覆盖结果：",
+      "reason": "原因："
+    }
+  },
+  "actuarial": {
+    "title": "精算工作台",
+    "subtitle": "准备金、流量三角形、IBNR 与费率充足率 — 仅限承保公司",
+    "kpi": {
+      "totalCarriedReserves": "账面准备金总额",
+      "totalSelectedReserves": "选定准备金总额",
+      "totalIbnrCyber": "IBNR 总额（网络安全）",
+      "avgRateAdequacy": "平均费率充足率",
+      "ratesAdequate": "费率充足",
+      "ratesDeficient": "费率不足"
+    },
+    "sections": {
+      "reserveSummary": "准备金汇总",
+      "lossTriangle": "赔款进展三角形 — {{lob}}",
+      "rateAdequacy": "费率充足率 — 当前费率 vs 指示费率",
+      "ibnrByAccidentYear": "按出险年度统计的 IBNR — 网络安全",
+      "developmentFactors": "进展因子（链梯法）"
+    },
+    "columns": {
+      "lob": "险种",
+      "accidentYear": "出险年度",
+      "ay": "出险年度",
+      "case": "已报案准备金",
+      "ibnr": "IBNR",
+      "total": "合计",
+      "indicated": "精算指示值",
+      "adequacyPct": "充足率 %"
+    },
+    "monthSuffix": "{{months}}个月",
+    "devFactorPeriod": "{{period}}个月 → 下一期",
+    "charts": {
+      "currentRate": "当前费率",
+      "indicatedRate": "指示费率",
+      "ibnr": "IBNR"
+    }
+  },
+  "reinsurance": {
+    "title": "再保险仪表盘",
+    "subtitle": "合约管理、分出业务与摊回追踪 — 承保公司视图",
+    "kpi": {
+      "activeTreaties": "有效合约数",
+      "totalCapacity": "总承保能力",
+      "utilizedPct": "已使用 {{pct}}",
+      "cededPremiumYtd": "分出保费（年初至今）",
+      "recoveriesYtd": "再保摊回（年初至今）"
+    },
+    "sections": {
+      "treatySummary": "合约汇总",
+      "capacityUtilization": "承保能力使用情况",
+      "recentCessions": "近期分出业务",
+      "recoveryTracking": "摊回追踪"
+    },
+    "treatyTypes": {
+      "quota_share": "成数分保",
+      "excess_of_loss": "超赔再保险",
+      "surplus": "溢额分保",
+      "facultative": "临分再保险"
+    },
+    "statuses": {
+      "active": "生效中",
+      "expired": "已过期",
+      "pending": "待处理",
+      "billed": "已出账单",
+      "collected": "已收回"
+    },
+    "capacity": {
+      "used": "已用 {{amount}}",
+      "total": "总额 {{amount}}"
+    },
+    "columns": {
+      "treatyNumber": "合约号",
+      "type": "类型",
+      "reinsurer": "再保险人",
+      "status": "状态",
+      "capacity": "承保能力",
+      "usedPct": "使用率 %",
+      "expiry": "到期日",
+      "policy": "保单",
+      "cededPremium": "分出保费",
+      "cededLimit": "分出限额",
+      "date": "日期",
+      "claim": "赔案",
+      "amount": "金额"
+    }
+  },
+  "broker": {
+    "badge": "保险经纪人门户",
+    "tabs": {
+      "submissions": "我的投保申请",
+      "policies": "我的保单",
+      "claims": "我的理赔",
+      "documents": "单证文档"
+    },
+    "submissions": {
+      "title": "我的投保申请",
+      "newButton": "新建投保申请",
+      "backToList": "← 返回投保申请列表",
+      "columns": {
+        "id": "编号",
+        "applicant": "投保人",
+        "lob": "险种",
+        "status": "状态",
+        "submitted": "提交日期",
+        "lastUpdate": "最后更新"
+      }
+    },
+    "lifecycle": {
+      "received": "已接收",
+      "triaging": "初审分流",
+      "underwriting": "核保中",
+      "quoted": "已报价",
+      "bound": "已承保"
+    },
+    "quote": {
+      "available": "报价已就绪",
+      "annualPremium": "年保费",
+      "accept": "接受报价",
+      "downloadPdf": "下载报价单 PDF",
+      "acceptedTitle": "已接受报价",
+      "acceptedDesc": "该投保申请已承保，保单文档将很快签发。"
+    },
+    "timeline": {
+      "title": "时间线事件",
+      "currentStatus": "当前状态：",
+      "submittedOn": "提交日期 {{date}}"
+    },
+    "policies": {
+      "title": "我的保单",
+      "columns": {
+        "policyNumber": "保单号",
+        "insured": "被保险人",
+        "lob": "险种",
+        "effective": "生效日期",
+        "expiry": "到期日期",
+        "premium": "保费",
+        "actions": "操作"
+      },
+      "actions": {
+        "download": "下载",
+        "certificate": "保险凭证",
+        "endorsement": "批单"
+      }
+    },
+    "claims": {
+      "title": "我的理赔",
+      "fileFnol": "提交首次报案（FNOL）",
+      "fnolSuccess": "✓ 首次报案（FNOL）已成功提交，您的理赔案件正在处理中。",
+      "columns": {
+        "claimNumber": "赔案号",
+        "policy": "保单",
+        "status": "状态",
+        "lossDate": "出险日期"
+      }
+    },
+    "documents": {
+      "title": "单证文档",
+      "centerTitle": "文档中心",
+      "centerDesc": "您可在上方保单列表中获取保单文件、保险凭证及批单。"
+    },
+    "newSubmissionModal": {
+      "title": "新建投保申请",
+      "applicantName": "投保人名称",
+      "applicantPlaceholder": "请输入公司名称",
+      "industry": "行业",
+      "annualRevenue": "年营收（$）",
+      "employeeCount": "员工人数",
+      "lob": "险种",
+      "securityDetails": "安全控制详情",
+      "mfaEnabled": "已启用 MFA",
+      "encryptionAtRest": "静态数据加密",
+      "irPlan": "应急响应计划",
+      "submitting": "正在提交…",
+      "submit": "提交"
+    },
+    "industries": {
+      "Technology": "科技",
+      "Healthcare": "医疗健康",
+      "Financial Services": "金融服务",
+      "Retail": "零售",
+      "Manufacturing": "制造业",
+      "Education": "教育",
+      "Energy": "能源",
+      "Media": "媒体",
+      "Legal": "法律",
+      "Logistics": "物流"
+    },
+    "lossTypes": {
+      "Data Breach": "数据泄露",
+      "Ransomware": "勒索软件",
+      "Business Interruption": "营业中断",
+      "Third Party Liability": "第三方责任",
+      "Social Engineering": "社会工程学攻击",
+      "Other": "其他"
+    },
+    "fnolModal": {
+      "title": "提交首次报案（FNOL）",
+      "policy": "保单",
+      "selectPolicy": "请选择保单…",
+      "lossType": "出险类型",
+      "lossDate": "出险日期",
+      "description": "事故描述",
+      "descriptionPlaceholder": "请描述出险经过…",
+      "submitting": "正在提交…",
+      "submit": "提交 FNOL"
+    }
+  }
+}

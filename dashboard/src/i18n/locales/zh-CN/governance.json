@@ -1,0 +1,522 @@
+{
+  "decisions": {
+    "title": "AI 决策记录",
+    "subtitle": "EU AI Act 合规视图 — 自动化决策的人工监督",
+    "agents": {
+      "triage_agent": "分诊智能体",
+      "submission_agent": "投保申请智能体",
+      "underwriting_agent": "核保智能体",
+      "claims_agent": "理赔智能体",
+      "claims_assessment_agent": "理赔定损智能体",
+      "compliance_agent": "合规智能体",
+      "fraud_agent": "反欺诈检测",
+      "policy_agent": "保单智能体",
+      "policy_review_agent": "保单审核智能体",
+      "orchestrator": "编排器",
+      "renewal_agent": "续保智能体",
+      "document_agent": "单证智能体",
+      "knowledge_agent": "知识库智能体",
+      "enrichment_agent": "数据增强智能体",
+      "analytics_agent": "分析智能体"
+    },
+    "oversight": {
+      "none": "无需监督",
+      "recommended": "建议监督",
+      "required": "必须监督"
+    },
+    "entities": {
+      "submission": "投保申请 {{id}}…",
+      "claim": "理赔 {{id}}…",
+      "policy": "保单 {{id}}…"
+    },
+    "detail": {
+      "title": "决策详情",
+      "closeAria": "关闭详情面板",
+      "agent": "智能体",
+      "decisionType": "决策类型",
+      "confidence": "置信度",
+      "humanOversight": "人工监督",
+      "linkedEntity": "关联对象",
+      "timestamp": "时间",
+      "inputSummary": "输入摘要",
+      "output": "输出结果",
+      "noInputData": "无输入数据",
+      "noOutputData": "无输出数据",
+      "moreItems": "还有 {{count}} 项",
+      "yes": "✓ 是",
+      "no": "✗ 否"
+    },
+    "columns": {
+      "id": "决策 ID",
+      "agent": "智能体",
+      "type": "类型",
+      "confidence": "置信度",
+      "oversight": "人工监督",
+      "outcome": "结果",
+      "timestamp": "时间"
+    },
+    "legend": {
+      "label": "风险信号灯",
+      "green": "置信度 ≥ 80%，无需人工监督",
+      "yellow": "置信度 50–80%，或建议人工监督",
+      "red": "置信度 < 50%，或必须人工监督"
+    },
+    "filters": {
+      "allAgents": "全部智能体",
+      "allTypes": "全部类型",
+      "allOversight": "全部监督级别",
+      "count": "共 {{count}} 条决策"
+    },
+    "empty": {
+      "title": "暂无 AI 决策记录",
+      "description": "处理投保申请后将生成 AI 决策记录，并在此展示置信度评分与人工监督级别。",
+      "action": "查看投保申请"
+    }
+  },
+  "compliance": {
+    "title": "合规仪表盘",
+    "subtitle": "EU AI Act 合规监控与审计追踪",
+    "kpi": {
+      "totalDecisions": "AI 决策总数",
+      "avgConfidence": "平均置信度",
+      "oversightRequired": "需人工监督",
+      "oversightRecommended": "建议监督 {{count}} 项",
+      "activeSystems": "运行中 AI 系统"
+    },
+    "sections": {
+      "aiSystemInventory": "AI 系统清单",
+      "decisionsByAgent": "按智能体分布",
+      "decisionsByType": "按决策类型分布",
+      "biasMonitoring": "偏差监控",
+      "euAiActStatus": "EU AI Act 合规状态",
+      "auditTrail": "审计追踪"
+    },
+    "system": {
+      "lastAudit": "上次审计: {{date}} · {{count}} 条决策"
+    },
+    "riskCategory": {
+      "high": "高风险",
+      "limited": "有限风险",
+      "minimal": "极低风险",
+      "low": "低风险"
+    },
+    "systemStatus": {
+      "active": "运行中",
+      "testing": "测试中",
+      "inactive": "已停用",
+      "retired": "已退役"
+    },
+    "bias": {
+      "pass": "通过",
+      "warning": "警告",
+      "fail": "未通过",
+      "valueThreshold": "当前值: {{value}} · 阈值: {{threshold}}"
+    },
+    "indicators": {
+      "registration": "AI 系统登记",
+      "registrationDetail": "所有高风险系统均已在欧盟数据库完成登记",
+      "oversight": "人工监督机制",
+      "oversightDetail": "所有智能体均已配置人工覆写与升级审批控制",
+      "explainability": "决策可解释性",
+      "explainabilityDetail": "每条 AI 决策均完整记录推理链",
+      "biasMonitoring": "偏差监控",
+      "biasFailDetail": "需采取行动 — 部分指标低于阈值",
+      "biasPassDetail": "所有指标均在可接受阈值范围内",
+      "dataGovernance": "数据治理",
+      "dataGovernanceDetail": "训练数据均已建档并进行版本控制",
+      "auditTrail": "审计追踪",
+      "auditTrailDetail": "当前周期内共有 {{count}} 条审计记录"
+    }
+  },
+  "escalations": {
+    "title": "升级审批队列",
+    "subtitle": "等待核保授权审批的操作",
+    "actions": {
+      "bind": "承保签单",
+      "quote": "出具报价",
+      "settle": "理赔结案",
+      "reserve": "设定准备金"
+    },
+    "filters": {
+      "pending": "待审批",
+      "approved": "已批准",
+      "rejected": "已驳回",
+      "all": "全部"
+    },
+    "statuses": {
+      "pending": "待审批",
+      "approved": "已批准",
+      "rejected": "已驳回"
+    },
+    "columns": {
+      "action": "操作",
+      "sourceAgent": "来源智能体",
+      "amount": "金额",
+      "reason": "原因",
+      "requiredRole": "所需审批角色",
+      "status": "状态",
+      "created": "创建时间",
+      "actions": "处理"
+    },
+    "empty": {
+      "title": "暂无待处理的升级审批",
+      "description": "当智能体操作超出核保授权额度或需要人工审批时，将在此显示升级审批项。",
+      "action": "查看投保申请"
+    },
+    "buttons": {
+      "approve": "批准",
+      "reject": "驳回"
+    },
+    "resolvedBy": "处理人: {{name}}",
+    "modal": {
+      "approveTitle": "批准升级审批",
+      "rejectTitle": "驳回升级审批",
+      "reasonPlaceholder": "请输入审批意见…",
+      "cancel": "取消",
+      "saving": "保存中…",
+      "approve": "批准",
+      "reject": "驳回"
+    }
+  },
+  "knowledge": {
+    "title": "知识库",
+    "subtitle": "浏览核保指引、费率因子、保障责任选项、理赔先例、合规规则、行业风险画像与司法管辖区规则。",
+    "loading": "正在加载知识库…",
+    "tabs": {
+      "guidelines": "核保指引",
+      "rating": "费率因子",
+      "coverage": "保障责任选项",
+      "claims": "理赔先例",
+      "compliance": "合规规则",
+      "industry": "行业画像",
+      "jurisdiction": "管辖区规则"
+    },
+    "lobs": {
+      "cyber": "网络安全责任险",
+      "general_liability": "商业综合责任险",
+      "property": "商业财产险"
+    },
+    "search": {
+      "placeholder": "搜索知识库…",
+      "resultsTitle": "“{{query}}”的搜索结果",
+      "failed": "搜索失败。",
+      "noResults": "未找到匹配结果。",
+      "unknownCategory": "未知"
+    },
+    "sync": {
+      "cosmosSynced": "Cosmos DB 已同步",
+      "inMemoryFallback": "内存回退模式",
+      "source": "数据源: {{source}}"
+    },
+    "guidelines": {
+      "loadError": "加载核保指引失败。",
+      "emptyTitle": "未找到核保指引",
+      "emptyDesc": "配置核保指引后将在此显示。",
+      "editTitle": "编辑核保指引",
+      "saveTitle": "保存",
+      "cancelTitle": "取消"
+    },
+    "rating": {
+      "loadError": "加载费率因子失败。",
+      "baseRate": "基准费率",
+      "per1kRevenue": "每千元营收 ${{rate}}",
+      "minPremium": "最低保费"
+    },
+    "coverage": {
+      "loadError": "加载保障责任选项失败。"
+    },
+    "claims": {
+      "loadError": "加载理赔先例失败。",
+      "emptyTitle": "暂无理赔先例",
+      "emptyDesc": "理赔先例数据就绪后将在此显示。",
+      "typeFallback": "类型 {{num}}",
+      "daysAvg": "平均 {{days}} 天",
+      "reserveRange": "准备金区间",
+      "caseExamples": "典型案例",
+      "reserve": "准备金: {{amount}}",
+      "settlement": "赔付金额: {{amount}}",
+      "durationDays": "{{days}} 天"
+    },
+    "compliance": {
+      "loadError": "加载合规规则失败。",
+      "emptyTitle": "暂无合规规则",
+      "emptyDesc": "配置合规规则后将在此显示。",
+      "frameworkFallback": "框架 {{num}}",
+      "years": "{{count}} 年"
+    },
+    "industry": {
+      "loadError": "加载行业画像失败。",
+      "emptyTitle": "暂无行业画像",
+      "emptyDesc": "配置行业风险画像后将在此显示。",
+      "industryFallback": "行业 {{num}}",
+      "premiumMultiplier": "{{factor}}倍保费"
+    },
+    "jurisdiction": {
+      "loadError": "加载管辖区规则失败。",
+      "emptyTitle": "暂无管辖区规则",
+      "emptyDesc": "配置司法管辖区合规规则后将在此显示。",
+      "territoryFallback": "区域 {{num}}",
+      "unknownFramework": "未知"
+    },
+    "fields": {
+      "target_industries": "目标行业",
+      "revenue_range": "营收范围",
+      "employee_range": "员工规模范围",
+      "sic_codes": "SIC 代码",
+      "min_security_score": "最低安全评分",
+      "required_controls": "必备安全控制",
+      "preferred_controls": "推荐安全控制",
+      "max_prior_incidents": "最大既往事件数",
+      "exclusions": "除外责任",
+      "subjectivities": "承保前提条件",
+      "common_costs": "常见费用项",
+      "red_flags": "风险预警信号",
+      "common_patterns": "常见模式",
+      "recovery_rate": "追偿率",
+      "notification_deadlines": "报案/通知时限",
+      "requirement": "合规要求",
+      "key_provisions": "核心条款",
+      "penalties": "处罚措施",
+      "data_retention": "数据留存期限",
+      "right_to_explanation": "解释权",
+      "regulatory_frameworks": "监管框架",
+      "key_risks": "核心风险",
+      "typical_claim_types": "典型理赔类型",
+      "avg_breach_cost_per_record": "单条记录平均泄露成本",
+      "regulatory_fine_exposure": "监管罚款敞口",
+      "requirements": "合规要求",
+      "notification_deadline": "通知时限",
+      "key_regulations": "主要法规"
+    }
+  },
+  "products": {
+    "title": "产品管理",
+    "subtitle": "配置、版本管理与发布保险产品",
+    "createProduct": "创建产品",
+    "filters": {
+      "all": "全部",
+      "active": "已生效",
+      "draft": "草稿",
+      "retired": "已停用",
+      "sunset": "即将下线"
+    },
+    "statuses": {
+      "active": "已生效",
+      "draft": "草稿",
+      "retired": "已停用",
+      "sunset": "即将下线"
+    },
+    "lobs": {
+      "cyber": "网络安全",
+      "tech_eo": "科技职业责任险（Tech E&O）",
+      "mpl": "医疗职业责任险（MPL）"
+    },
+    "empty": {
+      "title": "未找到产品",
+      "subtitle": "创建您的第一个保险产品以开始使用"
+    },
+    "card": {
+      "coveragesCount": "{{count}} 项保障责任"
+    },
+    "toasts": {
+      "saved": "产品已保存",
+      "saveFailed": "保存产品失败",
+      "published": "产品已发布 — 现已生效",
+      "publishFailed": "发布失败",
+      "versionCreated": "新版本已创建",
+      "versionFailed": "创建版本失败",
+      "created": "产品已创建",
+      "createFailed": "创建产品失败"
+    },
+    "detail": {
+      "coveragesCount": "{{count}} 项保障责任",
+      "saving": "保存中…",
+      "saveDraft": "保存草稿",
+      "newVersion": "创建新版本",
+      "publish": "发布"
+    },
+    "tabs": {
+      "overview": "概览",
+      "coverages": "保障责任",
+      "rating": "费率因子",
+      "appetite": "承保偏好规则",
+      "authority": "核保授权",
+      "performance": "经营表现",
+      "history": "版本历史"
+    },
+    "overview": {
+      "productName": "产品名称",
+      "productLine": "险种条线",
+      "description": "产品描述",
+      "version": "版本号",
+      "effectiveDate": "生效日期",
+      "expirationDate": "到期日期",
+      "territories": "适用地区",
+      "requiredForms": "必备条款单证",
+      "addTerritory": "添加",
+      "territoryPlaceholder": "CN"
+    },
+    "coverages": {
+      "title": "保障责任项",
+      "add": "添加保障责任",
+      "newCoverageName": "新增保障责任",
+      "dragToReorder": "拖动以调整顺序",
+      "defaultLimit": "默认赔偿限额",
+      "maxLimit": "最高赔偿限额",
+      "defaultDeductible": "默认免赔额",
+      "optionalCoverage": "可选附加责任",
+      "optional": "可选",
+      "done": "完成",
+      "remove": "移除",
+      "maxLabel": "上限: {{amount}}",
+      "deductibleLabel": "免赔额: {{amount}}"
+    },
+    "rating": {
+      "baseRate": "基准费率",
+      "baseRateDesc": "与下方费率因子表相乘以计算最终保费",
+      "addRow": "添加行",
+      "addTable": "添加因子表",
+      "newFactorDesc": "新费率因子",
+      "colKey": "键名",
+      "colMultiplier": "乘数",
+      "colDescription": "说明",
+      "clickToEdit": "点击编辑"
+    },
+    "appetite": {
+      "title": "承保偏好规则",
+      "subtitle": "定义符合本产品承保条件的投保申请规则",
+      "addRule": "添加规则",
+      "newRuleName": "新规则",
+      "field": "字段",
+      "fieldPlaceholder": "例如 annual_revenue",
+      "operator": "运算符",
+      "value": "值",
+      "descPlaceholder": "规则说明…",
+      "operators": {
+        "in": "属于",
+        "not_in": "不属于",
+        "gte": "≥",
+        "lte": "≤",
+        "between": "介于",
+        "eq": "="
+      }
+    },
+    "authority": {
+      "title": "核保授权额度",
+      "subtitle": "定义自动承保阈值与升级审批触发条件",
+      "maxAutoBindPremium": "自动承保最高保费",
+      "maxAutoBindPremiumDesc": "无需人工审核即可自动承保的最高保费",
+      "maxAutoBindLimit": "自动承保最高赔偿限额",
+      "maxAutoBindLimitDesc": "允许自动承保的最高赔偿限额",
+      "seniorReviewAbove": "资深核保人复核阈值",
+      "seniorReviewAboveDesc": "需要资深核保人批准的保费阈值",
+      "cuoReviewAbove": "首席核保官（CUO）复核阈值",
+      "cuoReviewAboveDesc": "需要首席核保官（CUO）签批的保费阈值"
+    },
+    "performance": {
+      "loading": "正在加载经营表现数据…",
+      "policiesInForce": "有效保单数",
+      "gwp": "总签单保费（GWP）",
+      "lossRatio": "赔付率",
+      "bindRate": "承保转化率",
+      "premiumTrend": "保费趋势",
+      "premium": "保费",
+      "submissionPipeline": "投保申请漏斗",
+      "bound": "已承保",
+      "declined": "已拒保",
+      "pending": "处理中",
+      "totalSubmissions": "投保申请总数",
+      "avgPremium": "平均保费",
+      "policiesBound": "已承保保单数"
+    },
+    "history": {
+      "title": "版本历史",
+      "empty": "暂无版本历史。发布产品后将自动创建首个快照。",
+      "current": "（当前版本）",
+      "inProgress": "编辑中"
+    },
+    "create": {
+      "title": "创建新产品",
+      "productName": "产品名称",
+      "namePlaceholder": "例如 网络安全责任险",
+      "productLine": "险种条线",
+      "description": "产品描述",
+      "descPlaceholder": "描述产品保障责任与目标市场…",
+      "cancel": "取消",
+      "creating": "创建中…",
+      "submit": "创建产品"
+    }
+  },
+  "renewals": {
+    "title": "续保工作流",
+    "subtitle": "临近到期保单 — 识别、报价与续保处理",
+    "running": "运行中…",
+    "runScheduler": "运行调度器",
+    "schedulerCompleted": "调度器已完成 — {{stats}}",
+    "kpi": {
+      "totalCandidates": "待续保总数",
+      "premiumAtRisk": "待续保保费 {{amount}}",
+      "within30Days": "30 天内到期",
+      "urgentAttention": "需紧急处理",
+      "within60Days": "60 天内到期",
+      "actionNeeded": "需要处理",
+      "within90Days": "90 天内到期",
+      "planningWindow": "规划窗口"
+    },
+    "tabs": {
+      "upcoming": "即将到期",
+      "queue": "续保队列"
+    },
+    "filters": {
+      "all": "全部",
+      "days30": "≤30 天",
+      "days60": "≤60 天",
+      "days90": "≤90 天"
+    },
+    "urgency": {
+      "expired": "已到期",
+      "expiredUpper": "已到期",
+      "lte30": "≤30 天",
+      "lte60": "≤60 天",
+      "lte90": "≤90 天",
+      "days": "剩余 {{days}} 天",
+      "daysUnit": "天"
+    },
+    "columns": {
+      "policyNumber": "保单号",
+      "policyholder": "投保人",
+      "expiration": "到期日",
+      "countdown": "倒计时",
+      "urgency": "紧急程度",
+      "currentPremium": "当前保费",
+      "projectedRenewal": "预计续保保费",
+      "action": "操作"
+    },
+    "actions": {
+      "processing": "处理中…",
+      "processRenewal": "处理续保",
+      "generating": "生成中…",
+      "generateTerms": "生成续保条件"
+    },
+    "empty": {
+      "upcoming": "该时间窗口内暂无待续保保单",
+      "queueTitle": "续保队列中暂无项目。",
+      "queueHint": "点击“运行调度器”扫描即将到期的保单。"
+    },
+    "queue": {
+      "premium": "保费: {{amount}}",
+      "aiGeneratedTerms": "AI 生成续保条件",
+      "badges": {
+        "critical": "紧急",
+        "warning": "警告",
+        "soon": "临近",
+        "normal": "正常"
+      },
+      "statuses": {
+        "pending": "待处理",
+        "quoted": "已报价",
+        "renewed": "已续保"
+      }
+    }
+  }
+}
