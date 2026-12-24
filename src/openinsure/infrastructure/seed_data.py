@@ -43,6 +43,16 @@ SAMPLE_PRODUCTS = [
         "name": "Cyber Liability — Small & Medium Business",
         "line_of_business": "cyber",
         "description": "Comprehensive cyber insurance for businesses with revenue under $50M",
+        "translations": {
+            "ja": {
+                "name": "サイバー賠償責任保険（中小企業向け）",
+                "description": "年商5,000万ドル未満の中小企業向け包括的サイバー保険",
+            },
+            "zh-CN": {
+                "name": "中小企业网络安全责任险",
+                "description": "面向年营收 5,000 万美元以下中小企业的综合网络安全保险",
+            },
+        },
         "status": "active",
         "version": 1,
         "coverages": [
@@ -89,6 +99,16 @@ SAMPLE_PRODUCTS = [
         "name": "Professional Indemnity",
         "line_of_business": "professional_indemnity",
         "description": "Professional liability coverage for service firms",
+        "translations": {
+            "ja": {
+                "name": "専門職業人賠償責任保険",
+                "description": "専門サービス事業者向けの職業賠償責任保険",
+            },
+            "zh-CN": {
+                "name": "职业责任保险",
+                "description": "面向专业服务机构的职业责任保障",
+            },
+        },
         "status": "active",
         "version": 1,
         "coverages": [
@@ -115,6 +135,16 @@ SAMPLE_PRODUCTS = [
         "name": "Directors & Officers",
         "line_of_business": "directors_officers",
         "description": "D&O liability coverage for corporate boards",
+        "translations": {
+            "ja": {
+                "name": "会社役員賠償責任保険（D&O）",
+                "description": "企業役員・取締役会向けのD&O賠償責任保険",
+            },
+            "zh-CN": {
+                "name": "董监高责任险（D&O）",
+                "description": "面向企业董事及高级管理人员的责任保障",
+            },
+        },
         "status": "active",
         "version": 1,
         "coverages": [
@@ -143,6 +173,16 @@ SAMPLE_PRODUCTS = [
         "name": "Technology Errors & Omissions",
         "line_of_business": "tech_eo",
         "description": "E&O coverage for technology companies",
+        "translations": {
+            "ja": {
+                "name": "テクノロジーE&O保険",
+                "description": "テクノロジー企業向けの専門業務過失賠償責任保険",
+            },
+            "zh-CN": {
+                "name": "科技职业责任险（Tech E&O）",
+                "description": "面向科技企业的错误与遗漏责任保障",
+            },
+        },
         "status": "draft",
         "version": 1,
         "coverages": [

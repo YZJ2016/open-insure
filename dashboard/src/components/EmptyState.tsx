@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface EmptyStateProps {
   icon: React.ComponentType<{ size?: number; className?: string }>;
@@ -11,6 +12,7 @@ interface EmptyStateProps {
 }
 
 export default function EmptyState({ icon: Icon, title, description, action, secondaryAction, tips }: EmptyStateProps) {
+  const { t } = useTranslation('common');
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
       {/* Decorative illustration */}
@@ -29,7 +31,7 @@ export default function EmptyState({ icon: Icon, title, description, action, sec
       )}
       {tips && tips.length > 0 && (
         <div className="mt-[var(--spacing-md)] max-w-sm rounded-[var(--radius-default)] bg-indigo-50/50 border border-indigo-100 p-[var(--spacing-md)] text-left">
-          <p className="text-xs font-semibold text-indigo-600 mb-2">💡 Getting Started</p>
+          <p className="text-xs font-semibold text-indigo-600 mb-2">💡 {t('states.gettingStarted')}</p>
           <ul className="space-y-1.5">
             {tips.map((tip, i) => (
               <li key={i} className="flex items-start gap-2 text-xs text-indigo-700/80">

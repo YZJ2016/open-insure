@@ -4,6 +4,15 @@
 regulatory_requirements:
   version: 1
   last_updated: "2025-01-01"
+  title: "US Regulatory Requirements for Cyber Insurance"
+  description: "State-by-state rate and form filing requirements for CYBER-SMB-001"
+  translations:
+    ja:
+      title: "米国サイバー保険規制要件"
+      description: "CYBER-SMB-001 に適用される州別の料率・約款届出要件"
+    zh-CN:
+      title: "美国网络安全保险监管要求"
+      description: "适用于 CYBER-SMB-001 的各州费率与条款报备要求"
 
   # ----------------------------------------------------------------
   # State-by-state filing requirements (key states)

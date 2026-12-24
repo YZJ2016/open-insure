@@ -1,0 +1,37 @@
+{
+  "title": "ダッシュボード",
+  "subtitle": "保険業務のリアルタイム概況",
+  "kpis": {
+    "totalSubmissions": "引受申込総数",
+    "activePolicies": "有効保険証券数",
+    "openClaims": "未解決の保険金請求",
+    "pendingDecisions": "承認待ち判断",
+    "approvalRate": "承認率",
+    "avgProcessingTime": "平均処理時間",
+    "escalationRate": "エスカレーション率",
+    "vsLastMonth": "前月比",
+    "awaitingHumanReview": "人によるレビュー待ち",
+    "thirtyDayAverage": "過去30日平均",
+    "vsManual72h": "手動処理比: 72時間",
+    "targetUnder15": "目標: 15%未満"
+  },
+  "agentDecisionsToday": {
+    "title": "本日のAIエージェント判断数",
+    "subtitle": "AIエージェント別の自動判断件数",
+    "live": "リアルタイム",
+    "decisionsTooltip": "{{count}} 件の判断",
+    "empty": "エージェントの稼働データはまだありません"
+  },
+  "agentStatus": {
+    "title": "エージェント稼働状況",
+    "subtitle": "AIエージェントのリアルタイムヘルス",
+    "activeCount": "{{count}} 件稼働中",
+    "todayCount": "本日 {{count}} 件",
+    "empty": "処理実行後にエージェント状況が表示されます"
+  },
+  "recentActivity": {
+    "title": "最近のアクティビティ",
+    "subtitle": "最新の業務操作およびAI判断履歴",
+    "empty": "引受申込や保険金請求が処理されると履歴が表示されます"
+  }
+}

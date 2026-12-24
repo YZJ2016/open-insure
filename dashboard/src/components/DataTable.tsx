@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useCallback, useRef } from 'react';
 import { ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { TableSkeleton } from './Skeleton';
 
 export interface Column<T> {
@@ -23,7 +24,9 @@ interface Props<T> {
   expandedRowRender?: (row: T) => React.ReactNode;
 }
 
-function DataTable<T>({ columns, data, onRowClick, keyExtractor, emptyMessage = 'No data available', isLoading, expandedRowKey, expandedRowRender }: Props<T>) {
+function DataTable<T>({ columns, data, onRowClick, keyExtractor, emptyMessage, isLoading, expandedRowKey, expandedRowRender }: Props<T>) {
+  const { t } = useTranslation('common');
+  const resolvedEmptyMessage = emptyMessage ?? t('states.noData');
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const tbodyRef = useRef<HTMLTableSectionElement>(null);
@@ -98,8 +101,8 @@ function DataTable<T>({ columns, data, onRowClick, keyExtractor, emptyMessage = 
             <line x1="9" y1="15" x2="15" y2="15" />
           </svg>
         </div>
-        <p className="text-sm font-semibold text-slate-700">{emptyMessage}</p>
-        <p className="mt-1.5 text-xs text-slate-400">Try adjusting your filters or search criteria, or create a new record to get started.</p>
+        <p className="text-sm font-semibold text-slate-700">{resolvedEmptyMessage}</p>
+        <p className="mt-1.5 text-xs text-slate-400">{t('states.emptyHint')}</p>
       </div>
     );
   }

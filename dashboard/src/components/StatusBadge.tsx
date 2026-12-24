@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 type Variant =
   | 'blue' | 'yellow' | 'orange' | 'green' | 'purple' | 'red' | 'gray'
@@ -25,10 +26,15 @@ interface Props {
 }
 
 const StatusBadge: React.FC<Props> = ({ label, variant, className = '', size = 'md', showDot = true }) => {
+  const { t, i18n } = useTranslation('common');
   const s = styles[variant] ?? styles.gray;
-  const displayLabel = label
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+  const slug = label.trim().toLowerCase().replace(/\s+/g, '_');
+  const statusKey = `statuses.${slug}`;
+  const displayLabel = i18n.exists(statusKey, { ns: 'common' })
+    ? t(statusKey as never)
+    : label
+        .replace(/_/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full font-medium ${s.badge} ${

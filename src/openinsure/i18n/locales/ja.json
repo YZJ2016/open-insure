@@ -21,5 +21,45 @@
     "UQ_policies_active_insured_product": "この契約者および商品にはすでに有効な保険証券が存在します",
     "UQ_billing_policy": "この保険証券にはすでに請求アカウントが存在します",
     "UQ_renewal_active": "この保険証券にはすでに進行中の更改手続きが存在します"
+  },
+  "documents": {
+    "unknown_insured": "不明",
+    "as_requested": "ご指定の通り",
+    "declaration": {
+      "title": "保険証券明細表 — {policy_number}",
+      "heading_named_insured": "記名被保険者",
+      "content_named_insured": "本保険証券は {insured} に対して発行されます。",
+      "heading_policy_period": "保険期間",
+      "content_policy_period": "本保険証券の保険期間は {effective} から {expiration} まで（被保険者所在地の標準時午前0時1分開始）です。",
+      "heading_coverage_summary": "補償概要",
+      "content_coverage_summary": "本保険証券の約款・条件および免責事由に従い、以下の {lob} 補償が提供されます。",
+      "heading_premium": "保険料",
+      "content_premium": "年間合計保険料: {premium}",
+      "heading_endorsements": "裏書（特約）",
+      "content_endorsements": "本保険証券には以下の裏書が付帯されています。",
+      "summary": "{insured} 宛てに発行された {lob} 保険証券 {policy_number} の明細表です（保険期間: {effective}〜{expiration}、合計保険料: {premium}）。"
+    },
+    "certificate": {
+      "title": "付保証明書（COI） — {policy_number}",
+      "heading_holder": "証明書所持人",
+      "content_holder": "本証明書は情報提供のみを目的として発行されるものであり、証明書所持人に何らの権利を付与するものではありません。",
+      "heading_insured": "被保険者",
+      "content_insured": "記名被保険者: {insured}",
+      "heading_coverages": "補償内容",
+      "content_coverages": "上記の記名被保険者に対し、{lob} 保険種目について以下の保険証券が発行されていることを証明します。",
+      "heading_cancellation": "解約通知",
+      "content_cancellation": "上記の保険証券が満期日前に解約される場合、保険証券の条項に従って通知が行われます。",
+      "summary": "{insured} の保険証券 {policy_number}（{lob}、期間: {effective}〜{expiration}）の付保証明書です。"
+    },
+    "schedule": {
+      "title": "補償一覧表 — {policy_number}",
+      "heading_coverages": "補償明細",
+      "content_coverages": "以下は {insured} に発行された {lob} 保険証券 {policy_number} に基づくすべての補償内容の明細です。",
+      "heading_aggregate_limits": "総支払限度額",
+      "content_aggregate_limits": "全補償合計の総支払限度額: {total_limit}",
+      "heading_territory": "補償地域および管轄",
+      "content_territory": "補償地域: 全世界。訴訟管轄は米国またはカナダとします。",
+      "summary": "{insured} に発行された保険証券 {policy_number} の補償一覧表です（補償項目数: {count}、総支払限度額: {total_limit}）。"
+    }
   }
 }

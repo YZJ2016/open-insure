@@ -21,5 +21,45 @@
     "UQ_policies_active_insured_product": "Active policy already exists for this insured and product",
     "UQ_billing_policy": "A billing account already exists for this policy",
     "UQ_renewal_active": "An active renewal already exists for this policy"
+  },
+  "documents": {
+    "unknown_insured": "Unknown",
+    "as_requested": "As requested",
+    "declaration": {
+      "title": "Declarations Page — {policy_number}",
+      "heading_named_insured": "Named Insured",
+      "content_named_insured": "This policy is issued to {insured}.",
+      "heading_policy_period": "Policy Period",
+      "content_policy_period": "This policy is effective from {effective} to {expiration}, 12:01 AM standard time at the insured's address.",
+      "heading_coverage_summary": "Coverage Summary",
+      "content_coverage_summary": "The following {lob} coverages are provided subject to the terms, conditions, and exclusions of this policy.",
+      "heading_premium": "Premium",
+      "content_premium": "Total annual premium: {premium}",
+      "heading_endorsements": "Endorsements",
+      "content_endorsements": "The following endorsements are attached to this policy.",
+      "summary": "Declarations page for {lob} policy {policy_number} issued to {insured}, effective {effective} to {expiration}, with total premium of {premium}."
+    },
+    "certificate": {
+      "title": "Certificate of Insurance — {policy_number}",
+      "heading_holder": "Certificate Holder",
+      "content_holder": "This certificate is issued as a matter of information only and confers no rights upon the certificate holder.",
+      "heading_insured": "Insured",
+      "content_insured": "Named insured: {insured}",
+      "heading_coverages": "Coverages",
+      "content_coverages": "This is to certify that the policies of insurance listed below have been issued to the insured named above for the {lob} line of business.",
+      "heading_cancellation": "Cancellation",
+      "content_cancellation": "Should any of the above described policies be cancelled before the expiration date thereof, notice will be delivered in accordance with the policy provisions.",
+      "summary": "Certificate of Insurance for {insured}, policy {policy_number}, covering {lob} from {effective} to {expiration}."
+    },
+    "schedule": {
+      "title": "Coverage Schedule — {policy_number}",
+      "heading_coverages": "Schedule of Coverages",
+      "content_coverages": "The following schedule details all coverages provided under {lob} policy {policy_number} issued to {insured}.",
+      "heading_aggregate_limits": "Aggregate Limits",
+      "content_aggregate_limits": "Total aggregate limit across all coverages: {total_limit}",
+      "heading_territory": "Territory & Jurisdiction",
+      "content_territory": "Coverage territory: Worldwide. Suits must be brought within the United States or Canada.",
+      "summary": "Coverage schedule for policy {policy_number} issued to {insured}, with {count} coverages and total aggregate limit of {total_limit}."
+    }
   }
 }

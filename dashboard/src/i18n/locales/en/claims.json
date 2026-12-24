@@ -1,0 +1,47 @@
+{
+  "title": "Claims",
+  "fileClaim": "File Claim",
+  "searchPlaceholder": "Search claim #, policy #…",
+  "searchAria": "Search claims",
+  "filterStatusAria": "Filter by status",
+  "filterSeverityAria": "Filter by severity",
+  "allStatuses": "All Statuses",
+  "allSeverities": "All Severities",
+  "count": "{{count}} claims",
+  "shownSuffix": " ({{shown}} shown)",
+  "selectedCount": "Selected ({{count}})",
+  "export": "Export",
+  "clear": "Clear",
+  "unassigned": "Unassigned",
+  "showingRange": "Showing {{from}}–{{to}} of {{total}}",
+  "pageOf": "Page {{current}} of {{total}}",
+  "previous": "Previous",
+  "next": "Next",
+  "columns": {
+    "claimNumber": "Claim Number",
+    "policy": "Policy",
+    "type": "Type",
+    "status": "Status",
+    "lossDate": "Loss Date",
+    "severity": "Severity",
+    "reserved": "Reserved",
+    "totalIncurred": "Total Incurred",
+    "assignedTo": "Assigned To",
+    "actions": "Actions"
+  },
+  "actions": {
+    "process": "Process",
+    "setReserve": "Set Reserve",
+    "close": "Close",
+    "view": "View"
+  },
+  "toasts": {
+    "reserveSet": "Reserve set: {{amount}}",
+    "reserveUpdated": "Reserve updated successfully!",
+    "closed": "Claim closed successfully!",
+    "processedWithOutcome": "Claim processed — outcome: {{outcome}}",
+    "processed": "Claim processed successfully!",
+    "actionCompleted": "{{action}} completed successfully!",
+    "failed": "Failed to {{action}} claim: {{msg}}"
+  }
+}

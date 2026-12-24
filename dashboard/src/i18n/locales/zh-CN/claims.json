@@ -1,0 +1,47 @@
+{
+  "title": "理赔管理",
+  "fileClaim": "新建报案",
+  "searchPlaceholder": "搜索理赔号、保单号…",
+  "searchAria": "搜索理赔案件",
+  "filterStatusAria": "按状态筛选",
+  "filterSeverityAria": "按严重程度筛选",
+  "allStatuses": "全部状态",
+  "allSeverities": "全部严重程度",
+  "count": "共 {{count}} 件赔案",
+  "shownSuffix": "（当前显示 {{shown}} 件）",
+  "selectedCount": "已选 {{count}} 项",
+  "export": "导出",
+  "clear": "清空",
+  "unassigned": "未分配",
+  "showingRange": "显示第 {{from}}–{{to}} 条，共 {{total}} 条",
+  "pageOf": "第 {{current}} / {{total}} 页",
+  "previous": "上一页",
+  "next": "下一页",
+  "columns": {
+    "claimNumber": "理赔号",
+    "policy": "保单号",
+    "type": "险种",
+    "status": "状态",
+    "lossDate": "出险日期",
+    "severity": "严重程度",
+    "reserved": "准备金",
+    "totalIncurred": "累计赔款",
+    "assignedTo": "负责人",
+    "actions": "操作"
+  },
+  "actions": {
+    "process": "AI 处理",
+    "setReserve": "立备金",
+    "close": "结案",
+    "view": "查看"
+  },
+  "toasts": {
+    "reserveSet": "准备金已设置：{{amount}}",
+    "reserveUpdated": "准备金更新成功！",
+    "closed": "赔案已结案！",
+    "processedWithOutcome": "理赔处理完成 — 结果：{{outcome}}",
+    "processed": "理赔处理成功！",
+    "actionCompleted": "{{action}} 执行成功！",
+    "failed": "理赔 {{action}} 失败：{{msg}}"
+  }
+}

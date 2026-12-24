@@ -7,18 +7,30 @@ import enNav from './locales/en/nav.json';
 import enAuth from './locales/en/auth.json';
 import enLob from './locales/en/lob.json';
 import enErrors from './locales/en/errors.json';
+import enDashboard from './locales/en/dashboard.json';
+import enSubmissions from './locales/en/submissions.json';
+import enPolicies from './locales/en/policies.json';
+import enClaims from './locales/en/claims.json';
 
 import jaCommon from './locales/ja/common.json';
 import jaNav from './locales/ja/nav.json';
 import jaAuth from './locales/ja/auth.json';
 import jaLob from './locales/ja/lob.json';
 import jaErrors from './locales/ja/errors.json';
+import jaDashboard from './locales/ja/dashboard.json';
+import jaSubmissions from './locales/ja/submissions.json';
+import jaPolicies from './locales/ja/policies.json';
+import jaClaims from './locales/ja/claims.json';
 
 import zhCommon from './locales/zh-CN/common.json';
 import zhNav from './locales/zh-CN/nav.json';
 import zhAuth from './locales/zh-CN/auth.json';
 import zhLob from './locales/zh-CN/lob.json';
 import zhErrors from './locales/zh-CN/errors.json';
+import zhDashboard from './locales/zh-CN/dashboard.json';
+import zhSubmissions from './locales/zh-CN/submissions.json';
+import zhPolicies from './locales/zh-CN/policies.json';
+import zhClaims from './locales/zh-CN/claims.json';
 
 export const LANGUAGE_STORAGE_KEY = 'openinsure_lang';
 
@@ -44,6 +56,10 @@ export const resources = {
     auth: enAuth,
     lob: enLob,
     errors: enErrors,
+    dashboard: enDashboard,
+    submissions: enSubmissions,
+    policies: enPolicies,
+    claims: enClaims,
   },
   ja: {
     common: jaCommon,
@@ -51,6 +67,10 @@ export const resources = {
     auth: jaAuth,
     lob: jaLob,
     errors: jaErrors,
+    dashboard: jaDashboard,
+    submissions: jaSubmissions,
+    policies: jaPolicies,
+    claims: jaClaims,
   },
   'zh-CN': {
     common: zhCommon,
@@ -58,6 +78,10 @@ export const resources = {
     auth: zhAuth,
     lob: zhLob,
     errors: zhErrors,
+    dashboard: zhDashboard,
+    submissions: zhSubmissions,
+    policies: zhPolicies,
+    claims: zhClaims,
   },
 } as const;
 
@@ -96,7 +120,17 @@ i18n
     fallbackLng: 'en',
     supportedLngs: ['en', 'ja', 'zh-CN'],
     defaultNS: 'common',
-    ns: ['common', 'nav', 'auth', 'lob', 'errors'],
+    ns: [
+      'common',
+      'nav',
+      'auth',
+      'lob',
+      'errors',
+      'dashboard',
+      'submissions',
+      'policies',
+      'claims',
+    ],
     interpolation: {
       escapeValue: false, // React already escapes values
     },

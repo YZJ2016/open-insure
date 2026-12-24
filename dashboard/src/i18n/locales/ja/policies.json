@@ -1,0 +1,35 @@
+{
+  "title": "保険証券",
+  "newPolicy": "新規保険証券",
+  "searchPlaceholder": "証券番号・契約者名で検索…",
+  "allStatuses": "すべてのステータス",
+  "count": "{{count}} 件の保険証券",
+  "selectedCount": "{{count}} 件選択中",
+  "export": "エクスポート",
+  "clear": "クリア",
+  "showingRange": "{{total}} 件中 {{from}}–{{to}} 件を表示",
+  "pageOf": "{{current}} / {{total}} ページ",
+  "previous": "前へ",
+  "next": "次へ",
+  "columns": {
+    "policyNumber": "証券番号",
+    "insured": "契約者",
+    "lob": "保険種目",
+    "status": "ステータス",
+    "effective": "効力発生日",
+    "expiration": "満期日",
+    "premium": "保険料",
+    "actions": "操作"
+  },
+  "actions": {
+    "view": "詳細",
+    "renew": "更改",
+    "endorse": "裏書"
+  },
+  "messages": {
+    "endorsementComingSoon": "裏書（異動）機能は現在開発中です。",
+    "renewalWithPremium": "更改条件を作成しました！新保険料: {{premium}}",
+    "renewalSuccess": "更改条件が正常に作成されました。",
+    "renewalFailed": "更改条件の作成に失敗しました: {{msg}}"
+  }
+}

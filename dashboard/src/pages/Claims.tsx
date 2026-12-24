@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { Plus, Play, Eye, Loader2, DollarSign, XCircle, Search, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import DataTable, { type Column } from '../components/DataTable';
 import StatusBadge from '../components/StatusBadge';
@@ -10,6 +11,9 @@ import { useToast } from '../components/useToast';
 import { getClaimsPaginated, type PaginatedClaims } from '../api/claims';
 import client from '../api/client';
 import type { Claim, ClaimStatus, ClaimSeverity } from '../types';
+import { formatDate } from '../utils/formatDate';
+import { formatCurrency } from '../utils/formatCurrency';
+import { lobShortName } from '../utils/lobLabels';
 
 const statusVariant: Record<ClaimStatus, 'blue' | 'yellow' | 'orange' | 'green' | 'red' | 'purple' | 'cyan'> = {
   reported: 'cyan',
@@ -28,11 +32,11 @@ const severityVariant: Record<ClaimSeverity, 'gray' | 'yellow' | 'orange' | 'red
   critical: 'red',
 };
 
-const money = (n: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+const money = (n: number) => formatCurrency(n, 'USD');
 
 const Claims: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation(['claims', 'common']);
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [severityFilter, setSeverityFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -71,23 +75,33 @@ const Claims: React.FC = () => {
       await refetch();
       if (action === 'set-reserve') {
         const reserve = data?.total_reserved;
-        addToast('success', reserve != null ? `Reserve set: ${money(Number(reserve))}` : 'Reserve updated successfully!');
+        addToast(
+          'success',
+          reserve != null
+            ? t('claims:toasts.reserveSet', { amount: money(Number(reserve)) })
+            : t('claims:toasts.reserveUpdated'),
+        );
       } else if (action === 'close') {
-        addToast('success', 'Claim closed successfully!');
+        addToast('success', t('claims:toasts.closed'));
       } else if (action === 'process') {
         const outcome = data?.outcome ?? '';
-        addToast('success', outcome ? `Claim processed — outcome: ${outcome}` : 'Claim processed successfully!');
+        addToast(
+          'success',
+          outcome
+            ? t('claims:toasts.processedWithOutcome', { outcome })
+            : t('claims:toasts.processed'),
+        );
       } else {
-        addToast('success', `${action} completed successfully!`);
+        addToast('success', t('claims:toasts.actionCompleted', { action }));
       }
     } catch (err: unknown) {
       const msg = (err as { response?: { data?: { detail?: string } }; message?: string })?.response?.data?.detail
         ?? (err as { message?: string })?.message ?? 'Unknown error';
-      addToast('error', `Failed to ${action} claim: ${msg}`);
+      addToast('error', t('claims:toasts.failed', { action, msg }));
     } finally {
       setActionLoading(null);
     }
-  }, [refetch, addToast]);
+  }, [refetch, addToast, t]);
 
   const filtered = useMemo(() => {
     let list = claims;
@@ -150,16 +164,16 @@ const Claims: React.FC = () => {
         <input type="checkbox" checked={selectedIds.has(r.id)} onChange={() => toggleSelect(r.id)} onClick={(e) => e.stopPropagation()} className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
       ),
     },
-    { key: 'number', header: 'Claim Number',render: (r) => <span className="font-mono text-xs">{r.claim_number}</span>, sortable: true, sortValue: (r) => r.claim_number },
-    { key: 'policy', header: 'Policy', render: (r) => <span className="font-mono text-xs">{r.policy_number || '—'}</span>, className: 'hidden md:table-cell' },
-    { key: 'lob', header: 'Type', render: (r) => <span className="text-sm text-slate-600">{r.lob?.replace(/_/g, ' ') || '—'}</span>, className: 'hidden md:table-cell' },
-    { key: 'status', header: 'Status', render: (r) => <StatusBadge label={r.status} variant={statusVariant[r.status] || 'gray'} /> },
-    { key: 'loss_date', header: 'Loss Date', render: (r) => r.loss_date ? new Date(r.loss_date).toLocaleDateString() : '—', sortable: true, sortValue: (r) => r.loss_date, className: 'hidden lg:table-cell' },
-    { key: 'severity', header: 'Severity', render: (r) => <StatusBadge label={r.severity} variant={severityVariant[r.severity] || 'gray'} />, className: 'hidden lg:table-cell' },
-    { key: 'reserved', header: 'Reserved', render: (r) => <span className={r.total_reserved > 0 ? 'font-medium text-slate-900' : 'text-slate-400'}>{money(r.total_reserved)}</span>, sortable: true, sortValue: (r) => r.total_reserved },
-    { key: 'incurred', header: 'Total Incurred', render: (r) => money(r.total_incurred), sortable: true, sortValue: (r) => r.total_incurred, className: 'hidden lg:table-cell' },
-    { key: 'assigned', header: 'Assigned To', render: (r) => r.assigned_to || <span className="text-slate-300">Unassigned</span>, className: 'hidden lg:table-cell' },
-    { key: 'actions', header: 'Actions', render: (r) => {
+    { key: 'number', header: t('claims:columns.claimNumber'), render: (r) => <span className="font-mono text-xs">{r.claim_number}</span>, sortable: true, sortValue: (r) => r.claim_number },
+    { key: 'policy', header: t('claims:columns.policy'), render: (r) => <span className="font-mono text-xs">{r.policy_number || '—'}</span>, className: 'hidden md:table-cell' },
+    { key: 'lob', header: t('claims:columns.type'), render: (r) => <span className="text-sm text-slate-600">{r.lob ? lobShortName(r.lob) : '—'}</span>, className: 'hidden md:table-cell' },
+    { key: 'status', header: t('claims:columns.status'), render: (r) => <StatusBadge label={r.status} variant={statusVariant[r.status] || 'gray'} /> },
+    { key: 'loss_date', header: t('claims:columns.lossDate'), render: (r) => formatDate(r.loss_date), sortable: true, sortValue: (r) => r.loss_date, className: 'hidden lg:table-cell' },
+    { key: 'severity', header: t('claims:columns.severity'), render: (r) => <StatusBadge label={r.severity} variant={severityVariant[r.severity] || 'gray'} />, className: 'hidden lg:table-cell' },
+    { key: 'reserved', header: t('claims:columns.reserved'), render: (r) => <span className={r.total_reserved > 0 ? 'font-medium text-slate-900' : 'text-slate-400'}>{money(r.total_reserved)}</span>, sortable: true, sortValue: (r) => r.total_reserved },
+    { key: 'incurred', header: t('claims:columns.totalIncurred'), render: (r) => money(r.total_incurred), sortable: true, sortValue: (r) => r.total_incurred, className: 'hidden lg:table-cell' },
+    { key: 'assigned', header: t('claims:columns.assignedTo'), render: (r) => r.assigned_to || <span className="text-slate-300">{t('claims:unassigned')}</span>, className: 'hidden lg:table-cell' },
+    { key: 'actions', header: t('claims:columns.actions'), render: (r) => {
       const loading = actionLoading?.startsWith(r.id);
       return (
         <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
@@ -171,7 +185,7 @@ const Claims: React.FC = () => {
                 className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-all"
               >
                 {actionLoading === `${r.id}-process` ? <Loader2 size={11} className="animate-spin" /> : <Play size={11} />}
-                Process
+                {t('claims:actions.process')}
               </button>
               <button
                 onClick={(e) => handleClaimAction(r.id, 'set-reserve', e)}
@@ -179,7 +193,7 @@ const Claims: React.FC = () => {
                 className="inline-flex items-center gap-1 rounded-md bg-amber-500 px-2.5 py-1 text-xs font-medium text-white hover:bg-amber-600 disabled:opacity-50 transition-all"
               >
                 {actionLoading === `${r.id}-set-reserve` ? <Loader2 size={11} className="animate-spin" /> : <DollarSign size={11} />}
-                Set Reserve
+                {t('claims:actions.setReserve')}
               </button>
             </>
           )}
@@ -191,7 +205,7 @@ const Claims: React.FC = () => {
                 className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-all"
               >
                 {actionLoading === `${r.id}-process` ? <Loader2 size={11} className="animate-spin" /> : <Play size={11} />}
-                Process
+                {t('claims:actions.process')}
               </button>
               <button
                 onClick={(e) => handleClaimAction(r.id, 'close', e)}
@@ -199,7 +213,7 @@ const Claims: React.FC = () => {
                 className="inline-flex items-center gap-1 rounded-md bg-slate-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-700 disabled:opacity-50 transition-all"
               >
                 {actionLoading === `${r.id}-close` ? <Loader2 size={11} className="animate-spin" /> : <XCircle size={11} />}
-                Close
+                {t('claims:actions.close')}
               </button>
             </>
           )}
@@ -210,7 +224,7 @@ const Claims: React.FC = () => {
               className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-all"
             >
               {actionLoading === `${r.id}-process` ? <Loader2 size={11} className="animate-spin" /> : <Play size={11} />}
-              Process
+              {t('claims:actions.process')}
             </button>
           )}
           <button
@@ -218,7 +232,7 @@ const Claims: React.FC = () => {
             className="inline-flex items-center gap-1 rounded-md border border-slate-200/60 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-all"
           >
             <Eye size={11} />
-            View
+            {t('claims:actions.view')}
           </button>
         </div>
       );
@@ -231,9 +245,9 @@ const Claims: React.FC = () => {
     <div className="space-y-4">
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Claims</h1>
+        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">{t('claims:title')}</h1>
         <Link to="/claims/new" className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-700 active:scale-[0.98] transition-all">
-          <Plus size={16} /> File Claim
+          <Plus size={16} /> {t('claims:fileClaim')}
         </Link>
       </div>
 
@@ -242,43 +256,46 @@ const Claims: React.FC = () => {
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <input
             type="text"
-            placeholder="Search claim #, policy #…"
+            placeholder={t('claims:searchPlaceholder')}
             value={searchQuery}
             onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
             className="rounded-lg border border-slate-200/60 bg-white pl-9 pr-3 py-2 text-sm text-slate-600 placeholder:text-slate-400 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 outline-none transition w-full sm:w-64"
-            aria-label="Search claims"
+            aria-label={t('claims:searchAria')}
           />
         </div>
         <select
           className="rounded-lg border border-slate-200/60 bg-white px-3 py-2 text-sm text-slate-600 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 outline-none transition"
           value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }}
-          aria-label="Filter by status"
+          aria-label={t('claims:filterStatusAria')}
         >
-          <option value="all">All Statuses</option>
+          <option value="all">{t('claims:allStatuses')}</option>
           {Object.keys(statusVariant).map((s) => (
-            <option key={s} value={s}>{s}</option>
+            <option key={s} value={s}>{t(`common:statuses.${s}` as never, { defaultValue: s })}</option>
           ))}
         </select>
         <select
           className="rounded-lg border border-slate-200/60 bg-white px-3 py-2 text-sm text-slate-600 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 outline-none transition"
           value={severityFilter}
           onChange={(e) => { setSeverityFilter(e.target.value); setCurrentPage(1); }}
-          aria-label="Filter by severity"
+          aria-label={t('claims:filterSeverityAria')}
         >
-          <option value="all">All Severities</option>
+          <option value="all">{t('claims:allSeverities')}</option>
           {Object.keys(severityVariant).map((s) => (
-            <option key={s} value={s}>{s}</option>
+            <option key={s} value={s}>{t(`common:statuses.${s}` as never, { defaultValue: s })}</option>
           ))}
         </select>
-        <span className="text-xs text-slate-400">{totalItems} claims{filtered.length !== claims.length ? ` (${filtered.length} shown)` : ''}</span>
+        <span className="text-xs text-slate-400">
+          {t('claims:count', { count: totalItems })}
+          {filtered.length !== claims.length ? t('claims:shownSuffix', { shown: filtered.length }) : ''}
+        </span>
         {selectedIds.size > 0 && (
           <div className="ml-auto flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5">
-            <span className="text-sm font-medium text-indigo-700">Selected ({selectedIds.size})</span>
+            <span className="text-sm font-medium text-indigo-700">{t('claims:selectedCount', { count: selectedIds.size })}</span>
             <button onClick={handleExportSelected} className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-700 active:scale-[0.98] transition-all">
-              <Download size={12} /> Export
+              <Download size={12} /> {t('claims:export')}
             </button>
-            <button onClick={() => setSelectedIds(new Set())} className="text-xs text-indigo-600 hover:text-indigo-800">Clear</button>
+            <button onClick={() => setSelectedIds(new Set())} className="text-xs text-indigo-600 hover:text-indigo-800">{t('claims:clear')}</button>
           </div>
         )}
       </div>
@@ -293,7 +310,7 @@ const Claims: React.FC = () => {
       {totalPages > 1 && (
         <div className="flex items-center justify-between rounded-xl border border-slate-200/60 bg-white px-4 py-3 shadow-[var(--shadow-xs)]">
           <span className="text-xs text-slate-500">
-            Showing {skip + 1}–{Math.min(skip + PAGE_SIZE_DISPLAY, totalItems)} of {totalItems}
+            {t('claims:showingRange', { from: skip + 1, to: Math.min(skip + PAGE_SIZE_DISPLAY, totalItems), total: totalItems })}
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -301,15 +318,15 @@ const Claims: React.FC = () => {
               onClick={() => setCurrentPage((p) => p - 1)}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200/60 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              <ChevronLeft size={14} /> Previous
+              <ChevronLeft size={14} /> {t('claims:previous')}
             </button>
-            <span className="text-sm text-slate-700">Page {currentPage} of {totalPages}</span>
+            <span className="text-sm text-slate-700">{t('claims:pageOf', { current: currentPage, total: totalPages })}</span>
             <button
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => p + 1)}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200/60 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              Next <ChevronRight size={14} />
+              {t('claims:next')} <ChevronRight size={14} />
             </button>
           </div>
         </div>

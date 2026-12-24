@@ -17,6 +17,8 @@ from uuid import UUID, uuid4
 import structlog
 from pydantic import BaseModel, Field
 
+from openinsure.i18n import get_locale
+
 logger = structlog.get_logger()
 
 
@@ -44,6 +46,7 @@ class DecisionRecord(BaseModel):
     fairness_metrics: dict[str, Any] = Field(default_factory=dict)
     human_oversight: dict[str, Any] = Field(default_factory=dict)
     execution_time_ms: int = 0
+    locale: str = Field(default_factory=get_locale)
     error: str | None = None
 
 

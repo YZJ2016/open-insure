@@ -1,0 +1,53 @@
+{
+  "title": "投保申请",
+  "subtitle": "管理与追踪保险投保申请",
+  "newSubmission": "新建投保申请",
+  "searchPlaceholder": "搜索投保人、申请编号…",
+  "searchAria": "搜索投保申请",
+  "filterStatusAria": "按状态筛选",
+  "filterLobAria": "按险种筛选",
+  "allStatuses": "全部状态",
+  "allLobs": "全部险种",
+  "countSummary": "共 {{total}} 条 · 当前显示 {{shown}} 条",
+  "unassigned": "未分配",
+  "noSubmissions": "暂无投保申请",
+  "showingRange": "显示第 {{from}}–{{to}} 条，共 {{total}} 条",
+  "pageOf": "第 {{current}} / {{total}} 页",
+  "previous": "上一页",
+  "next": "下一页",
+  "aiProcessing": "AI 智能体处理中…",
+  "aiProcessingHint": "此过程可能需要最多 30 秒",
+  "aiProcessingAria": "AI 智能体正在处理",
+  "columns": {
+    "id": "编号",
+    "applicant": "投保人",
+    "lob": "险种",
+    "status": "状态",
+    "riskScore": "风险评分",
+    "priority": "优先级",
+    "assignedTo": "负责人",
+    "received": "受理日期",
+    "actions": "操作"
+  },
+  "actions": {
+    "triage": "智能分流",
+    "quote": "生成报价",
+    "bind": "确认承保",
+    "view": "查看"
+  },
+  "confirmBind": {
+    "title": "确认承保",
+    "message": "确定要承保此投保申请吗？确认后将正式生成保单。",
+    "confirm": "确认承保"
+  },
+  "toasts": {
+    "triaged": "分流完成！风险评分：{{score}}",
+    "triagedWithRec": "分流完成！风险评分：{{score}}，建议：{{rec}}",
+    "quotedWithPremium": "报价完成！保费：{{premium}}",
+    "quoted": "报价生成成功！",
+    "boundWithPolicy": "承保成功！保单号：{{policyId}}",
+    "bound": "保单承保成功！",
+    "completedSlow": "{{action}} 已完成（AI 处理耗时略长）",
+    "failed": "{{action}} 失败：{{msg}}"
+  }
+}

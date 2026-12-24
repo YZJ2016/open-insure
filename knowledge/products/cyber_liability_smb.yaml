@@ -4,11 +4,25 @@ product:
   line_of_business: "cyber"
   version: 1
   description: "Comprehensive cyber insurance for businesses with revenue under $50M"
+  translations:
+    ja:
+      name: "サイバー賠償責任保険（中小企業向け）"
+      description: "年商5,000万ドル未満の中小企業向け包括的サイバー保険"
+    zh-CN:
+      name: "中小企业网络安全责任险"
+      description: "面向年营收 5,000 万美元以下中小企业的综合网络安全保险"
 
   coverages:
     - code: "BREACH-RESP"
       name: "First-Party Breach Response"
       description: "Covers costs of responding to a data breach"
+      translations:
+        ja:
+          name: "ファーストパーティ情報漏えい対応費用"
+          description: "データ侵害発生時の初動対応・フォレンジック・通知費用を補償"
+        zh-CN:
+          name: "第一方数据泄露应急响应"
+          description: "承保数据泄露事件发生后的应急处置、取证与通知费用"
       default_limit: 1000000
       min_limit: 100000
       max_limit: 5000000
@@ -18,6 +32,13 @@ product:
     - code: "THIRD-PARTY"
       name: "Third-Party Liability"
       description: "Covers claims from affected third parties"
+      translations:
+        ja:
+          name: "第三者賠償責任"
+          description: "サイバー事故により影響を受けた第三者からの損害賠償請求を補償"
+        zh-CN:
+          name: "第三方责任保障"
+          description: "承保因网络安全事件导致的第三方索赔责任"
       default_limit: 1000000
       min_limit: 250000
       max_limit: 10000000
@@ -27,6 +48,13 @@ product:
     - code: "REG-DEFENSE"
       name: "Regulatory Defense & Penalties"
       description: "Covers regulatory investigation costs and penalties where insurable"
+      translations:
+        ja:
+          name: "規制当局調査防御・制裁金"
+          description: "法的に付保可能な範囲での規制当局調査費用および課徴金を補償"
+        zh-CN:
+          name: "监管抗辩与罚款保障"
+          description: "在依法可保范围内承保监管调查抗辩费用及行政罚款"
       default_limit: 500000
       min_limit: 100000
       max_limit: 2000000
@@ -36,6 +64,13 @@ product:
     - code: "BUS-INTERRUPT"
       name: "Business Interruption"
       description: "Covers lost income during cyber incident recovery"
+      translations:
+        ja:
+          name: "事業中断（利益損失）"
+          description: "サイバーインシデント復旧期間中の逸失利益を補償"
+        zh-CN:
+          name: "营业中断损失"
+          description: "承保网络安全事件恢复期间造成的营业收入损失"
       default_limit: 500000
       min_limit: 50000
       max_limit: 2000000
@@ -45,6 +80,13 @@ product:
     - code: "RANSOMWARE"
       name: "Ransomware & Extortion"
       description: "Covers ransom payments and extortion response"
+      translations:
+        ja:
+          name: "ランサムウェア・サイバー恐喝"
+          description: "身代金支払およびサイバー恐喝対応費用を補償"
+        zh-CN:
+          name: "勒索软件与网络敲诈"
+          description: "承保勒索赎金支付及网络敲诈应急处置费用"
       default_limit: 500000
       min_limit: 100000
       max_limit: 2000000

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, Brain } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import ConfidenceBar from './ConfidenceBar';
+import { formatTimestamp } from '../utils/formatDate';
 
 interface Props {
   agent: string;
@@ -19,6 +21,7 @@ const ReasoningPanel: React.FC<Props> = ({
   timestamp,
   defaultOpen = false,
 }) => {
+  const { t } = useTranslation('common');
   const [open, setOpen] = useState(defaultOpen);
 
   return (
@@ -45,11 +48,9 @@ const ReasoningPanel: React.FC<Props> = ({
       {open && (
         <div className="border-t border-slate-100 bg-slate-50/30 px-4 py-4">
           <p className="mb-3 text-[11px] font-medium uppercase tracking-wider text-slate-400">
-            {timestamp && !isNaN(new Date(timestamp).getTime())
-              ? new Date(timestamp).toLocaleString()
-              : '—'}
+            {formatTimestamp(timestamp)}
           </p>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Reasoning Chain</h4>
+          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{t('reasoning.chain')}</h4>
           <ol className="space-y-1.5">
             {reasoning.map((step, i) => (
               <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-slate-600">

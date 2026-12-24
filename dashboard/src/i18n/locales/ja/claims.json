@@ -1,0 +1,47 @@
+{
+  "title": "保険金請求",
+  "fileClaim": "新規請求を登録",
+  "searchPlaceholder": "請求番号・証券番号で検索…",
+  "searchAria": "保険金請求を検索",
+  "filterStatusAria": "ステータスで絞り込み",
+  "filterSeverityAria": "重大度で絞り込み",
+  "allStatuses": "すべてのステータス",
+  "allSeverities": "すべての重大度",
+  "count": "{{count}} 件の請求",
+  "shownSuffix": "（{{shown}} 件表示）",
+  "selectedCount": "{{count}} 件選択中",
+  "export": "エクスポート",
+  "clear": "クリア",
+  "unassigned": "未割当",
+  "showingRange": "{{total}} 件中 {{from}}–{{to}} 件を表示",
+  "pageOf": "{{current}} / {{total}} ページ",
+  "previous": "前へ",
+  "next": "次へ",
+  "columns": {
+    "claimNumber": "請求番号",
+    "policy": "保険証券",
+    "type": "種別",
+    "status": "ステータス",
+    "lossDate": "事故発生日",
+    "severity": "重大度",
+    "reserved": "支払備金",
+    "totalIncurred": "発生損害総額",
+    "assignedTo": "担当者",
+    "actions": "操作"
+  },
+  "actions": {
+    "process": "処理実行",
+    "setReserve": "備金設定",
+    "close": "クローズ",
+    "view": "詳細"
+  },
+  "toasts": {
+    "reserveSet": "支払備金を設定しました: {{amount}}",
+    "reserveUpdated": "支払備金を更新しました。",
+    "closed": "保険金請求をクローズしました。",
+    "processedWithOutcome": "請求処理完了 — 結果: {{outcome}}",
+    "processed": "保険金請求の処理が完了しました。",
+    "actionCompleted": "{{action}} が完了しました。",
+    "failed": "請求の {{action}} に失敗しました: {{msg}}"
+  }
+}

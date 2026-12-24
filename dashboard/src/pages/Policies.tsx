@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { Plus, Eye, RefreshCw, FileText, Loader2, Search, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import DataTable, { type Column } from '../components/DataTable';
 import StatusBadge from '../components/StatusBadge';
@@ -11,6 +12,8 @@ import { getPolicies } from '../api/policies';
 import { generateRenewalTerms } from '../api/renewals';
 import type { Policy, PolicyStatus } from '../types';
 import { lobShortName } from '../utils/lobLabels';
+import { formatDate } from '../utils/formatDate';
+import { formatCurrency } from '../utils/formatCurrency';
 
 const statusVariant: Record<PolicyStatus, 'green' | 'gray' | 'red' | 'yellow'> = {
   active: 'green',
@@ -19,18 +22,13 @@ const statusVariant: Record<PolicyStatus, 'green' | 'gray' | 'red' | 'yellow'> =
   pending: 'yellow',
 };
 
-const money = (n: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+const money = (n: number) => formatCurrency(n, 'USD');
 
-const fmtDate = (d: string) => {
-  if (!d) return '—';
-  const date = new Date(d);
-  if (isNaN(date.getTime())) return d;
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-};
+const fmtDate = (d: string) => formatDate(d, 'short');
 
 const Policies: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation(['policies', 'common']);
   const { data: policies = [], isLoading, refetch } = useQuery({ queryKey: ['policies'], queryFn: getPolicies });
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -45,15 +43,20 @@ const Policies: React.FC = () => {
       const data = await generateRenewalTerms(policyId);
       await refetch();
       const premium = Number(data?.renewal_premium ?? data?.premium ?? 0);
-      addToast('success', premium > 0 ? `Renewal generated! New premium: ${money(premium)}` : 'Renewal generated successfully!');
+      addToast(
+        'success',
+        premium > 0
+          ? t('policies:messages.renewalWithPremium', { premium: money(premium) })
+          : t('policies:messages.renewalSuccess'),
+      );
     } catch (err: unknown) {
       const msg = (err as { response?: { data?: { detail?: string } }; message?: string })?.response?.data?.detail
         ?? (err as { message?: string })?.message ?? 'Unknown error';
-      addToast('error', `Failed to generate renewal: ${msg}`);
+      addToast('error', t('policies:messages.renewalFailed', { msg }));
     } finally {
       setActionLoading(null);
     }
-  }, [refetch, addToast]);
+  }, [refetch, addToast, t]);
 
   const filtered = useMemo(() => {
     let list = policies;
@@ -114,14 +117,14 @@ const Policies: React.FC = () => {
         <input type="checkbox" checked={selectedIds.has(r.id)} onChange={() => toggleSelect(r.id)} onClick={(e) => e.stopPropagation()} className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
       ),
     },
-    { key: 'number', header: 'Policy Number',render: (r) => <span className="font-mono text-xs">{r.policy_number}</span>, sortable: true, sortValue: (r) => r.policy_number },
-    { key: 'insured', header: 'Insured', render: (r) => <span className="font-medium text-slate-900">{r.insured_name}</span>, sortable: true, sortValue: (r) => r.insured_name },
-    { key: 'lob', header: 'LOB', render: (r) => lobShortName(r.lob) },
-    { key: 'status', header: 'Status', render: (r) => <StatusBadge label={r.status} variant={statusVariant[r.status]} /> },
-    { key: 'effective', header: 'Effective', render: (r) => fmtDate(r.effective_date), sortable: true, sortValue: (r) => r.effective_date },
-    { key: 'expiration', header: 'Expiration', render: (r) => fmtDate(r.expiration_date), sortable: true, sortValue: (r) => r.expiration_date },
-    { key: 'premium', header: 'Premium', render: (r) => money(r.premium), sortable: true, sortValue: (r) => r.premium },
-    { key: 'actions', header: 'Actions', render: (r) => {
+    { key: 'number', header: t('policies:columns.policyNumber'), render: (r) => <span className="font-mono text-xs">{r.policy_number}</span>, sortable: true, sortValue: (r) => r.policy_number },
+    { key: 'insured', header: t('policies:columns.insured'), render: (r) => <span className="font-medium text-slate-900">{r.insured_name}</span>, sortable: true, sortValue: (r) => r.insured_name },
+    { key: 'lob', header: t('policies:columns.lob'), render: (r) => lobShortName(r.lob) },
+    { key: 'status', header: t('policies:columns.status'), render: (r) => <StatusBadge label={r.status} variant={statusVariant[r.status]} /> },
+    { key: 'effective', header: t('policies:columns.effective'), render: (r) => fmtDate(r.effective_date), sortable: true, sortValue: (r) => r.effective_date },
+    { key: 'expiration', header: t('policies:columns.expiration'), render: (r) => fmtDate(r.expiration_date), sortable: true, sortValue: (r) => r.expiration_date },
+    { key: 'premium', header: t('policies:columns.premium'), render: (r) => money(r.premium), sortable: true, sortValue: (r) => r.premium },
+    { key: 'actions', header: t('policies:columns.actions'), render: (r) => {
       const loading = actionLoading?.startsWith(r.id);
       return (
         <div className="flex items-center gap-1.5">
@@ -130,7 +133,7 @@ const Policies: React.FC = () => {
             className="inline-flex items-center gap-1 rounded-md border border-slate-200/60 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-all"
           >
             <Eye size={11} />
-            View
+            {t('policies:actions.view')}
           </button>
           {r.status === 'active' && (
             <>
@@ -140,14 +143,14 @@ const Policies: React.FC = () => {
                 className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-700 shadow-sm shadow-indigo-500/20 active:scale-[0.98] disabled:opacity-50 transition-all"
               >
                 {actionLoading === `${r.id}-renew` ? <Loader2 size={11} className="animate-spin" /> : <RefreshCw size={11} />}
-                Renew
+                {t('policies:actions.renew')}
               </button>
               <button
-                onClick={() => alert('Endorsement coming soon — this feature is under development.')}
+                onClick={() => alert(t('policies:messages.endorsementComingSoon'))}
                 className="inline-flex items-center gap-1 rounded-md bg-purple-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-purple-700 transition-all"
               >
                 <FileText size={11} />
-                Endorse
+                {t('policies:actions.endorse')}
               </button>
             </>
           )}
@@ -162,9 +165,9 @@ const Policies: React.FC = () => {
     <div className="space-y-4">
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Policies</h1>
+        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">{t('policies:title')}</h1>
         <Link to="/policies/new" className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-700 active:scale-[0.98] transition-all">
-          <Plus size={16} /> New Policy
+          <Plus size={16} /> {t('policies:newPolicy')}
         </Link>
       </div>
 
@@ -173,7 +176,7 @@ const Policies: React.FC = () => {
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
-            placeholder="Search policy #, insured…"
+            placeholder={t('policies:searchPlaceholder')}
             value={searchQuery}
             onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
             className="rounded-lg border border-slate-200/60 bg-white pl-9 pr-3 py-2 text-sm text-slate-600 placeholder:text-slate-400 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 outline-none transition w-full sm:w-64"
@@ -184,19 +187,19 @@ const Policies: React.FC = () => {
           value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }}
         >
-          <option value="all">All Statuses</option>
+          <option value="all">{t('policies:allStatuses')}</option>
           {Object.keys(statusVariant).map((s) => (
-            <option key={s} value={s}>{s}</option>
+            <option key={s} value={s}>{t(`common:statuses.${s}` as never, { defaultValue: s })}</option>
           ))}
         </select>
-        <span className="text-xs text-slate-400">{filtered.length} policies</span>
+        <span className="text-xs text-slate-400">{t('policies:count', { count: filtered.length })}</span>
         {selectedIds.size > 0 && (
           <div className="ml-auto flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5">
-            <span className="text-sm font-medium text-indigo-700">Selected ({selectedIds.size})</span>
+            <span className="text-sm font-medium text-indigo-700">{t('policies:selectedCount', { count: selectedIds.size })}</span>
             <button onClick={handleExportSelected} className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-700 active:scale-[0.98] transition-all">
-              <Download size={12} /> Export
+              <Download size={12} /> {t('policies:export')}
             </button>
-            <button onClick={() => setSelectedIds(new Set())} className="text-xs text-indigo-600 hover:text-indigo-800">Clear</button>
+            <button onClick={() => setSelectedIds(new Set())} className="text-xs text-indigo-600 hover:text-indigo-800">{t('policies:clear')}</button>
           </div>
         )}
       </div>
@@ -210,7 +213,7 @@ const Policies: React.FC = () => {
       {totalPages > 1 && (
         <div className="flex items-center justify-between rounded-xl border border-slate-200/60 bg-white px-4 py-3 shadow-[var(--shadow-xs)]">
           <span className="text-xs text-slate-500">
-            Showing {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} of {filtered.length}
+            {t('policies:showingRange', { from: (currentPage - 1) * PAGE_SIZE + 1, to: Math.min(currentPage * PAGE_SIZE, filtered.length), total: filtered.length })}
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -218,15 +221,15 @@ const Policies: React.FC = () => {
               onClick={() => setCurrentPage((p) => p - 1)}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200/60 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              <ChevronLeft size={14} /> Previous
+              <ChevronLeft size={14} /> {t('policies:previous')}
             </button>
-            <span className="text-sm text-slate-700">Page {currentPage} of {totalPages}</span>
+            <span className="text-sm text-slate-700">{t('policies:pageOf', { current: currentPage, total: totalPages })}</span>
             <button
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => p + 1)}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200/60 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
-              Next <ChevronRight size={14} />
+              {t('policies:next')} <ChevronRight size={14} />
             </button>
           </div>
         </div>

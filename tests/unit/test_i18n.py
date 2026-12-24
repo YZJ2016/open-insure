@@ -220,3 +220,103 @@ class TestLocaleMiddleware:
         client = TestClient(self._build_app())
         client.get("/echo-locale", headers={"Accept-Language": "zh-CN"})
         assert get_locale() == DEFAULT_LOCALE
+
+
+class TestPhase3And4Integration:
+    """Tests for API errors, DocumentGenerator, AI prompts, DecisionRecord, and Knowledge YAML i18n."""
+
+    def test_make_error_localizes_message_and_keeps_code(self) -> None:
+        from openinsure.api.errors import make_error
+
+        token = set_locale("ja")
+        try:
+            err = make_error("Internal server error", code="INTERNAL_ERROR")
+            assert err["code"] == "INTERNAL_ERROR"
+            assert "サーバー" in err["error"]
+
+            ck = make_error("Fallback", code="VALIDATION_ERROR", reason="CK_policies_premium")
+            assert ck["code"] == "VALIDATION_ERROR"
+            assert "保険料" in ck["error"]
+        finally:
+            reset_locale(token)
+
+        err_zh = make_error("Internal server error", code="INTERNAL_ERROR", locale="zh-CN")
+        assert err_zh["code"] == "INTERNAL_ERROR"
+        assert "服务器" in err_zh["error"]
+
+    def test_document_generator_multilingual_and_currency(self) -> None:
+        from openinsure.services.document_generator import DocumentGenerator
+
+        gen = DocumentGenerator()
+        policy = {
+            "policy_number": "POL-2026-001",
+            "insured_name": "Acme Corp",
+            "effective_date": "2026-01-01",
+            "expiration_date": "2027-01-01",
+            "premium": 150000,
+            "currency": "JPY",
+            "lob": "cyber",
+            "coverages": [{"coverage_code": "BREACH", "coverage_name": "Breach Response", "limit": 1000000}],
+        }
+        submission = {"line_of_business": "cyber", "currency": "JPY"}
+
+        for doc_type in ("declaration", "certificate", "schedule"):
+            doc_en = gen.generate(policy, submission, doc_type, locale="en")
+            doc_ja = gen.generate(policy, submission, doc_type, locale="ja")
+            doc_zh = gen.generate(policy, submission, doc_type, locale="zh-CN")
+
+            assert doc_en["locale"] == "en"
+            assert doc_ja["locale"] == "ja"
+            assert doc_zh["locale"] == "zh-CN"
+            assert doc_ja["title"] != doc_en["title"]
+            assert doc_zh["title"] != doc_en["title"]
+
+        decl_zh = gen.generate(policy, submission, "declaration", locale="zh-CN")
+        assert "¥150,000" in decl_zh["summary"]
+
+    def test_ai_prompt_language_directive_and_decision_record_locale(self) -> None:
+        from openinsure.agents.base import DecisionRecord
+        from openinsure.agents.prompts import build_language_directive
+
+        assert build_language_directive("en") == ""
+        ja_dir = build_language_directive("ja")
+        zh_dir = build_language_directive("zh-CN")
+        assert "Japanese" in ja_dir
+        assert "strictly in English" in ja_dir
+        assert "Simplified Chinese" in zh_dir
+        assert "strictly in English" in zh_dir
+
+        token = set_locale("ja")
+        try:
+            rec = DecisionRecord(
+                agent_id="underwriting",
+                agent_version="1.0.0",
+                model_used="gpt-5.2",
+                model_version="2026",
+                decision_type="quote",
+            )
+            assert rec.locale == "ja"
+        finally:
+            reset_locale(token)
+
+    def test_knowledge_yaml_and_seed_data_localization(self) -> None:
+        import yaml
+
+        from openinsure.i18n import localize_entity
+        from openinsure.infrastructure.seed_data import SAMPLE_PRODUCTS
+
+        kb_root = Path(__file__).resolve().parents[2] / "knowledge"
+        prod_yaml = yaml.safe_load((kb_root / "products" / "cyber_liability_smb.yaml").read_text(encoding="utf-8"))
+        product = prod_yaml["product"]
+
+        prod_ja = localize_entity(product, locale="ja")
+        prod_zh = localize_entity(product, locale="zh-CN")
+        assert "サイバー" in prod_ja["name"]
+        assert "网络" in prod_zh["name"]
+        assert "ファーストパーティ" in prod_ja["coverages"][0]["name"]
+        assert "第一方" in prod_zh["coverages"][0]["name"]
+
+        # Seed products localize cleanly too
+        for item in SAMPLE_PRODUCTS:
+            assert localize_entity(item, locale="ja")["name"] != item["name"]
+            assert localize_entity(item, locale="zh-CN")["name"] != item["name"]

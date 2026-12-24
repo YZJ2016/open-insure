@@ -1,5 +1,6 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import {
   Inbox,
   FileText,
@@ -18,6 +19,7 @@ import StatCard from '../components/StatCard';
 import StatusBadge from '../components/StatusBadge';
 import { StatCardSkeleton, ChartSkeleton } from '../components/Skeleton';
 import { getDashboardStats } from '../api/dashboard';
+import { getIntlLocale } from '../i18n';
 import type { AgentStatus } from '../types';
 
 const agentStatusVariant = (s: AgentStatus['status']) =>
@@ -25,16 +27,19 @@ const agentStatusVariant = (s: AgentStatus['status']) =>
 
 /* Custom chart tooltip */
 const ChartTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
+  const { t } = useTranslation('dashboard');
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-slate-200/60 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm">
       <p className="text-[11px] font-medium text-slate-500">{label}</p>
-      <p className="text-sm font-bold text-slate-800">{payload[0].value} decisions</p>
+      <p className="text-sm font-bold text-slate-800">{t('agentDecisionsToday.decisionsTooltip', { count: payload[0].value })}</p>
     </div>
   );
 };
 
 const Dashboard: React.FC = () => {
+  const { t, i18n } = useTranslation('dashboard');
+  const intlLocale = getIntlLocale(i18n.resolvedLanguage ?? i18n.language);
   const { data: stats, isLoading } = useQuery({
     queryKey: ['dashboard'],
     queryFn: getDashboardStats,
@@ -70,66 +75,66 @@ const Dashboard: React.FC = () => {
     <div className="space-y-6">
       {/* Page header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Dashboard</h1>
-        <p className="mt-0.5 text-sm text-slate-500">Overview of your insurance operations</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{t('title')}</h1>
+        <p className="mt-0.5 text-sm text-slate-500">{t('subtitle')}</p>
       </div>
 
       {/* ── Hero KPI Cards ── */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          title="Total Submissions"
-          value={stats.total_submissions.toLocaleString()}
+          title={t('kpis.totalSubmissions')}
+          value={stats.total_submissions.toLocaleString(intlLocale)}
           icon={<Inbox size={18} />}
           trend={{ value: 12, positive: true }}
-          subtitle="vs last month"
+          subtitle={t('kpis.vsLastMonth')}
           sparklineData={[4, 6, 5, 8, 7, 10, 12]}
         />
         <StatCard
-          title="Active Policies"
-          value={stats.active_policies.toLocaleString()}
+          title={t('kpis.activePolicies')}
+          value={stats.active_policies.toLocaleString(intlLocale)}
           icon={<FileText size={18} />}
           sparklineData={[20, 22, 21, 24, 23, 25, 27]}
           trend={{ value: 8, positive: true }}
-          subtitle="vs last month"
+          subtitle={t('kpis.vsLastMonth')}
         />
         <StatCard
-          title="Open Claims"
+          title={t('kpis.openClaims')}
           value={stats.open_claims}
           icon={<AlertTriangle size={18} />}
           sparklineData={[5, 7, 6, 4, 5, 3, 4]}
           trend={{ value: 5, positive: false }}
-          subtitle="vs last month"
+          subtitle={t('kpis.vsLastMonth')}
         />
         <StatCard
-          title="Pending Decisions"
+          title={t('kpis.pendingDecisions')}
           value={stats.pending_decisions}
           icon={<Clock size={18} />}
-          subtitle="Awaiting human review"
+          subtitle={t('kpis.awaitingHumanReview')}
         />
       </div>
 
       {/* ── Quick Metrics ── */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard
-          title="Approval Rate"
+          title={t('kpis.approvalRate')}
           value={`${Math.round(stats.approval_rate * 100)}%`}
           icon={<TrendingUp size={18} />}
           trend={{ value: 3, positive: true }}
-          subtitle="30-day average"
+          subtitle={t('kpis.thirtyDayAverage')}
         />
         <StatCard
-          title="Avg Processing Time"
+          title={t('kpis.avgProcessingTime')}
           value={`${stats.avg_processing_time_hours}h`}
           icon={<Zap size={18} />}
           trend={{ value: 15, positive: true }}
-          subtitle="vs manual: 72h"
+          subtitle={t('kpis.vsManual72h')}
         />
         <StatCard
-          title="Escalation Rate"
+          title={t('kpis.escalationRate')}
           value={`${Math.round(stats.escalation_rate * 100)}%`}
           icon={<ArrowUpRight size={18} />}
           trend={{ value: 2, positive: false }}
-          subtitle="Target: < 15%"
+          subtitle={t('kpis.targetUnder15')}
         />
       </div>
 
@@ -138,12 +143,12 @@ const Dashboard: React.FC = () => {
         <div className="rounded-xl border border-slate-200/60 bg-white p-5 shadow-[var(--shadow-xs)]">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-800">Agent Decisions Today</h2>
-              <p className="text-[11px] text-slate-400 mt-0.5">Automated decisions by AI agent</p>
+              <h2 className="text-sm font-semibold text-slate-800">{t('agentDecisionsToday.title')}</h2>
+              <p className="text-[11px] text-slate-400 mt-0.5">{t('agentDecisionsToday.subtitle')}</p>
             </div>
             <div className="flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1">
               <Activity size={12} className="text-indigo-500" />
-              <span className="text-[11px] font-medium text-indigo-600">Live</span>
+              <span className="text-[11px] font-medium text-indigo-600">{t('agentDecisionsToday.live')}</span>
             </div>
           </div>
           {chartData.length > 0 ? (
@@ -167,7 +172,7 @@ const Dashboard: React.FC = () => {
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100">
                 <Activity size={20} className="text-slate-400" />
               </div>
-              <p className="text-sm text-slate-400">No agent activity data yet</p>
+              <p className="text-sm text-slate-400">{t('agentDecisionsToday.empty')}</p>
             </div>
           )}
         </div>
@@ -176,12 +181,12 @@ const Dashboard: React.FC = () => {
         <div className="rounded-xl border border-slate-200/60 bg-white p-5 shadow-[var(--shadow-xs)]">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-800">Agent Status</h2>
-              <p className="text-[11px] text-slate-400 mt-0.5">Real-time AI agent health</p>
+              <h2 className="text-sm font-semibold text-slate-800">{t('agentStatus.title')}</h2>
+              <p className="text-[11px] text-slate-400 mt-0.5">{t('agentStatus.subtitle')}</p>
             </div>
             <div className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1">
               <Bot size={12} className="text-emerald-500" />
-              <span className="text-[11px] font-medium text-emerald-600">{stats.agent_statuses.filter(a => a.status === 'active').length} active</span>
+              <span className="text-[11px] font-medium text-emerald-600">{t('agentStatus.activeCount', { count: stats.agent_statuses.filter(a => a.status === 'active').length })}</span>
             </div>
           </div>
           {stats.agent_statuses.length > 0 ? (
@@ -200,7 +205,7 @@ const Dashboard: React.FC = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-[11px] font-medium tabular-nums text-slate-500">{a.decisions_today} today</span>
+                    <span className="text-[11px] font-medium tabular-nums text-slate-500">{t('agentStatus.todayCount', { count: a.decisions_today })}</span>
                     <StatusBadge label={a.status} variant={agentStatusVariant(a.status)} size="sm" />
                   </div>
                 </div>
@@ -211,7 +216,7 @@ const Dashboard: React.FC = () => {
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100">
                 <Bot size={20} className="text-slate-400" />
               </div>
-              <p className="text-sm text-slate-400">Agent statuses appear after processing</p>
+              <p className="text-sm text-slate-400">{t('agentStatus.empty')}</p>
             </div>
           )}
         </div>
@@ -221,8 +226,8 @@ const Dashboard: React.FC = () => {
       <div className="rounded-xl border border-slate-200/60 bg-white p-5 shadow-[var(--shadow-xs)]">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-slate-800">Recent Activity</h2>
-            <p className="text-[11px] text-slate-400 mt-0.5">Latest operations and decisions</p>
+            <h2 className="text-sm font-semibold text-slate-800">{t('recentActivity.title')}</h2>
+            <p className="text-[11px] text-slate-400 mt-0.5">{t('recentActivity.subtitle')}</p>
           </div>
         </div>
         {stats.recent_activity.length > 0 ? (
@@ -238,7 +243,7 @@ const Dashboard: React.FC = () => {
                 </div>
                 <span className="flex-1 text-[13px] text-slate-600">{ev.description}</span>
                 <span className="shrink-0 text-[11px] font-medium tabular-nums text-slate-400">
-                  {new Date(ev.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  {new Date(ev.timestamp).toLocaleTimeString(intlLocale, { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
             ))}
@@ -248,7 +253,7 @@ const Dashboard: React.FC = () => {
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100">
               <Activity size={20} className="text-slate-400" />
             </div>
-            <p className="text-sm text-slate-400">Activity will appear as submissions and claims are processed</p>
+            <p className="text-sm text-slate-400">{t('recentActivity.empty')}</p>
           </div>
         )}
       </div>

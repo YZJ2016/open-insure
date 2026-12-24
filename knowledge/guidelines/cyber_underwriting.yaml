@@ -5,6 +5,15 @@ underwriting_guidelines:
   version: 1
   effective_date: "2025-01-01"
   product_code: "CYBER-SMB-001"
+  title: "Cyber Insurance Underwriting Guidelines"
+  description: "Risk appetite, referral triggers, and authority levels for CYBER-SMB-001"
+  translations:
+    ja:
+      title: "サイバー保険引受審査ガイドライン"
+      description: "CYBER-SMB-001 向けのリスク選好・上位審査回付条件・引受権限基準"
+    zh-CN:
+      title: "网络安全保险核保指引"
+      description: "适用于 CYBER-SMB-001 的风险偏好、转人工核保触发条件与核保授权额度"
 
   # ----------------------------------------------------------------
   # Risk appetite

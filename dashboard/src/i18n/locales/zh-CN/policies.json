@@ -1,0 +1,35 @@
+{
+  "title": "保单管理",
+  "newPolicy": "新建保单",
+  "searchPlaceholder": "搜索保单号、投保人…",
+  "allStatuses": "全部状态",
+  "count": "共 {{count}} 份保单",
+  "selectedCount": "已选 {{count}} 项",
+  "export": "导出",
+  "clear": "清空",
+  "showingRange": "显示第 {{from}}–{{to}} 条，共 {{total}} 条",
+  "pageOf": "第 {{current}} / {{total}} 页",
+  "previous": "上一页",
+  "next": "下一页",
+  "columns": {
+    "policyNumber": "保单号",
+    "insured": "投保人",
+    "lob": "险种",
+    "status": "状态",
+    "effective": "生效日期",
+    "expiration": "到期日期",
+    "premium": "保费",
+    "actions": "操作"
+  },
+  "actions": {
+    "view": "查看",
+    "renew": "续保",
+    "endorse": "批单"
+  },
+  "messages": {
+    "endorsementComingSoon": "批单功能正在开发中，敬请期待。",
+    "renewalWithPremium": "续保方案已生成！新保费：{{premium}}",
+    "renewalSuccess": "续保方案生成成功！",
+    "renewalFailed": "生成续保方案失败：{{msg}}"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Dashboard",
+  "subtitle": "Overview of your insurance operations",
+  "kpis": {
+    "totalSubmissions": "Total Submissions",
+    "activePolicies": "Active Policies",
+    "openClaims": "Open Claims",
+    "pendingDecisions": "Pending Decisions",
+    "approvalRate": "Approval Rate",
+    "avgProcessingTime": "Avg Processing Time",
+    "escalationRate": "Escalation Rate",
+    "vsLastMonth": "vs last month",
+    "awaitingHumanReview": "Awaiting human review",
+    "thirtyDayAverage": "30-day average",
+    "vsManual72h": "vs manual: 72h",
+    "targetUnder15": "Target: < 15%"
+  },
+  "agentDecisionsToday": {
+    "title": "Agent Decisions Today",
+    "subtitle": "Automated decisions by AI agent",
+    "live": "Live",
+    "decisionsTooltip": "{{count}} decisions",
+    "empty": "No agent activity data yet"
+  },
+  "agentStatus": {
+    "title": "Agent Status",
+    "subtitle": "Real-time AI agent health",
+    "activeCount": "{{count}} active",
+    "todayCount": "{{count}} today",
+    "empty": "Agent statuses appear after processing"
+  },
+  "recentActivity": {
+    "title": "Recent Activity",
+    "subtitle": "Latest operations and decisions",
+    "empty": "Activity will appear as submissions and claims are processed"
+  }
+}

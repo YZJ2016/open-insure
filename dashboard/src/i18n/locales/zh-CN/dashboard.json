@@ -1,0 +1,37 @@
+{
+  "title": "仪表盘",
+  "subtitle": "保险业务运营全景总览",
+  "kpis": {
+    "totalSubmissions": "投保申请总数",
+    "activePolicies": "生效保单数",
+    "openClaims": "未决理赔数",
+    "pendingDecisions": "待复核决策",
+    "approvalRate": "核保通过率",
+    "avgProcessingTime": "平均处理时长",
+    "escalationRate": "升级审批率",
+    "vsLastMonth": "较上月",
+    "awaitingHumanReview": "等待人工复核",
+    "thirtyDayAverage": "近 30 天均值",
+    "vsManual72h": "对比人工：72小时",
+    "targetUnder15": "目标：< 15%"
+  },
+  "agentDecisionsToday": {
+    "title": "今日 AI 智能体决策数",
+    "subtitle": "各 AI 智能体自动决策分布",
+    "live": "实时",
+    "decisionsTooltip": "{{count}} 次决策",
+    "empty": "暂无智能体活动数据"
+  },
+  "agentStatus": {
+    "title": "智能体运行状态",
+    "subtitle": "AI 智能体实时健康度",
+    "activeCount": "{{count}} 个运行中",
+    "todayCount": "今日 {{count}} 次",
+    "empty": "处理业务后将显示智能体运行状态"
+  },
+  "recentActivity": {
+    "title": "近期动态",
+    "subtitle": "最新业务操作与 AI 决策记录",
+    "empty": "处理投保申请和理赔案件后将在此显示动态"
+  }
+}

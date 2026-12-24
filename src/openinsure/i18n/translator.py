@@ -131,18 +131,24 @@ def localize_entity(
     locale: str | None = None,
     fields: tuple[str, ...] = ("name", "description", "title"),
 ) -> dict[str, Any]:
-    """Overlay ``translations[locale]`` onto an entity dict without mutating the original."""
+    """Overlay ``translations[locale]`` onto an entity dict without mutating the original.
+
+    Also localizes nested ``coverages`` items when present.
+    """
     target = normalize_locale(locale) if locale is not None else get_locale()
     if target == DEFAULT_LOCALE:
         return data
-    translations = data.get("translations")
-    if not isinstance(translations, dict):
-        return data
-    loc_map = translations.get(target)
-    if not isinstance(loc_map, dict):
-        return data
     localized = dict(data)
-    for field in fields:
-        if field in loc_map and isinstance(loc_map[field], str) and loc_map[field].strip():
-            localized[field] = loc_map[field]
+    translations = data.get("translations")
+    if isinstance(translations, dict):
+        loc_map = translations.get(target)
+        if isinstance(loc_map, dict):
+            for field in fields:
+                if field in loc_map and isinstance(loc_map[field], str) and loc_map[field].strip():
+                    localized[field] = loc_map[field]
+    if isinstance(data.get("coverages"), list):
+        localized["coverages"] = [
+            localize_entity(cov, locale=target, fields=fields) if isinstance(cov, dict) else cov
+            for cov in data["coverages"]
+        ]
     return localized

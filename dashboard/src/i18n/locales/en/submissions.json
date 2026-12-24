@@ -1,0 +1,53 @@
+{
+  "title": "Submissions",
+  "subtitle": "Manage and track insurance submissions",
+  "newSubmission": "New Submission",
+  "searchPlaceholder": "Search applicant, submission #…",
+  "searchAria": "Search submissions",
+  "filterStatusAria": "Filter by status",
+  "filterLobAria": "Filter by line of business",
+  "allStatuses": "All Statuses",
+  "allLobs": "All LOBs",
+  "countSummary": "{{total}} total · {{shown}} shown",
+  "unassigned": "Unassigned",
+  "noSubmissions": "No submissions",
+  "showingRange": "Showing {{from}}–{{to}} of {{total}}",
+  "pageOf": "Page {{current}} of {{total}}",
+  "previous": "Previous",
+  "next": "Next",
+  "aiProcessing": "AI agent processing…",
+  "aiProcessingHint": "This may take up to 30 seconds",
+  "aiProcessingAria": "AI agent is processing",
+  "columns": {
+    "id": "ID",
+    "applicant": "Applicant",
+    "lob": "LOB",
+    "status": "Status",
+    "riskScore": "Risk Score",
+    "priority": "Priority",
+    "assignedTo": "Assigned To",
+    "received": "Received",
+    "actions": "Actions"
+  },
+  "actions": {
+    "triage": "Triage",
+    "quote": "Quote",
+    "bind": "Bind",
+    "view": "View"
+  },
+  "confirmBind": {
+    "title": "Confirm Bind",
+    "message": "Are you sure you want to bind this submission? This will create a policy.",
+    "confirm": "Confirm Bind"
+  },
+  "toasts": {
+    "triaged": "Triaged! Risk score: {{score}}",
+    "triagedWithRec": "Triaged! Risk score: {{score}}, Recommendation: {{rec}}",
+    "quotedWithPremium": "Quoted! Premium: {{premium}}",
+    "quoted": "Quote generated successfully!",
+    "boundWithPolicy": "Bound! Policy ID: {{policyId}}",
+    "bound": "Policy bound successfully!",
+    "completedSlow": "{{action}} completed (AI processing took longer than usual)",
+    "failed": "Failed to {{action}}: {{msg}}"
+  }
+}

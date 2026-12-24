@@ -3,7 +3,9 @@ import {
   X, CheckCircle2, Loader2, AlertCircle, ChevronDown, ChevronRight,
   Shield, Brain, Scale, Sparkles, Zap,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import ConfidenceBar from './ConfidenceBar';
+import { formatCurrency } from '../utils/formatCurrency';
 
 /* ── Types ─────────────────────────────────────────────────────────── */
 
@@ -27,11 +29,11 @@ interface WorkflowResult {
 
 interface StepConfig {
   key: string;
-  label: string;
+  labelKey: string;
   agent: string;
   model: string;
   icon: React.ReactNode;
-  description: string;
+  descKey: string;
 }
 
 type StepStatus = 'pending' | 'running' | 'complete' | 'error';
@@ -48,21 +50,20 @@ interface Props {
 /* ── Constants ─────────────────────────────────────────────────────── */
 
 const SUBMISSION_STEPS: StepConfig[] = [
-  { key: 'orchestrator', label: 'Orchestrator', agent: 'orchestrator_agent', model: 'GPT-5.1', icon: <Sparkles size={18} />, description: 'Coordinating multi-agent workflow' },
-  { key: 'triage', label: 'Submission Agent', agent: 'triage_agent', model: 'GPT-5.1', icon: <Zap size={18} />, description: 'Analyzing risk appetite & triaging submission' },
-  { key: 'underwriting', label: 'Underwriting Agent', agent: 'underwriting_agent', model: 'GPT-5.1', icon: <Brain size={18} />, description: 'Calculating premium & evaluating risk factors' },
-  { key: 'policy', label: 'Policy Agent', agent: 'policy_agent', model: 'GPT-5.1', icon: <Shield size={18} />, description: 'Reviewing terms & generating policy documents' },
-  { key: 'compliance', label: 'Compliance Agent', agent: 'compliance_agent', model: 'GPT-5.1', icon: <Scale size={18} />, description: 'Auditing decision record & regulatory checks' },
+  { key: 'orchestrator', labelKey: 'workflow.steps.orchestrator', agent: 'orchestrator_agent', model: 'GPT-5.1', icon: <Sparkles size={18} />, descKey: 'workflow.steps.orchestratorDesc' },
+  { key: 'triage', labelKey: 'workflow.steps.triage', agent: 'triage_agent', model: 'GPT-5.1', icon: <Zap size={18} />, descKey: 'workflow.steps.triageDesc' },
+  { key: 'underwriting', labelKey: 'workflow.steps.underwriting', agent: 'underwriting_agent', model: 'GPT-5.1', icon: <Brain size={18} />, descKey: 'workflow.steps.underwritingDesc' },
+  { key: 'policy', labelKey: 'workflow.steps.policy', agent: 'policy_agent', model: 'GPT-5.1', icon: <Shield size={18} />, descKey: 'workflow.steps.policyDesc' },
+  { key: 'compliance', labelKey: 'workflow.steps.compliance', agent: 'compliance_agent', model: 'GPT-5.1', icon: <Scale size={18} />, descKey: 'workflow.steps.complianceDesc' },
 ];
 
 const CLAIM_STEPS: StepConfig[] = [
-  { key: 'triage', label: 'Claims Triage Agent', agent: 'claims_triage_agent', model: 'GPT-5.1', icon: <Zap size={18} />, description: 'Initial claim assessment & classification' },
-  { key: 'coverage', label: 'Coverage Verification', agent: 'coverage_agent', model: 'GPT-5.1', icon: <Shield size={18} />, description: 'Validating policy coverage & exclusions' },
-  { key: 'reserve', label: 'Reserve Estimation', agent: 'reserve_agent', model: 'GPT-5.1', icon: <Brain size={18} />, description: 'Calculating reserves & exposure analysis' },
+  { key: 'triage', labelKey: 'workflow.steps.claimTriage', agent: 'claims_triage_agent', model: 'GPT-5.1', icon: <Zap size={18} />, descKey: 'workflow.steps.claimTriageDesc' },
+  { key: 'coverage', labelKey: 'workflow.steps.coverage', agent: 'coverage_agent', model: 'GPT-5.1', icon: <Shield size={18} />, descKey: 'workflow.steps.coverageDesc' },
+  { key: 'reserve', labelKey: 'workflow.steps.reserve', agent: 'reserve_agent', model: 'GPT-5.1', icon: <Brain size={18} />, descKey: 'workflow.steps.reserveDesc' },
 ];
 
-const money = (n: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+const money = (n: number, currency = 'USD') => formatCurrency(n, currency);
 
 const STEP_INTERVAL_MS = 1400;
 
@@ -120,6 +121,7 @@ function getStepResultSummary(stepKey: string, result: WorkflowResult | null): s
 /* ── Outcome badge ─────────────────────────────────────────────────── */
 
 function OutcomeBadge({ outcome }: { outcome: string }) {
+  const { t, i18n } = useTranslation('common');
   const styles: Record<string, string> = {
     bound: 'bg-emerald-100 text-emerald-800 ring-emerald-500/20',
     quoted_pending_approval: 'bg-amber-100 text-amber-800 ring-amber-500/20',
@@ -128,18 +130,12 @@ function OutcomeBadge({ outcome }: { outcome: string }) {
     reserved: 'bg-blue-100 text-blue-800 ring-blue-500/20',
     investigating: 'bg-amber-100 text-amber-800 ring-amber-500/20',
   };
-  const labels: Record<string, string> = {
-    bound: 'Bound',
-    quoted_pending_approval: 'Quoted — Pending Approval',
-    declined: 'Declined',
-    approved: 'Approved',
-    reserved: 'Reserved',
-    investigating: 'Under Investigation',
-  };
+  const key = `statuses.${outcome}`;
+  const label = i18n.exists(key, { ns: 'common' }) ? t(key as never) : outcome.replace(/_/g, ' ');
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold ring-1 ${styles[outcome] ?? 'bg-slate-100 text-slate-800 ring-slate-500/20'}`}>
       {outcome === 'bound' || outcome === 'approved' ? <CheckCircle2 size={15} /> : null}
-      {labels[outcome] ?? outcome.replace(/_/g, ' ')}
+      {label}
     </span>
   );
 }
@@ -147,6 +143,7 @@ function OutcomeBadge({ outcome }: { outcome: string }) {
 /* ── Authority badge ───────────────────────────────────────────────── */
 
 function AuthorityBadge({ decision, reason }: { decision: string; reason: string }) {
+  const { t } = useTranslation('common');
   const auto = decision === 'auto_execute';
   return (
     <div className={`flex items-start gap-3 rounded-lg px-4 py-3 ${auto ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'}`}>
@@ -155,7 +152,7 @@ function AuthorityBadge({ decision, reason }: { decision: string; reason: string
       </div>
       <div>
         <p className={`text-sm font-semibold ${auto ? 'text-emerald-800' : 'text-amber-800'}`}>
-          {auto ? 'Auto-Executed — Within Authority' : 'Requires Human Approval'}
+          {auto ? t('workflow.autoExecuted') : t('workflow.requiresApproval')}
         </p>
         <p className={`text-xs ${auto ? 'text-emerald-600' : 'text-amber-600'}`}>
           {reason.replace(/_/g, ' ')}
@@ -168,6 +165,7 @@ function AuthorityBadge({ decision, reason }: { decision: string; reason: string
 /* ── Expandable reasoning ──────────────────────────────────────────── */
 
 function ReasoningChain({ stepKey, data }: { stepKey: string; data: WorkflowStepResponse }) {
+  const { t } = useTranslation('common');
   const [open, setOpen] = useState(false);
   const resp = data.response || {};
   const reasoning: string[] = (resp.reasoning as string[]) || (resp.reasoning_chain as string[]) || [];
@@ -198,7 +196,7 @@ function ReasoningChain({ stepKey, data }: { stepKey: string; data: WorkflowStep
         <div className="border-t border-slate-100 px-4 py-3 space-y-3">
           {reasoning.length > 0 && (
             <div>
-              <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Reasoning Chain</h4>
+              <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t('reasoning.chain')}</h4>
               <ol className="list-inside list-decimal space-y-1">
                 {reasoning.map((step, i) => (
                   <li key={i} className="text-sm text-slate-700">{step}</li>
@@ -208,14 +206,14 @@ function ReasoningChain({ stepKey, data }: { stepKey: string; data: WorkflowStep
           )}
           {allEntries.length > 0 && (
             <div>
-              <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Agent Output</h4>
+              <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t('reasoning.agentOutput')}</h4>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
                 {allEntries.map(([k, v]) => (
                   <div key={k} className="flex items-baseline gap-1.5">
                     <span className="text-xs text-slate-400 capitalize">{k.replace(/_/g, ' ')}:</span>
                     <span className="text-xs font-medium text-slate-700 truncate">
                       {typeof v === 'number' ? (k.includes('premium') || k.includes('reserve') || k.includes('amount') ? money(v) : v.toLocaleString())
-                        : typeof v === 'boolean' ? (v ? 'Yes' : 'No')
+                        : typeof v === 'boolean' ? (v ? t('yes') : t('no'))
                         : typeof v === 'object' ? JSON.stringify(v)
                         : String(v ?? '—')}
                     </span>
@@ -235,6 +233,7 @@ function ReasoningChain({ stepKey, data }: { stepKey: string; data: WorkflowStep
 const ProcessWorkflowModal: React.FC<Props> = ({
   mode, itemId, itemLabel, onClose, onComplete, processFunc,
 }) => {
+  const { t } = useTranslation('common');
   const stepConfigs = mode === 'submission' ? SUBMISSION_STEPS : CLAIM_STEPS;
 
   const [stepStatuses, setStepStatuses] = useState<StepStatus[]>(stepConfigs.map(() => 'pending'));
@@ -366,11 +365,11 @@ const ProcessWorkflowModal: React.FC<Props> = ({
               <div className="flex items-center gap-2 mb-1.5">
                 <Sparkles size={20} className="text-amber-300" />
                 <span className="text-xs font-semibold uppercase tracking-widest text-white/80">
-                  Microsoft Foundry AI Pipeline
+                  {t('workflow.pipelineTag')}
                 </span>
               </div>
               <h2 className="text-lg font-bold text-white">
-                {mode === 'submission' ? 'Processing Submission' : 'Processing Claim'}
+                {mode === 'submission' ? t('workflow.processingSubmission') : t('workflow.processingClaim')}
               </h2>
               <p className="mt-0.5 text-sm text-white/70 font-mono">{itemLabel}</p>
             </div>
@@ -430,7 +429,7 @@ const ProcessWorkflowModal: React.FC<Props> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className={`text-sm font-semibold ${isActive ? 'text-indigo-900' : isDone ? 'text-emerald-900' : isErr ? 'text-red-900' : 'text-slate-500'}`}>
-                      Step {idx + 1}: {step.label}
+                      {t('workflow.stepLabel', { num: idx + 1, label: t(step.labelKey as never) })}
                     </span>
                     <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${
                       isActive ? 'bg-indigo-200/60 text-indigo-700' :
@@ -441,12 +440,12 @@ const ProcessWorkflowModal: React.FC<Props> = ({
                     </span>
                   </div>
                   <p className={`text-xs mt-0.5 ${isActive ? 'text-indigo-600' : isDone ? 'text-emerald-600' : 'text-slate-400'}`}>
-                    {isActive ? step.description + '…'
+                    {isActive ? `${t(step.descKey as never)}…`
                       : isDone ? (() => {
                         const summary = getStepResultSummary(step.key, result);
-                        return summary ? `✓ (${summary})` : '✓ Complete';
+                        return summary ? `✓ (${summary})` : `✓ ${t('workflow.complete')}`;
                       })()
-                      : isErr ? 'Failed' : 'Waiting'}
+                      : isErr ? t('workflow.failed') : t('workflow.waiting')}
                   </p>
                 </div>
 
@@ -466,7 +465,7 @@ const ProcessWorkflowModal: React.FC<Props> = ({
           <div className="mx-6 mb-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3">
             <AlertCircle size={18} className="mt-0.5 text-red-500 flex-shrink-0" />
             <div>
-              <p className="text-sm font-semibold text-red-800">Pipeline Error</p>
+              <p className="text-sm font-semibold text-red-800">{t('workflow.pipelineError')}</p>
               <p className="text-xs text-red-600 mt-0.5">{error}</p>
             </div>
           </div>
@@ -478,14 +477,14 @@ const ProcessWorkflowModal: React.FC<Props> = ({
             {/* Outcome header */}
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Pipeline Result</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">{t('workflow.pipelineResult')}</h3>
                 <div className="mt-1.5">
                   <OutcomeBadge outcome={result.outcome ?? 'unknown'} />
                 </div>
               </div>
               {result.policy_number && (
                 <div className="text-right">
-                  <p className="text-xs text-slate-400">Policy Created</p>
+                  <p className="text-xs text-slate-400">{t('workflow.policyCreated')}</p>
                   <p className="font-mono text-sm font-bold text-indigo-700">{result.policy_number}</p>
                 </div>
               )}
@@ -495,13 +494,13 @@ const ProcessWorkflowModal: React.FC<Props> = ({
             <div className="grid grid-cols-3 gap-3">
               {recommendedPremium != null && (
                 <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Premium</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{t('workflow.premium')}</p>
                   <p className="mt-1 text-xl font-bold text-slate-900">{money(recommendedPremium)}</p>
                 </div>
               )}
               {riskScore != null && (
                 <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Risk Score</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{t('workflow.riskScore')}</p>
                   <p className={`mt-1 text-xl font-bold ${riskScore >= 70 ? 'text-red-600' : riskScore >= 40 ? 'text-amber-600' : 'text-emerald-600'}`}>
                     {riskScore}
                   </p>
@@ -509,7 +508,7 @@ const ProcessWorkflowModal: React.FC<Props> = ({
               )}
               {confidence != null && (
                 <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Confidence</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{t('workflow.confidence')}</p>
                   <div className="mt-2">
                     <ConfidenceBar value={confidence} height="h-2.5" />
                   </div>
@@ -517,7 +516,7 @@ const ProcessWorkflowModal: React.FC<Props> = ({
               )}
               {recommendedPremium == null && riskScore == null && confidence == null && (
                 <div className="col-span-3 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Workflow</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{t('workflow.workflow')}</p>
                   <p className="mt-1 text-sm font-medium text-slate-700 capitalize">{(result.workflow ?? mode).replace(/_/g, ' ')}</p>
                 </div>
               )}
@@ -531,7 +530,7 @@ const ProcessWorkflowModal: React.FC<Props> = ({
             {/* Expandable reasoning per step */}
             {Object.keys(steps).length > 0 && (
               <div>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Agent Reasoning</h3>
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{t('reasoning.agentReasoning')}</h3>
                 <div className="space-y-2">
                   {Object.entries(steps).map(([key, data]) => (
                     <ReasoningChain key={key} stepKey={key} data={data as WorkflowStepResponse} />
@@ -551,7 +550,7 @@ const ProcessWorkflowModal: React.FC<Props> = ({
               <path d="M11 12H0v11h11V12Z" fill="#00A4EF"/>
               <path d="M23 12H12v11h11V12Z" fill="#FFB900"/>
             </svg>
-            <span>Powered by <strong className="text-slate-500">Microsoft Foundry</strong></span>
+            <span>{t('workflow.poweredBy')} <strong className="text-slate-500">Microsoft Foundry</strong></span>
           </div>
           <button
             onClick={handleClose}
@@ -564,7 +563,7 @@ const ProcessWorkflowModal: React.FC<Props> = ({
             }`}
             disabled={phase === 'running'}
           >
-            {phase === 'complete' ? 'Done' : phase === 'error' ? 'Close' : 'Processing…'}
+            {phase === 'complete' ? t('actions.done') : phase === 'error' ? t('actions.close') : t('states.processing')}
           </button>
         </div>
       </div>

@@ -120,6 +120,7 @@ from openinsure.agents.prompts.versioning import (
 from openinsure.agents.prompts.versioning import (
     load_template as load_template,
 )
+from openinsure.i18n import get_locale, normalize_locale
 
 __all__ = [
     "build_billing_prompt",
@@ -127,6 +128,7 @@ __all__ = [
     "build_compliance_audit_prompt",
     "build_document_prompt",
     "build_enrichment_prompt",
+    "build_language_directive",
     "build_orchestration_prompt",
     "build_policy_review_prompt",
     "build_prompt_for_step",
@@ -136,6 +138,33 @@ __all__ = [
     "get_product_context",
     "get_triage_context",
 ]
+
+
+_PROMPT_LANGUAGE_NAMES: dict[str, str] = {
+    "ja": "Japanese (日本語)",
+    "zh-CN": "Simplified Chinese (简体中文)",
+}
+
+
+def build_language_directive(locale: str | None = None) -> str:
+    """Return a dynamic output-language instruction for non-English locales.
+
+    System prompts and JSON schemas remain in English for deterministic
+    reasoning and schema fidelity; narrative fields are requested in the
+    caller's active language.
+    """
+    target = normalize_locale(locale) if locale is not None else get_locale()
+    lang_label = _PROMPT_LANGUAGE_NAMES.get(target)
+    if not lang_label:
+        return ""
+    return (
+        f"\nOUTPUT LANGUAGE REQUIREMENT:\n"
+        f"Write all human-readable narrative text fields (such as reasoning, reasoning_chain, "
+        f"summary, recommendations, conditions, rationale, explanation, and notes) in {lang_label} "
+        f"using standard insurance industry terminology.\n"
+        f"Keep all JSON keys, status values, enum codes, decision codes, currency codes, and "
+        f"technical identifiers strictly in English.\n"
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -156,13 +185,14 @@ async def build_prompt_for_step(
     context, and returns the assembled prompt string.
     """
     entity_data = context.get("entity_data", {})
+    directive = build_language_directive(context.get("locale"))
 
     if step_name == "orchestration":
-        return build_orchestration_prompt(entity_data)
+        return build_orchestration_prompt(entity_data) + directive
 
     if step_name == "enrichment":
         enrichment_data = context.get("enrichment_result")
-        return build_enrichment_prompt(entity_data, enrichment_data=enrichment_data)
+        return build_enrichment_prompt(entity_data, enrichment_data=enrichment_data) + directive
 
     if step_name == "intake":
         guidelines = await get_triage_context(entity_data)
@@ -171,12 +201,15 @@ async def build_prompt_for_step(
         comparable_ctx = await _get_comparable_triage_context(entity_data)
         knowledge = await _retrieve_relevant_knowledge(entity_data)
         dynamic_kb = _format_dynamic_knowledge(knowledge)
-        return build_triage_prompt(
-            entity_data,
-            guidelines=guidelines or None,
-            dynamic_knowledge=dynamic_kb,
-            comparable_context=comparable_ctx,
-            learning_context=learning_ctx,
+        return (
+            build_triage_prompt(
+                entity_data,
+                guidelines=guidelines or None,
+                dynamic_knowledge=dynamic_kb,
+                comparable_context=comparable_ctx,
+                learning_context=learning_ctx,
+            )
+            + directive
         )
 
     if step_name == "underwriting":
@@ -188,32 +221,35 @@ async def build_prompt_for_step(
         comparable_ctx = await _get_comparable_underwriting_context(entity_data)
         knowledge = await _retrieve_relevant_knowledge(entity_data)
         dynamic_kb = _format_dynamic_knowledge(knowledge)
-        return build_underwriting_prompt(
-            entity_data,
-            triage_result=triage_result,
-            guidelines=guidelines or None,
-            rating_breakdown=rating_breakdown,
-            dynamic_knowledge=dynamic_kb,
-            comparable_context=comparable_ctx,
-            learning_context=learning_ctx,
+        return (
+            build_underwriting_prompt(
+                entity_data,
+                triage_result=triage_result,
+                guidelines=guidelines or None,
+                rating_breakdown=rating_breakdown,
+                dynamic_knowledge=dynamic_kb,
+                comparable_context=comparable_ctx,
+                learning_context=learning_ctx,
+            )
+            + directive
         )
 
     if step_name == "policy_review":
         uw_result = context.get("underwriting_result")
-        return build_policy_review_prompt(entity_data, underwriting_result=uw_result)
+        return build_policy_review_prompt(entity_data, underwriting_result=uw_result) + directive
 
     if step_name == "assessment":
         # Claims assessment or renewal assessment
         if entity_type == "claim":
             precedents = await get_claims_context(entity_data)
-            return build_claims_assessment_prompt(entity_data, precedents=precedents or None)
+            return build_claims_assessment_prompt(entity_data, precedents=precedents or None) + directive
         # Renewal — reuse underwriting prompt
-        return build_underwriting_prompt(entity_data)
+        return build_underwriting_prompt(entity_data) + directive
 
     if step_name == "compliance":
         # Gather all step results into a single dict for auditing
         workflow_results = {key: val for key, val in context.items() if key.endswith("_result")}
-        return build_compliance_audit_prompt(workflow_results)
+        return build_compliance_audit_prompt(workflow_results) + directive
 
     # Fallback — generic prompt
     return (
@@ -221,4 +257,5 @@ async def build_prompt_for_step(
         f"Entity: {entity_type}/{entity_id}\n"
         f"Context: {json.dumps(entity_data, default=str)[:2000]}\n"
         "Respond with JSON.\n"
+        f"{directive}"
     )

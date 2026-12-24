@@ -1,0 +1,35 @@
+{
+  "title": "Policies",
+  "newPolicy": "New Policy",
+  "searchPlaceholder": "Search policy #, insured…",
+  "allStatuses": "All Statuses",
+  "count": "{{count}} policies",
+  "selectedCount": "Selected ({{count}})",
+  "export": "Export",
+  "clear": "Clear",
+  "showingRange": "Showing {{from}}–{{to}} of {{total}}",
+  "pageOf": "Page {{current}} of {{total}}",
+  "previous": "Previous",
+  "next": "Next",
+  "columns": {
+    "policyNumber": "Policy Number",
+    "insured": "Insured",
+    "lob": "LOB",
+    "status": "Status",
+    "effective": "Effective",
+    "expiration": "Expiration",
+    "premium": "Premium",
+    "actions": "Actions"
+  },
+  "actions": {
+    "view": "View",
+    "renew": "Renew",
+    "endorse": "Endorse"
+  },
+  "messages": {
+    "endorsementComingSoon": "Endorsement coming soon — this feature is under development.",
+    "renewalWithPremium": "Renewal generated! New premium: {{premium}}",
+    "renewalSuccess": "Renewal generated successfully!",
+    "renewalFailed": "Failed to generate renewal: {{msg}}"
+  }
+}

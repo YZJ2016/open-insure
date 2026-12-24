@@ -21,5 +21,45 @@
     "UQ_policies_active_insured_product": "该投保人和产品下已存在有效保单",
     "UQ_billing_policy": "该保单已存在账单账户",
     "UQ_renewal_active": "该保单已存在进行中的续保任务"
+  },
+  "documents": {
+    "unknown_insured": "未知",
+    "as_requested": "按需指定",
+    "declaration": {
+      "title": "保单声明页 — {policy_number}",
+      "heading_named_insured": "记名被保险人",
+      "content_named_insured": "本保单签发给 {insured}。",
+      "heading_policy_period": "保险期间",
+      "content_policy_period": "本保单自 {effective} 起至 {expiration} 止（被保险人所在地标准时间凌晨 00:01 生效）。",
+      "heading_coverage_summary": "保障责任摘要",
+      "content_coverage_summary": "依据本保单的条款、条件及除外责任，提供以下 {lob} 保障责任。",
+      "heading_premium": "保费",
+      "content_premium": "年度总保费：{premium}",
+      "heading_endorsements": "批单",
+      "content_endorsements": "以下批单附属于本保单。",
+      "summary": "签发给 {insured} 的 {lob} 保单 {policy_number} 声明页，保险期间为 {effective} 至 {expiration}，总保费为 {premium}。"
+    },
+    "certificate": {
+      "title": "保险凭证 — {policy_number}",
+      "heading_holder": "凭证持有人",
+      "content_holder": "本保险凭证仅作为信息证明签发，不赋予凭证持有人任何额外权利。",
+      "heading_insured": "被保险人",
+      "content_insured": "记名被保险人：{insured}",
+      "heading_coverages": "保障责任",
+      "content_coverages": "兹证明已向上述记名被保险人签发下列 {lob} 险种保险单。",
+      "heading_cancellation": "退保通知",
+      "content_cancellation": "若上述任何保单在到期日前解除，将依据保单条款发出相应通知。",
+      "summary": "{insured} 的保单 {policy_number} 保险凭证，承保 {lob}，保险期间自 {effective} 至 {expiration}。"
+    },
+    "schedule": {
+      "title": "保障责任明细表 — {policy_number}",
+      "heading_coverages": "保障明细",
+      "content_coverages": "下表详列了签发给 {insured} 的 {lob} 保单 {policy_number} 所提供的全部保障责任。",
+      "heading_aggregate_limits": "累计赔偿限额",
+      "content_aggregate_limits": "全部保障责任合计累计赔偿限额：{total_limit}",
+      "heading_territory": "承保区域与司法管辖",
+      "content_territory": "承保区域：全球范围。诉讼管辖地为美国或加拿大。",
+      "summary": "签发给 {insured} 的保单 {policy_number} 保障责任明细表，包含 {count} 项保障责任，累计赔偿限额为 {total_limit}。"
+    }
   }
 }

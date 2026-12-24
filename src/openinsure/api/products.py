@@ -17,6 +17,7 @@ import structlog
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from openinsure.i18n import localize_entity
 from openinsure.infrastructure.factory import get_product_repository
 
 router = APIRouter()
@@ -422,7 +423,7 @@ async def create_product(body: ProductCreate, background_tasks: BackgroundTasks)
     await _repo.create(record)
     record["version"] = str(record["version"])
     background_tasks.add_task(_sync_product_knowledge, record)
-    return ProductResponse(**record)
+    return ProductResponse(**localize_entity(record))
 
 
 @router.get(
@@ -487,7 +488,7 @@ async def list_products(
                     ]
             except Exception:
                 logger.debug("product.list_enrich_failed", product_id=r.get("id"), exc_info=True)
-        items.append(ProductResponse(**r))
+        items.append(ProductResponse(**localize_entity(r)))
 
     return ProductList(
         items=items,
@@ -537,7 +538,7 @@ async def get_product(product_id: str) -> ProductResponse:
     except Exception:
         logger.debug("product.relational_enrich_failed", product_id=product_id, exc_info=True)
 
-    return ProductResponse(**record)
+    return ProductResponse(**localize_entity(record))
 
 
 @router.put("/{product_id}", response_model=ProductResponse)

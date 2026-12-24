@@ -1,0 +1,53 @@
+{
+  "title": "引受申込",
+  "subtitle": "保険の引受申込を管理・追跡します",
+  "newSubmission": "新規引受申込",
+  "searchPlaceholder": "申込者・申込番号で検索…",
+  "searchAria": "引受申込を検索",
+  "filterStatusAria": "ステータスで絞り込み",
+  "filterLobAria": "保険種目で絞り込み",
+  "allStatuses": "すべてのステータス",
+  "allLobs": "すべての保険種目",
+  "countSummary": "全 {{total}} 件 · 表示 {{shown}} 件",
+  "unassigned": "未割当",
+  "noSubmissions": "引受申込はありません",
+  "showingRange": "{{total}} 件中 {{from}}–{{to}} 件を表示",
+  "pageOf": "{{current}} / {{total}} ページ",
+  "previous": "前へ",
+  "next": "次へ",
+  "aiProcessing": "AIエージェントが処理中…",
+  "aiProcessingHint": "最大30秒ほどかかる場合があります",
+  "aiProcessingAria": "AIエージェントが処理中です",
+  "columns": {
+    "id": "ID",
+    "applicant": "申込者",
+    "lob": "保険種目",
+    "status": "ステータス",
+    "riskScore": "リスクスコア",
+    "priority": "優先度",
+    "assignedTo": "担当者",
+    "received": "受付日",
+    "actions": "操作"
+  },
+  "actions": {
+    "triage": "トリアージ",
+    "quote": "見積作成",
+    "bind": "引受確定",
+    "view": "詳細"
+  },
+  "confirmBind": {
+    "title": "引受確定の確認",
+    "message": "この引受申込を確定しますか？保険証券が発行されます。",
+    "confirm": "引受を確定"
+  },
+  "toasts": {
+    "triaged": "トリアージ完了！リスクスコア: {{score}}",
+    "triagedWithRec": "トリアージ完了！リスクスコア: {{score}}、推奨: {{rec}}",
+    "quotedWithPremium": "見積作成完了！保険料: {{premium}}",
+    "quoted": "見積が正常に作成されました。",
+    "boundWithPolicy": "引受確定完了！証券ID: {{policyId}}",
+    "bound": "保険証券の引受が確定しました。",
+    "completedSlow": "{{action}} が完了しました（AI処理に通常より時間がかかりました）",
+    "failed": "{{action}} に失敗しました: {{msg}}"
+  }
+}
